@@ -11,6 +11,8 @@ A bright, magic-themed multi-page portfolio site for Maya Kalen, Web Developer &
 - `portfolio.html` — Spellbook of Projects (filterable, all 38 projects link to the live site)
 - `contact.html` — Contact (invitation card + a "Make a Wish" interactive toy)
 - `about.html` — About page
+- `blog/index.html` — The Maya Magic Journal (blog list, served at /blog/)
+- `blog/<post-slug>.html` — one file per post, served at /blog/<post-slug>; covers live in `assets/blog/`
 - `css/style.css` — all styling (cream/green/gold theme, hand-drawn icon set, scroll progress bar, magnetic buttons)
 - `js/script.js` — nav, filtering, accordion, scroll-reveal, magic wand cursor with star trail, magnetic buttons, wish widget
 - `assets/` — favicon

@@ -3074,3 +3074,69 @@ html.spooky {
   .banner-long { display: none; }
   .spooky-banner p { font-size: 0.8rem; line-height: 1.4; }
 }
+
+/* ==========================================================================
+   Blog: the Maya Magic Journal (list page + post pages)
+   ========================================================================== */
+.blog-list { padding-bottom: 100px; }
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 28px; max-width: 1040px; margin: 0 auto; }
+.blog-grid:has(> :only-child) { grid-template-columns: minmax(0, 720px); justify-content: center; }
+.post-card { background: var(--cream-soft); border: 2px solid rgba(var(--sand-rgb), 0.55); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.post-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.post-card-link { display: block; color: inherit; text-decoration: none; }
+.post-card-media { display: block; aspect-ratio: 1200 / 630; overflow: hidden; border-bottom: 2px solid rgba(var(--sand-rgb), 0.45); }
+.post-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.post-card:hover .post-card-media img { transform: scale(1.03); }
+.post-card-body { display: grid; gap: 10px; padding: 24px 28px 28px; }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 700; color: var(--green-dark); margin: 0; }
+.post-meta [aria-hidden] { color: var(--sand); }
+.post-card-title { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.35rem, 2.6vw, 1.7rem); line-height: 1.2; color: var(--ink); }
+.post-card-excerpt { color: var(--ink-soft); }
+.post-card-more { font-weight: 800; color: var(--gold); }
+.post-card:hover .post-card-more span { display: inline-block; transform: translateX(4px); transition: transform 0.2s ease; }
+.blog-subscribe { max-width: 720px; margin: 48px auto 0; text-align: center; padding: 32px 28px; border-radius: var(--radius-lg); background: rgba(var(--green-rgb), 0.18); border: 2px dashed rgba(var(--green-rgb), 0.7); }
+.blog-subscribe-title { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; color: var(--ink); margin-bottom: 6px; }
+
+.post { padding-bottom: 100px; }
+.post-narrow { max-width: 720px; }
+.post-wide { max-width: 980px; }
+.post-hero { padding: 48px 0 28px; }
+.post-back { display: flex; width: fit-content; gap: 6px; font-weight: 700; font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; margin-bottom: 22px; }
+.post-back:hover { color: var(--gold); }
+.post-hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; margin: 6px 0 14px; text-wrap: balance; }
+.post-dek { font-family: var(--font-script); font-size: clamp(1.4rem, 3vw, 1.75rem); color: var(--gold); line-height: 1.25; margin-bottom: 18px; }
+.post-cover { margin: 0 0 44px; border-radius: var(--radius-lg); overflow: hidden; border: 2px solid rgba(var(--sand-rgb), 0.55); box-shadow: var(--shadow-md); }
+.post-cover img { display: block; width: 100%; height: auto; }
+.post-content { font-size: 1.1rem; line-height: 1.8; }
+.post-content p, .post-content li { color: var(--ink); }
+.post-content p { margin-bottom: 1.15em; }
+.post-lead { font-size: 1.28rem; line-height: 1.6; font-weight: 600; }
+.post-content h2 { font-size: clamp(1.5rem, 3.4vw, 1.9rem); margin: 2em 0 0.6em; position: relative; padding-left: 30px; }
+.post-content h2::before { content: "✦"; position: absolute; left: 0; top: 0.12em; font-size: 0.75em; color: var(--gold); }
+.post-content strong { color: var(--ink); font-weight: 800; }
+.post-points, .post-steps { list-style: none; padding: 0; margin: 0 0 1.3em; display: grid; gap: 14px; }
+.post-points li { position: relative; padding: 18px 20px 18px 50px; background: var(--cream-soft); border-radius: var(--radius-md); border: 1px solid rgba(var(--sand-rgb), 0.6); }
+.post-points li::before { content: "✦"; position: absolute; left: 20px; top: 18px; color: var(--sand-dark); }
+.post-steps { counter-reset: step; }
+.post-steps li { counter-increment: step; position: relative; padding: 4px 0 4px 58px; }
+.post-steps li::before { content: counter(step); position: absolute; left: 0; top: 4px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: var(--white); font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
+.post-pull { margin: 1.6em 0; padding: 28px 52px 28px 30px; border-radius: var(--radius-lg); background: linear-gradient(150deg, rgba(var(--sand-rgb), 0.45), rgba(var(--gold-rgb), 0.18)); position: relative; }
+.post-pull p { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.35rem, 3vw, 1.7rem); line-height: 1.35; color: var(--ink); margin: 0; }
+.post-pull::after { content: "✦"; position: absolute; right: 22px; top: 14px; color: var(--gold); font-size: 1.2rem; }
+.post-cta { margin: 2.4em 0 1.8em; padding: 30px; border-radius: var(--radius-lg); background: var(--ink); text-align: center; }
+.post-cta p { color: var(--cream-soft); }
+.post-cta .post-cta-title { font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; color: var(--sand); margin-bottom: 8px; }
+.post-signoff { font-family: var(--font-script); font-size: 1.6rem; line-height: 1.3; color: var(--ink); }
+.post-signoff span { color: var(--gold); font-size: 2rem; }
+.post-source { font-size: 0.92rem; color: var(--ink-soft) !important; border-top: 1px dashed rgba(var(--sand-rgb), 0.9); padding-top: 18px; margin-top: 30px; }
+.post-source a { color: var(--gold); font-weight: 700; }
+@media (max-width: 640px) {
+  .post-content { font-size: 1.04rem; }
+  .post-card-body { padding: 20px 20px 24px; }
+  .post-cta, .post-pull { padding: 24px 20px; }
+  .post-steps li { padding-left: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-card, .post-card-media img { transition: none; }
+}
+.spooky .post-card, .spooky .post-points li { background: var(--cream-soft); }
