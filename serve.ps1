@@ -33,6 +33,9 @@ while ($listener.IsListening) {
     if ($localPath -eq "/") { $localPath = "/index.html" }
     $filePath = Join-Path $root ($localPath.TrimStart("/") -replace "/", "\")
 
+    # Clean URLs: /about serves about.html, like GitHub Pages does
+    if (-not (Test-Path $filePath -PathType Leaf) -and (Test-Path "$filePath.html" -PathType Leaf)) { $filePath = "$filePath.html" }
+
     if (Test-Path $filePath -PathType Leaf) {
         $ext = [System.IO.Path]::GetExtension($filePath).ToLower()
         $contentType = if ($mime.ContainsKey($ext)) { $mime[$ext] } else { "application/octet-stream" }

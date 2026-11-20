@@ -17,21 +17,21 @@
 
 <header class="site-header" id="top">
   <div class="header-inner">
-    <a href="index.html" class="brand" aria-label="Maya Kalen home, click to cast a spell">
+    <a href="/" class="brand" aria-label="Maya Kalen home, click to cast a spell">
       <span class="brand-text">
         <span class="brand-name">Maya Kalen</span>
         <span class="brand-role">Web Developer &amp; Designer</span>
       </span>
     </a>
     <nav class="site-nav" id="site-nav">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="services.html" class="nav-link">Services</a>
-      <a href="toolkit.html" class="nav-link">Toolkit</a>
-      <a href="process.html" class="nav-link">Process</a>
-      <a href="portfolio.html" class="nav-link">Portfolio</a>
-      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="/" class="nav-link">Home</a>
+      <a href="/services" class="nav-link">Services</a>
+      <a href="/toolkit" class="nav-link">Toolkit</a>
+      <a href="/process" class="nav-link">Process</a>
+      <a href="/portfolio" class="nav-link">Portfolio</a>
+      <a href="/contact" class="nav-link">Contact</a>
     </nav>
-    <a href="contact.html" class="btn btn-primary btn-small header-cta magnetic">Let's Talk</a>
+    <a href="/contact" class="btn btn-primary btn-small header-cta magnetic">Let's Talk</a>
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -61,10 +61,10 @@
       <p class="section-lede invite-lede" id="thank-you-message">
         Maya's magic will reach you soon. Keep an eye on your inbox.
       </p>
-      <a href="index.html" class="btn btn-primary magnetic btn-glow">Back to Home</a>
+      <a href="/" class="btn btn-primary magnetic btn-glow">Back to Home</a>
 
       <div class="contact-pills">
-        <a class="contact-pill" href="portfolio.html">
+        <a class="contact-pill" href="/portfolio">
           <span aria-hidden="true">🪄</span> Browse the Spellbook While You Wait
         </a>
       </div>
@@ -82,7 +82,7 @@
 
   <div class="container footer-main">
     <div class="footer-brand">
-      <a href="index.html" class="footer-logo">Maya Kalen</a>
+      <a href="/" class="footer-logo">Maya Kalen</a>
       <p class="footer-role">Web Developer &amp; Designer</p>
       <p class="footer-blurb">Websites that feel a little like magic, built by hand, one spell at a time.</p>
       <div class="footer-chips">
@@ -94,13 +94,13 @@
     <nav class="footer-map" aria-label="Footer">
       <p class="footer-heading">Wander the Map</p>
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="toolkit.html">Toolkit</a></li>
-        <li><a href="process.html">Process</a></li>
-        <li><a href="portfolio.html">Portfolio</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/toolkit">Toolkit</a></li>
+        <li><a href="/process">Process</a></li>
+        <li><a href="/portfolio">Portfolio</a></li>
+        <li><a href="/contact">Contact</a></li>
       </ul>
     </nav>
 
@@ -136,12 +136,19 @@
 <script src="js/script.js"></script>
 <script>
   (function () {
-    var params = new URLSearchParams(window.location.search);
-    var name = params.get('name');
-    if (name) {
+    var email = null;
+    try {
+      email = sessionStorage.getItem('mayaMagicWishEmail');
+      sessionStorage.removeItem('mayaMagicWishEmail');
+    } catch (err) { /* storage blocked: keep the generic message */ }
+    // Old links may still carry the email in the address bar; strip it out
+    if (window.location.search) {
+      history.replaceState(null, '', window.location.pathname + window.location.hash);
+    }
+    if (email) {
       var el = document.getElementById('thank-you-message');
       if (el) {
-        el.textContent = "Maya's magic will reach you soon at " + name + ". Keep an eye on your inbox.";
+        el.textContent = "Maya's magic will reach you soon at " + email + ". Keep an eye on your inbox.";
       }
     }
   })();

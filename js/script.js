@@ -2,6 +2,15 @@
 // Maya Kalen — Maya Magic Portfolio
 // ==========================================================================
 
+// ---- Clean addresses: old links like /about.html show as /about ----
+(function () {
+  const path = window.location.pathname;
+  if (/\.html$/.test(path) && window.location.protocol !== 'file:') {
+    const clean = path.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+    history.replaceState(null, '', clean + window.location.search + window.location.hash);
+  }
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
 
   // ---- Spooky season: Halloween mode switches itself on from Oct 24 to
@@ -634,7 +643,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const avatarBubble = document.getElementById('avatar-bubble');
   if (mayaAvatar && avatarBubble) {
     const FACTS = [
-      '7+ years turning ideas into working websites.',
+      '8+ years turning ideas into working websites.',
       "Bachelor's degree in Computer Science and Engineering.",
       'Fluent in WordPress, Shopify, Webflow, HubSpot, Squarespace, Wix and Go High Level.',
       'Comfortable in HTML, CSS, JavaScript, PHP, React and Node.',
@@ -851,7 +860,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Fun fact: I have opinions about Comic Sans.',
       'Still here. Still magic. Carry on. 🪄',
       'Just floating here, guarding the portfolio.',
-      'Seven years of magic and I have seen things.',
+      'Eight years of magic and I have seen things.',
       'Don’t mind me. I am load-bearing decoration.',
       'I do not do tricks. I do spells. Big difference.',
       'Nine lives, zero of them spent debugging CSS.',
@@ -1063,7 +1072,9 @@ document.addEventListener('DOMContentLoaded', () => {
       })
         .then((res) => {
           if (res.ok) {
-            window.location.href = `thank-you.html?name=${encodeURIComponent(email)}`;
+            // Hand the email to the thank-you page privately (never in the URL)
+            try { sessionStorage.setItem('mayaMagicWishEmail', email); } catch (err) { /* storage blocked */ }
+            window.location.href = '/thank-you';
           } else {
             throw new Error('Form submission failed');
           }
@@ -1244,7 +1255,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <p class="leave-score"></p>
         <div class="gate-actions">
           <button type="button" class="btn btn-primary leave-stay">Stay and explore</button>
-          <a href="contact.html" class="btn btn-outline">Say hi before I go</a>
+          <a href="/contact" class="btn btn-outline">Say hi before I go</a>
         </div>
         <button type="button" class="leave-hint">Need a hint?</button>
       </div>`;
