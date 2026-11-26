@@ -166,32 +166,69 @@
 
 <!-- ================= CONSTELLATION STATS ================= -->
 <section class="constellation-section" id="metrics">
-  <div class="floaties" aria-hidden="true">
-    <span class="floaty spark" style="top:10%; left:10%; animation-duration:7.4s;">✦</span>
-    <span class="floaty spark small" style="bottom:14%; right:8%; animation-duration:6.8s; animation-delay:.4s;">✦</span>
-    <span class="floaty prop small alt" style="top:8%; right:16%; animation-duration:8.6s; animation-delay:.6s;">🌟</span>
-    <span class="floaty prop small" style="bottom:10%; left:16%; animation-duration:7.8s; animation-delay:.2s;">🪄</span>
+  <div class="night-stars" aria-hidden="true">
+    <span style="top:12%; left:6%;"></span><span style="top:28%; left:22%; animation-delay:1.2s;"></span>
+    <span style="top:8%; left:41%; animation-delay:.6s;"></span><span style="top:22%; left:63%; animation-delay:2s;"></span>
+    <span style="top:70%; left:9%; animation-delay:1.6s;"></span><span style="top:84%; left:34%; animation-delay:.3s;"></span>
+    <span style="top:78%; left:71%; animation-delay:2.4s;"></span><span style="top:56%; left:93%; animation-delay:.9s;"></span>
+    <span style="top:40%; left:3%; animation-delay:2.8s;"></span><span style="top:90%; left:88%; animation-delay:1.4s;"></span>
   </div>
+  <span class="night-moon" aria-hidden="true"></span>
+  <span class="night-shooting" aria-hidden="true"></span>
   <div class="container">
-    <div class="constellation" data-animate>
-      <svg class="const-line" viewBox="0 0 760 200" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M120,120 C220,40 300,150 380,70 C460,150 540,40 640,120" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="2 12" stroke-linecap="round"/>
+    <p class="eyebrow potion-eyebrow" data-animate>Brewed Over the Years</p>
+    <div class="constellation potion-row" data-animate>
+      <svg class="const-line potion-line" viewBox="0 0 760 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M127,40 C220,0 300,70 380,30 C460,70 540,0 633,40" fill="none" stroke="var(--sand)" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
       </svg>
-      <div class="const-node">
-        <span class="const-circle"><span class="const-num">150+</span></span>
+
+      <div class="potion" style="--liquid: var(--gold); --level: 62px;">
+        <svg class="potion-bottle" viewBox="0 0 120 160" aria-hidden="true">
+          <defs><clipPath id="potion-clip-1"><path d="M48 20h24v34a48 48 0 1 1-24 0z"/></clipPath></defs>
+          <g clip-path="url(#potion-clip-1)">
+            <g class="potion-liquid"><path class="potion-wave" d="M-120 0q15-7 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V200H-120z"/></g>
+            <circle class="bubble" cx="44" cy="140" r="3"/><circle class="bubble b2" cx="70" cy="146" r="2"/><circle class="bubble b3" cx="58" cy="150" r="2.5"/>
+          </g>
+          <path class="potion-glass" d="M48 20h24v34a48 48 0 1 1-24 0z"/>
+          <path class="potion-shine" d="M30 84a34 34 0 0 1 12-18"/>
+          <rect class="potion-cork" x="45" y="7" width="30" height="15" rx="4"/>
+        </svg>
+        <span class="potion-label"><span class="const-num" data-count="150" data-suffix="+">150+</span></span>
         <span class="const-label">Projects Completed</span>
       </div>
-      <div class="const-node">
-        <span class="const-circle"><span class="const-num">100%</span></span>
+
+      <div class="potion" style="--liquid: var(--green); --level: 64px;">
+        <svg class="potion-bottle" viewBox="0 0 120 160" aria-hidden="true">
+          <defs><clipPath id="potion-clip-2"><path d="M50 20h20v40l34 72q4 12-10 12H26q-14 0-10-12l34-72z"/></clipPath></defs>
+          <g clip-path="url(#potion-clip-2)">
+            <g class="potion-liquid"><path class="potion-wave" d="M-120 0q15-7 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V200H-120z"/></g>
+            <circle class="bubble" cx="50" cy="140" r="3"/><circle class="bubble b2" cx="74" cy="144" r="2"/><circle class="bubble b3" cx="62" cy="150" r="2.5"/>
+          </g>
+          <path class="potion-glass" d="M50 20h20v40l34 72q4 12-10 12H26q-14 0-10-12l34-72z"/>
+          <path class="potion-shine" d="M44 74l-18 40"/>
+          <rect class="potion-cork" x="46" y="7" width="28" height="15" rx="4"/>
+        </svg>
+        <span class="potion-label"><span class="const-num" data-count="100" data-suffix="%">100%</span></span>
         <span class="const-label">Client Satisfaction</span>
       </div>
-      <div class="const-node">
-        <span class="const-circle"><span class="const-num">8+</span></span>
+
+      <div class="potion" style="--liquid: var(--sand); --level: 72px;">
+        <svg class="potion-bottle" viewBox="0 0 120 160" aria-hidden="true">
+          <defs><clipPath id="potion-clip-3"><path d="M50 20h20v22q26 8 26 34v58q0 12-12 12H36q-12 0-12-12V76q0-26 26-34z"/></clipPath></defs>
+          <g clip-path="url(#potion-clip-3)">
+            <g class="potion-liquid"><path class="potion-wave" d="M-120 0q15-7 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V200H-120z"/></g>
+            <circle class="bubble" cx="42" cy="140" r="3"/><circle class="bubble b2" cx="76" cy="142" r="2"/><circle class="bubble b3" cx="60" cy="150" r="2.5"/>
+          </g>
+          <path class="potion-glass" d="M50 20h20v22q26 8 26 34v58q0 12-12 12H36q-12 0-12-12V76q0-26 26-34z"/>
+          <path class="potion-shine" d="M32 80v40"/>
+          <rect class="potion-cork" x="46" y="7" width="28" height="15" rx="4"/>
+        </svg>
+        <span class="potion-label"><span class="const-num" data-count="8" data-suffix="+">8+</span></span>
         <span class="const-label">Years of Experience</span>
       </div>
     </div>
     <p class="constellation-caption" data-animate>
-      Plus <strong>7</strong> core platforms, <strong>30+</strong> tools and technologies, and <strong>34+</strong> projects in the spellbook.
+      Plus <strong>7</strong> core platforms, <strong>30+</strong> tools and technologies, and <strong>38</strong> live projects in the spellbook.
     </p>
   </div>
 </section>

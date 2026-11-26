@@ -93,6 +93,131 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---- Process journey: draw the trail through the real badge positions ----
   const journey = document.getElementById('journey');
+  // ---- Home stats: numbers count up while the potion bottles fill ----
+  const potionRow = document.querySelector('.potion-row');
+  if (potionRow && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const counters = [...potionRow.querySelectorAll('[data-count]')];
+    counters.forEach((el) => { el.textContent = `0${el.dataset.suffix || ''}`; });
+    new IntersectionObserver((entries, obs) => {
+      if (!entries[0].isIntersecting) return;
+      obs.disconnect();
+      const start = performance.now() + 300;
+      const duration = 2000;
+      const tick = (now) => {
+        const t = Math.min(Math.max((now - start) / duration, 0), 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        counters.forEach((el) => { el.textContent = `${Math.round(Number(el.dataset.count) * eased)}${el.dataset.suffix || ''}`; });
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.35 }).observe(potionRow);
+  }
+
+  // ---- Potions are unstable: tap one and it blows its cork, bursts into
+  // flames and sparks, spills everywhere, then quietly refills itself ----
+  const potions = document.querySelectorAll('.potion');
+  if (potions.length) {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rand = (min, max) => min + Math.random() * (max - min);
+    const piece = (layer, cls, vars) => {
+      const el = document.createElement('span');
+      el.className = cls;
+      Object.entries(vars).forEach(([k, v]) => el.style.setProperty(k, v));
+      layer.appendChild(el);
+    };
+    const explode = (potion) => {
+      if (potion.classList.contains('is-shaking') || potion.classList.contains('is-boom')) return;
+      const layer = document.createElement('span');
+      layer.className = 'potion-fx';
+      layer.setAttribute('aria-hidden', 'true');
+      potion.appendChild(layer);
+      const rect = potion.querySelector('.potion-bottle').getBoundingClientRect();
+      document.dispatchEvent(new CustomEvent('magic:potion', { detail: { x: rect.left + rect.width / 2, y: rect.top + 20 } }));
+
+      if (calm) {
+        for (let i = 0; i < 8; i += 1) piece(layer, 'fx-spark', { '--dx': `${rand(-70, 70)}px`, '--dy': `${rand(-90, -20)}px`, '--d': `${rand(0, 0.2)}s` });
+        setTimeout(() => layer.remove(), 1400);
+        return;
+      }
+
+      potion.classList.add('is-shaking');
+      setTimeout(() => {
+        potion.classList.remove('is-shaking');
+        potion.classList.add('is-boom');
+        piece(layer, 'fx-flash', {});
+        for (let i = 0; i < 7; i += 1) piece(layer, 'fx-flame', { '--dx': `${rand(-26, 26)}px`, '--h': `${rand(34, 58)}px`, '--d': `${rand(0, 0.5)}s`, '--t': `${rand(0.7, 1.1)}s`, '--r': `${rand(-14, 14)}deg` });
+        for (let i = 0; i < 22; i += 1) {
+          const a = rand(-Math.PI * 0.95, -Math.PI * 0.05);
+          const dist = rand(60, 140);
+          piece(layer, i % 3 ? 'fx-spark' : 'fx-spark fx-star', { '--dx': `${Math.cos(a) * dist}px`, '--dy': `${Math.sin(a) * dist}px`, '--d': `${rand(0, 0.15)}s` });
+        }
+        for (let i = 0; i < 10; i += 1) {
+          const side = i % 2 ? 1 : -1;
+          piece(layer, 'fx-drop', { '--dx': `${side * rand(30, 110)}px`, '--up': `${rand(-70, -30)}px`, '--d': `${rand(0, 0.25)}s`, '--s': `${rand(6, 11)}px` });
+        }
+        for (let i = 0; i < 4; i += 1) piece(layer, 'fx-smoke', { '--dx': `${rand(-30, 30)}px`, '--d': `${0.3 + i * 0.25}s` });
+        piece(layer, 'fx-puddle', {});
+        piece(layer, 'fx-cork', { '--dx': `${rand(-60, 60)}px`, '--r': `${rand(-540, 540)}deg` });
+      }, 520);
+      setTimeout(() => potion.classList.remove('is-boom'), 3400);
+      setTimeout(() => layer.remove(), 4400);
+    };
+    potions.forEach((potion) => {
+      potion.setAttribute('tabindex', '0');
+      potion.setAttribute('role', 'button');
+      potion.setAttribute('aria-label', `${potion.querySelector('.const-label')?.textContent || 'Potion'}. Careful, this potion is unstable.`);
+      potion.addEventListener('click', () => explode(potion));
+      potion.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); explode(potion); }
+      });
+    });
+  }
+
+  // ---- About: Things Maya Loves cards wake up on hover, or on tap/Enter ----
+  const loveCards = [...document.querySelectorAll('[data-love]')];
+  if (loveCards.length) {
+    const canHover = window.matchMedia('(hover: hover)').matches;
+    const calmLove = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const feast = (card) => {
+      if (calmLove) return;
+      const r = card.querySelector('.love-icon').getBoundingClientRect();
+      ['🍝', '🥖', '🧄', '🍝', '✨', '🥖'].forEach((emoji, i) => {
+        const pop = document.createElement('span');
+        pop.className = 'love-pop';
+        pop.textContent = emoji;
+        pop.style.left = `${r.left + r.width / 2}px`;
+        pop.style.top = `${r.top + r.height / 2}px`;
+        const a = -Math.PI * (0.1 + (0.8 * i) / 5);
+        pop.style.setProperty('--dx', `${Math.cos(a) * 80}px`);
+        pop.style.setProperty('--dy', `${Math.sin(a) * 80}px`);
+        pop.style.setProperty('--r', `${(Math.random() - 0.5) * 80}deg`);
+        document.body.appendChild(pop);
+        setTimeout(() => pop.remove(), 1200);
+      });
+    };
+    const toggle = (card) => {
+      const on = !card.classList.contains('is-on');
+      loveCards.forEach((c) => c.classList.remove('is-on'));
+      card.classList.toggle('is-on', on);
+    };
+    loveCards.forEach((card) => {
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-pressed', 'false');
+      card.addEventListener('click', () => {
+        if (!canHover) toggle(card);
+        if (card.classList.contains('love-card--food')) feast(card);
+        loveCards.forEach((c) => c.setAttribute('aria-pressed', String(c.classList.contains('is-on'))));
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        toggle(card);
+        if (card.classList.contains('love-card--food')) feast(card);
+        loveCards.forEach((c) => c.setAttribute('aria-pressed', String(c.classList.contains('is-on'))));
+      });
+    });
+  }
+
   if (journey) {
     const svgLine = journey.querySelector('.journey-line');
     const glow = journey.querySelector('.journey-glow');
@@ -1106,6 +1231,7 @@ document.addEventListener('DOMContentLoaded', () => {
     gate: { label: 'Brave soul, you dared to enter', hint: 'The home page guards the Spellbook. Dare to enter it.' },
     cat: { label: 'You caught Midnight, Wisp\'s shy cousin', hint: 'A shy black cat peeks out between sections. Catch her if you can.' },
     spell: { label: 'You spoke the secret word', hint: 'Every wizard knows the magic word. Just type it, anywhere on the page.' },
+    potion: { label: 'Oops, you blew up a potion', hint: 'The potions on the home page look a little unstable. Give one a tap.' },
     // a seasonal bonus: it only appears in spooky season and never counts
     // against the regular 12, so the hunt stays fair the rest of the year
     pumpkin: { label: 'You found the hidden pumpkin', hint: 'A pumpkin is hiding somewhere on every page this Halloween. Look low, near the corners.', points: 13, bonus: true },
@@ -1205,6 +1331,7 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (t.closest('#gate-yes')) findEgg('gate', ...at);
   });
   document.addEventListener('magic:book', () => findEgg('book'));
+  document.addEventListener('magic:potion', (e) => findEgg('potion', e.detail?.x, e.detail?.y));
 
   // the moon in the footer is secretly clickable
   const footerMoon = document.querySelector('.footer-moon');

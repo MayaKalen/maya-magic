@@ -21,6 +21,7 @@
   <symbol id="icon-mic" viewBox="0 0 48 48"><rect x="18" y="6" width="12" height="22" rx="6"/><path d="M12 22a12 12 0 0 0 24 0"/><path d="M24 34v8"/><path d="M16 42h16"/></symbol>
   <symbol id="icon-film" viewBox="0 0 48 48"><rect x="6" y="16" width="36" height="26" rx="2"/><path d="M6 16l6-8h8l-6 8Z"/><path d="M20 16l6-8h8l-6 8Z"/><path d="M34 16l4-8h4l-4 8Z"/></symbol>
   <symbol id="icon-palette" viewBox="0 0 48 48"><path d="M24 6C13 6 6 14 6 24c0 8 5 12 10 12 3 0 3-2 3-4s1-3 3-3h6c5 0 8-4 8-9C36 12 31 6 24 6Z"/><circle cx="16" cy="20" r="2.4" fill="currentColor" stroke="none"/><circle cx="24" cy="15" r="2.4" fill="currentColor" stroke="none"/><circle cx="32" cy="20" r="2.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-castle" viewBox="0 0 48 48"><path d="M8 41V21h5v4h4v-4h4V12h6v9h4v4h4v-4h5v20Z"/><path d="M21 41v-7a3 3 0 0 1 6 0v7"/><path d="M24 12V5l6 2.5L24 10"/></symbol>
   <symbol id="icon-quote" viewBox="0 0 48 48"><path d="M10 24c0-8 5-13 12-14v6c-4 1-6 4-6 8h6v12H10Z"/><path d="M26 24c0-8 5-13 12-14v6c-4 1-6 4-6 8h6v12H26Z"/></symbol>
 </svg>
 
@@ -280,30 +281,94 @@
     </div>
 
     <div class="loves-grid">
-      <div class="love-card sparkle-host" data-animate>
-        <span class="love-icon" aria-hidden="true"><svg class="icon"><use href="#icon-food"/></svg></span>
+      <div class="love-card love-card--food sparkle-host" data-animate data-love tabindex="0">
+        <span class="love-hint" aria-hidden="true">✦ <span class="hint-hover">hover</span><span class="hint-tap">tap</span> me</span>
+        <span class="love-icon" aria-hidden="true"><svg class="icon"><use href="#icon-food"/></svg><span class="steam"><i></i><i></i><i></i></span></span>
         <span class="love-label">Favorite Food</span>
         <p class="love-value">Alfredo pasta, always with garlic bread</p>
       </div>
-      <div class="love-card sparkle-host" data-animate>
+      <div class="love-card love-card--song sparkle-host" data-animate data-love tabindex="0">
+        <span class="love-hint" aria-hidden="true">✦ <span class="hint-hover">hover</span><span class="hint-tap">tap</span> me</span>
+        <span class="vinyl" aria-hidden="true"><span class="vinyl-label">✦</span></span>
         <span class="love-icon" aria-hidden="true"><svg class="icon"><use href="#icon-music"/></svg></span>
-        <span class="love-label">Favorite Song</span>
-        <p class="love-value">Summer of Love</p>
+        <span class="love-label">Favorite Song <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+        <p class="love-value">Pray For Me</p>
+        <p class="love-sub">The Weeknd &amp; Kendrick Lamar</p>
       </div>
-      <div class="love-card sparkle-host" data-animate>
-        <span class="love-icon" aria-hidden="true"><svg class="icon"><use href="#icon-mic"/></svg></span>
+      <div class="love-card love-card--artist sparkle-host" data-animate data-love tabindex="0">
+        <span class="love-hint" aria-hidden="true">✦ <span class="hint-hover">hover</span><span class="hint-tap">tap</span> me</span>
+        <span class="love-icon" aria-hidden="true"><svg class="icon"><use href="#icon-mic"/></svg><span class="rings"><i></i><i></i><i></i></span></span>
         <span class="love-label">Favorite Artist</span>
         <p class="love-value">The Weeknd</p>
       </div>
-      <div class="love-card sparkle-host" data-animate>
+      <div class="love-card love-card--watch sparkle-host" data-animate data-love tabindex="0">
+        <span class="love-hint" aria-hidden="true">✦ <span class="hint-hover">hover</span><span class="hint-tap">tap</span> me</span>
         <span class="love-icon" aria-hidden="true"><svg class="icon"><use href="#icon-film"/></svg></span>
         <span class="love-label">Favorite Watch</span>
         <p class="love-value">Suits and Pirates of the Caribbean</p>
+        <span class="sea" aria-hidden="true">
+          <span class="chase">
+            <svg class="kraken" viewBox="0 0 64 52">
+              <g class="tentacles" fill="none" stroke="#6f8f5c" stroke-width="5" stroke-linecap="round">
+                <path class="t1" d="M14 40q-8 4-10 -4"/><path class="t2" d="M22 44q-2 8 -10 7"/><path class="t3" d="M42 44q2 8 10 7"/><path class="t4" d="M50 40q8 4 10 -4"/>
+              </g>
+              <path d="M8 40C6 18 18 4 32 4s26 14 24 36c-4 6-44 6-48 0z" fill="#9fc088"/>
+              <circle cx="20" cy="18" r="2.4" fill="#6f8f5c"/><circle cx="44" cy="14" r="2" fill="#6f8f5c"/><circle cx="38" cy="30" r="1.8" fill="#6f8f5c"/>
+              <circle cx="24" cy="24" r="6" fill="#fff"/><circle cx="40" cy="24" r="6" fill="#fff"/>
+              <circle class="pupil" cx="27" cy="25" r="3" fill="#2b201a"/><circle class="pupil" cx="43" cy="25" r="3" fill="#2b201a"/>
+              <path d="M24 34q8 7 16 0z" fill="#614124"/><path d="M27 34l2 3 2-3M33 34l2 3 2-3" fill="#fff"/>
+            </svg>
+            <span class="runner runner--suit">
+              <svg viewBox="0 0 30 46">
+                <g class="leg l1"><rect x="11" y="31" width="4" height="13" rx="2" fill="#2b3550"/><rect x="10" y="42" width="7" height="3" rx="1.5" fill="#1d1410"/></g>
+                <g class="leg l2"><rect x="16" y="31" width="4" height="13" rx="2" fill="#2b3550"/><rect x="15" y="42" width="7" height="3" rx="1.5" fill="#1d1410"/></g>
+                <g class="arm a1"><rect x="7" y="19" width="3.5" height="11" rx="1.75" fill="#2b3550"/><rect x="3" y="28" width="9" height="7" rx="1.5" fill="#8a5a33"/></g>
+                <rect x="9" y="17" width="13" height="16" rx="3" fill="#2b3550"/>
+                <path d="M13 17l2.5 6 2.5-6z" fill="#fff"/><path d="M15.5 19l-1 6 1 2 1-2z" fill="#CC704B"/>
+                <g class="arm a2"><rect x="20.5" y="19" width="3.5" height="11" rx="1.75" fill="#2b3550"/></g>
+                <circle cx="15.5" cy="10" r="6" fill="#e8b98f"/>
+                <path d="M9.5 9c0-5 3-7 6-7s6 2 6 6c-2-2-6-3-12 1z" fill="#3a2414"/>
+                <circle cx="17.5" cy="10" r="0.9" fill="#2b201a"/><ellipse cx="17.5" cy="13.5" rx="1.4" ry="1.1" fill="#7a3b26"/>
+              </svg>
+            </span>
+            <span class="runner runner--pirate">
+              <svg viewBox="0 0 30 46">
+                <g class="leg l1"><rect x="11" y="31" width="4" height="13" rx="2" fill="#4d321c"/><rect x="10" y="41" width="7" height="4" rx="1.5" fill="#1d1410"/></g>
+                <g class="leg l2"><rect x="16" y="31" width="4" height="13" rx="2" fill="#4d321c"/><rect x="15" y="41" width="7" height="4" rx="1.5" fill="#1d1410"/></g>
+                <g class="arm a1"><rect x="7" y="19" width="3.5" height="11" rx="1.75" fill="#8a3f22"/></g>
+                <rect x="9" y="17" width="13" height="16" rx="3" fill="#8a3f22"/>
+                <path d="M12 17l3.5 7 3.5-7z" fill="#fdf6e9"/><rect x="9" y="27" width="13" height="2.5" fill="#E8C07D"/>
+                <g class="arm a2"><rect x="20.5" y="19" width="3.5" height="11" rx="1.75" fill="#8a3f22"/><path d="M22 29l6-9" stroke="#c9c2b6" stroke-width="1.6" stroke-linecap="round"/></g>
+                <circle cx="15.5" cy="11" r="6" fill="#d9a77c"/>
+                <path d="M9.5 10l-1.5 9M10.5 11l-.5 8M21.5 10l1 7" stroke="#2b201a" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M9.5 9.5q6-4 12 0v-1.5q-6-3-12 0z" fill="#CC704B"/>
+                <path d="M4 7q11.5-6 23 0q-4-1-6 0q-2-6-5.5-6t-5.5 6q-2-1-6 0z" fill="#2b201a"/>
+                <circle cx="17.5" cy="11" r="0.9" fill="#2b201a"/><path d="M14 15q2.5 2 5 0" stroke="#2b201a" stroke-width="1.2" fill="none"/>
+              </svg>
+            </span>
+            <span class="yikes">AAAH!</span>
+          </span>
+        </span>
       </div>
-      <div class="love-card sparkle-host" data-animate>
+      <div class="love-card love-card--color sparkle-host" data-animate data-love tabindex="0">
+        <span class="love-hint" aria-hidden="true">✦ <span class="hint-hover">hover</span><span class="hint-tap">tap</span> me</span>
+        <span class="night-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         <span class="love-icon" aria-hidden="true"><svg class="icon"><use href="#icon-palette"/></svg></span>
         <span class="love-label">Favorite Color</span>
         <p class="love-value">Black</p>
+      </div>
+      <div class="love-card love-card--place sparkle-host" data-animate data-love tabindex="0">
+        <span class="love-hint" aria-hidden="true">✦ <span class="hint-hover">hover</span><span class="hint-tap">tap</span> me</span>
+        <span class="highlands" aria-hidden="true">
+          <span class="cloud c1"></span><span class="cloud c2"></span>
+          <span class="plane">✈</span>
+          <span class="hill h1"></span><span class="hill h2"></span>
+          <svg class="castle" viewBox="0 0 48 48"><path d="M8 41V21h5v4h4v-4h4V12h6v9h4v4h4v-4h5v20Z"/><path d="M24 12V5l6 2.5L24 10"/></svg>
+        </span>
+        <span class="love-icon" aria-hidden="true"><svg class="icon"><use href="#icon-castle"/></svg></span>
+        <span class="love-label">Dream Place</span>
+        <p class="love-value">Scotland</p>
+        <p class="love-sub">Top of my someday list. I really want to visit once.</p>
       </div>
       <div class="love-card love-card--quote sparkle-host" data-animate>
         <span class="love-icon" aria-hidden="true"><svg class="icon"><use href="#icon-quote"/></svg></span>
