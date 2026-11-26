@@ -3396,3 +3396,168 @@ html.spooky {
 .love-card--watch:is(:hover, .is-on) .yikes { animation: yikes 0.64s ease-in-out infinite alternate; }
 @keyframes yikes { from { opacity: 0.6; transform: rotate(-6deg) scale(0.9); } to { opacity: 1; transform: rotate(4deg) scale(1.1); } }
 .love-card--watch .ship, .love-card--watch .briefcase { display: none; }
+
+/* ==========================================================================
+   Thanksgiving mode: the .thanks class, set by the script from Thanksgiving
+   Day through Cyber Monday
+   ========================================================================== */
+.thanks-toggle { border-color: var(--gold); }
+
+/* the warm banner */
+.thanks-banner { background: linear-gradient(90deg, #614124, #8a4f2c 50%, #614124); }
+.thanks-banner p { color: #fdf6e9; }
+.thanks-banner strong { color: #E8C07D; }
+
+/* a warmer glow in the hero */
+.thanks .hero .blob-green { background: radial-gradient(circle, rgba(204, 112, 75, 0.42), rgba(204, 112, 75, 0) 70%); }
+.thanks .hero .blob-tan { background: radial-gradient(circle, rgba(232, 192, 125, 0.55), rgba(232, 192, 125, 0) 70%); }
+
+/* Wisp borrows a pilgrim hat */
+.thanks .wisp::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  z-index: 2;
+  width: 36px;
+  height: 30px;
+  translate: -48% 0;
+  rotate: -12deg;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34'%3E%3Cellipse cx='20' cy='29' rx='19' ry='4.5' fill='%232b201a'/%3E%3Cpath d='M10 29 12 5q8-3 16 0l2 24z' fill='%232b201a'/%3E%3Crect x='11' y='19' width='18' height='5.5' fill='%238a5a33'/%3E%3Crect x='16' y='18' width='8' height='7.5' rx='1' fill='none' stroke='%23E8C07D' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* the falling leaves */
+.leaf-sky { position: fixed; inset: 0; z-index: 150; pointer-events: none; overflow: hidden; }
+.leaf-sky[hidden] { display: none; }
+.falling-leaf {
+  position: absolute;
+  top: -60px;
+  padding: 8px;
+  border: 0;
+  background: none;
+  font-size: var(--leaf-size, 1.8rem);
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: leafFall var(--leaf-dur, 12s) linear forwards;
+}
+.falling-leaf span { display: inline-block; animation: leafSway var(--leaf-sway, 2.6s) ease-in-out infinite alternate; filter: drop-shadow(0 3px 4px rgba(97, 65, 36, 0.25)); }
+.falling-leaf:hover span { scale: 1.2; }
+.falling-leaf:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 50%; }
+.falling-leaf.caught { animation-play-state: paused; pointer-events: none; }
+.falling-leaf.caught span { animation: leafCaught 0.6s ease-out forwards; }
+@keyframes leafFall {
+  0% { transform: translate(0, 0); opacity: 0; }
+  6% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate(var(--leaf-drift, 0), calc(100vh + 80px)); opacity: 0; }
+}
+@keyframes leafSway { from { transform: translateX(-22px) rotate(-28deg); } to { transform: translateX(22px) rotate(28deg); } }
+@keyframes leafCaught { 0% { scale: 1; opacity: 1; } 40% { scale: 1.7; rotate: 200deg; } 100% { scale: 0.2; rotate: 360deg; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .falling-leaf { animation: leafFade 6s ease forwards; }
+  .falling-leaf span { animation: none; }
+  .falling-leaf.caught span { animation: none; opacity: 0; }
+  @keyframes leafFade { 0%, 100% { opacity: 0; } 15%, 85% { opacity: 1; } }
+}
+
+/* seasonal potions: a little flavor tag above each bottle */
+.potion-flavor { display: none; }
+.thanks .potion-flavor {
+  display: block;
+  order: -1;
+  margin-bottom: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 248, 234, 0.12);
+  border: 1px solid color-mix(in srgb, var(--liquid) 70%, transparent);
+  color: var(--sand);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* the free homepage audit on the Contact page */
+.audit-offer {
+  position: relative;
+  margin: 28px auto 0;
+  max-width: 560px;
+  padding: 24px 26px 26px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fbefdc, #f4dcc0);
+  border: 2px dashed #CC704B;
+  text-align: center;
+}
+.audit-offer[hidden] { display: none; }
+.audit-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #614124;
+  color: #fdf6e9;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.audit-offer h3 { margin: 0 0 8px; color: #614124; }
+.audit-offer p { margin: 0 0 16px; color: #614124; font-size: 0.95rem; }
+
+/* the Thanksgiving gift: a floating button on every page and a band on home */
+.gift-fab {
+  position: fixed;
+  right: 24px; bottom: 92px;
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px 11px 12px;
+  border-radius: 999px;
+  background: #614124;
+  color: #fdf6e9;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 0 0 3px rgba(232, 192, 125, 0.55), var(--shadow-md);
+  transition: transform 0.25s ease, background 0.2s ease;
+}
+.gift-fab[hidden] { display: none; }
+.gift-fab:hover { background: #CC704B; color: #fdf6e9; transform: translateY(-3px); }
+.gift-fab:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.gift-fab-icon { display: inline-block; font-size: 1.25rem; animation: giftWiggle 3s ease-in-out infinite; }
+@keyframes giftWiggle { 0%, 80%, 100% { rotate: 0deg; } 85% { rotate: -14deg; } 90% { rotate: 12deg; } 95% { rotate: -6deg; } }
+@media (max-width: 560px) {
+  .gift-fab { right: 16px; bottom: 80px; padding: 10px 14px 10px 10px; font-size: 0.8rem; }
+}
+
+.gift-band { position: relative; padding: 8px 0 40px; }
+.gift-band[hidden] { display: none; }
+.gift-band-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 32px;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #614124, #8a4f2c 55%, #CC704B);
+  color: #fdf6e9;
+  box-shadow: var(--shadow-md);
+}
+.gift-band-box { flex: none; font-size: 3rem; line-height: 1; animation: giftWiggle 3s ease-in-out infinite; }
+.gift-band-copy { flex: 1; }
+.gift-band-tag { margin: 0 0 4px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #E8C07D; }
+.gift-band h2 { margin: 0 0 6px; font-size: clamp(1.35rem, 2.6vw, 1.8rem); color: #fdf6e9; }
+.gift-band-copy p:last-child { margin: 0; color: rgba(253, 246, 233, 0.88); font-size: 0.95rem; }
+.gift-band .btn { flex: none; background: #E8C07D; color: #614124; }
+.gift-band .btn:hover { background: #fdf6e9; }
+@media (max-width: 760px) {
+  .gift-band-inner.container { width: auto; margin: 0 16px; flex-direction: column; text-align: center; padding: 24px 20px; gap: 14px; }
+}
+
+.audit-offer.is-glowing { animation: auditGlow 1.6s ease 2; }
+@keyframes auditGlow { 50% { box-shadow: 0 0 0 6px rgba(204, 112, 75, 0.35), 0 0 34px rgba(232, 192, 125, 0.8); } }
+@media (prefers-reduced-motion: reduce) {
+  .gift-fab-icon, .gift-band-box, .audit-offer.is-glowing { animation: none; }
+}

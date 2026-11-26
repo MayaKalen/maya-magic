@@ -26,6 +26,22 @@ document.addEventListener('DOMContentLoaded', () => {
   document.documentElement.classList.toggle('spooky', spookyStartsOn);
   const isSpooky = () => document.documentElement.classList.contains('spooky');
 
+  // ---- Thanksgiving: from Thanksgiving Day (the 4th Thursday of November)
+  // through Cyber Monday. ?thanks=1 / ?thanks=0 previews it any time ----
+  const thanksDay = (() => {
+    const first = new Date(today.getFullYear(), 10, 1).getDay();
+    return 1 + ((4 - first + 7) % 7) + 21;
+  })();
+  const thanksEnd = new Date(today.getFullYear(), 10, thanksDay + 4, 23, 59, 59);
+  const inThanksSeason = today >= new Date(today.getFullYear(), 10, thanksDay) && today <= thanksEnd;
+  const thanksParam = new URLSearchParams(window.location.search).get('thanks');
+  let thanksChoice = null;
+  try { thanksChoice = localStorage.getItem('mayaThanks'); } catch (e) { /* ignore */ }
+  const thanksAvailable = inThanksSeason || thanksParam === '1';
+  const thanksStartsOn = thanksParam === '1' || (thanksParam !== '0' && inThanksSeason && thanksChoice !== 'off');
+  document.documentElement.classList.toggle('thanks', thanksStartsOn);
+  const isThanks = () => document.documentElement.classList.contains('thanks');
+
   // ---- Footer year ----
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -1011,9 +1027,20 @@ document.addEventListener('DOMContentLoaded', () => {
       'I tried to carve a pumpkin. It carved me a website instead.',
       'Witch hat: borrowed. Attitude: my own. 🧙',
     ];
-    // in spooky season Wisp mostly talks Halloween, with the odd usual line
+    const THANKS_WISP_LINES = [
+      'Happy Thanksgiving! I am thankful for naps, sunbeams, and you. 🍁',
+      'Do you like my pilgrim hat? It took me four naps to put on.',
+      'Leaves keep falling on this website. Catch 5 of them, I dare you. 🍂',
+      'I would like the turkey, please. All of it.',
+      'Psst, Maya is doing free homepage audits this weekend. The Contact page has the details.',
+      'Grateful for a warm laptop to sleep on. Maya calls it "her work".',
+      'I will not chase the falling leaves. I will not chase the falling leaves. I will.',
+    ];
+    // in a holiday season Wisp mostly talks about the holiday, with the odd usual line
     const pickWispLine = () => {
-      const pool = isSpooky() && Math.random() < 0.7 ? SPOOKY_WISP_LINES : WISP_LINES;
+      let pool = WISP_LINES;
+      if (isSpooky() && Math.random() < 0.7) pool = SPOOKY_WISP_LINES;
+      else if (isThanks() && Math.random() < 0.7) pool = THANKS_WISP_LINES;
       return pool[Math.floor(Math.random() * pool.length)];
     };
 
@@ -1234,7 +1261,8 @@ document.addEventListener('DOMContentLoaded', () => {
     potion: { label: 'Oops, you blew up a potion', hint: 'The potions on the home page look a little unstable. Give one a tap.' },
     // a seasonal bonus: it only appears in spooky season and never counts
     // against the regular 12, so the hunt stays fair the rest of the year
-    pumpkin: { label: 'You found the hidden pumpkin', hint: 'A pumpkin is hiding somewhere on every page this Halloween. Look low, near the corners.', points: 13, bonus: true },
+    pumpkin: { label: 'You found the hidden pumpkin', hint: 'A pumpkin is hiding somewhere on every page this Halloween. Look low, near the corners.', points: 13, bonus: true, emoji: '🎃', greeting: 'Happy Halloween!', word: 'spooky' },
+    leaves: { label: 'You caught 5 falling leaves', hint: 'Leaves are drifting down every page this Thanksgiving. Tap 5 of them before they land.', points: 11, bonus: true, emoji: '🍁', greeting: 'Happy Thanksgiving!', word: 'cozy' },
   };
   const EGG_IDS = Object.keys(EGGS).filter((id) => !EGGS[id].bonus);
   const EGG_POINTS = 10;
@@ -1251,7 +1279,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const eggPoints = (id) => EGGS[id].points || EGG_POINTS;
   const magicPoints = () => [...foundEggs].reduce((sum, id) => sum + eggPoints(id), 0);
   const countFound = () => EGG_IDS.filter((id) => foundEggs.has(id)).length;
-  const huntableIds = () => (isSpooky() ? [...EGG_IDS, 'pumpkin'] : EGG_IDS);
+  const huntableIds = () => [...EGG_IDS, ...(isSpooky() ? ['pumpkin'] : []), ...(isThanks() ? ['leaves'] : [])];
+  const bonusBadges = () => Object.keys(EGGS).filter((id) => EGGS[id].bonus && foundEggs.has(id)).map((id) => EGGS[id].emoji).join(' ');
 
   // a small toast of its own, so it never fights the other site toasts
   const eggToast = document.createElement('div');
@@ -1275,7 +1304,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const meter = document.createElement('button');
     meter.type = 'button';
     meter.className = 'egg-meter';
-    meter.innerHTML = `<span aria-hidden="true">✦</span> Psst… there's hidden magic on this site <strong><span id="egg-count">${countFound()}</span>/${EGG_IDS.length}</strong> found<em class="egg-bonus" aria-label="plus the Halloween pumpkin">${foundEggs.has('pumpkin') ? ' + 🎃' : ''}</em>`;
+    meter.innerHTML = `<span aria-hidden="true">✦</span> Psst… there's hidden magic on this site <strong><span id="egg-count">${countFound()}</span>/${EGG_IDS.length}</strong> found<em class="egg-bonus" aria-label="plus bonus secrets">${bonusBadges() ? ` + ${bonusBadges()}` : ''}</em>`;
     meter.title = 'Click for a hint';
     footerBottom.insertBefore(meter, footerBottom.querySelector('.back-to-top'));
     eggCountEl = meter.querySelector('#egg-count');
@@ -1287,7 +1316,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       const pick = missing[Math.floor(Math.random() * missing.length)];
-      showEggToast(`${pick === 'pumpkin' ? '🎃' : '🔮'} <strong>Hint:</strong> ${EGGS[pick].hint}`, 5200);
+      showEggToast(`${EGGS[pick].emoji || '🔮'} <strong>Hint:</strong> ${EGGS[pick].hint}`, 5200);
     });
   }
 
@@ -1296,12 +1325,12 @@ document.addEventListener('DOMContentLoaded', () => {
     foundEggs.add(id);
     saveFound();
     if (eggCountEl) eggCountEl.textContent = countFound();
-    if (eggBonusEl && foundEggs.has('pumpkin')) eggBonusEl.textContent = ' + 🎃';
+    if (eggBonusEl && bonusBadges()) eggBonusEl.textContent = ` + ${bonusBadges()}`;
     const pts = eggPoints(id);
     const allFound = !EGGS[id].bonus && countFound() === EGG_IDS.length;
     setTimeout(() => {
       let msg;
-      if (EGGS[id].bonus) msg = `🎃 <strong>+${pts} spooky points!</strong> ${EGGS[id].label}. Happy Halloween! <span>Bonus secret found</span>`;
+      if (EGGS[id].bonus) msg = `${EGGS[id].emoji} <strong>+${pts} ${EGGS[id].word} points!</strong> ${EGGS[id].label}. ${EGGS[id].greeting} <span>Bonus secret found</span>`;
       else if (allFound) msg = `🏆 <strong>+${pts} magic points!</strong> ${EGGS[id].label}. That's all ${EGG_IDS.length} secrets. You are officially a wizard!`;
       else msg = `✨ <strong>+${pts} magic points!</strong> ${EGGS[id].label}. <span>${countFound()}/${EGG_IDS.length} secrets found</span>`;
       showEggToast(msg, allFound || EGGS[id].bonus ? 5200 : 3400);
@@ -1650,6 +1679,209 @@ document.addEventListener('DOMContentLoaded', () => {
       showEggToast(on ? '🎃 <strong>Halloween mode on.</strong> Happy haunting!' : '✨ <strong>Halloween mode off.</strong> Back to everyday magic.', 2600);
     });
     setSpooky(isSpooky(), false);
+  }
+
+
+  // ==========================================================================
+  // Thanksgiving mode: a warm banner, falling leaves to catch, Wisp in a
+  // pilgrim hat, seasonal potions, and a free homepage audit on the Contact
+  // page. Only built from Thanksgiving Day through Cyber Monday.
+  // ==========================================================================
+  if (thanksAvailable) {
+    const root = document.documentElement;
+
+    // ---- the leaf toggle, in the same spot as the Halloween pumpkin ----
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'spooky-toggle thanks-toggle';
+    toggle.innerHTML = '<span aria-hidden="true">🍁</span>';
+    const syncToggle = () => {
+      const on = isThanks();
+      toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      toggle.setAttribute('aria-label', on ? 'Turn off Thanksgiving mode' : 'Turn on Thanksgiving mode');
+      toggle.title = on ? 'Thanksgiving mode is on. Click to turn it off.' : 'Thanksgiving mode is off. Click to turn it on.';
+    };
+    document.body.appendChild(toggle);
+    root.classList.add('has-spooky-toggle');
+
+    // ---- a warm wish across the top of every page, until it is closed ----
+    let banner = null;
+    let bannerClosed = false;
+    try { bannerClosed = localStorage.getItem('mayaThanksBanner') === 'closed'; } catch (e) { /* ignore */ }
+    if (!bannerClosed) {
+      banner = document.createElement('div');
+      banner.className = 'spooky-banner thanks-banner';
+      banner.setAttribute('role', 'note');
+      banner.innerHTML = `<p><span aria-hidden="true">🍁</span> Happy Thanksgiving! May this season fill your home with warmth<span class="banner-long">, your table with good food</span> and your heart with happiness. <strong>Psst, catch 5 falling leaves for a surprise.</strong></p>
+        <button type="button" class="spooky-banner-close" aria-label="Close the Thanksgiving banner">×</button>`;
+      document.body.insertBefore(banner, document.body.firstChild);
+      banner.querySelector('.spooky-banner-close').addEventListener('click', () => {
+        banner.remove();
+        banner = null;
+        try { localStorage.setItem('mayaThanksBanner', 'closed'); } catch (e) { /* ignore */ }
+      });
+    }
+
+    // ---- falling leaves: tap 5 of them to unlock the bonus secret ----
+    const LEAF_GOAL = 5;
+    const LEAF_KEY = 'mayaLeavesCaught';
+    let leavesCaught = 0;
+    try { leavesCaught = Math.min(LEAF_GOAL, parseInt(localStorage.getItem(LEAF_KEY) || '0', 10) || 0); } catch (e) { /* ignore */ }
+    const leafSky = document.createElement('div');
+    leafSky.className = 'leaf-sky';
+    leafSky.setAttribute('aria-label', 'Falling leaves');
+    document.body.appendChild(leafSky);
+    const LEAVES = ['🍁', '🍂', '🍁', '🍂', '🍃'];
+
+    const catchLeaf = (leaf, e) => {
+      if (leaf.classList.contains('caught')) return;
+      leaf.classList.add('caught');
+      setTimeout(() => leaf.remove(), 600);
+      if (!reduceMagicMotion) {
+        for (let i = 0; i < 6; i += 1) setTimeout(() => spawnViewportStar(e.clientX + (Math.random() - 0.5) * 40, e.clientY + (Math.random() - 0.5) * 30), i * 30);
+      }
+      if (foundEggs.has('leaves')) return;
+      leavesCaught += 1;
+      try { localStorage.setItem(LEAF_KEY, String(leavesCaught)); } catch (err) { /* ignore */ }
+      if (leavesCaught >= LEAF_GOAL) findEgg('leaves', e.clientX, e.clientY);
+      else showEggToast(`🍂 <strong>Leaf caught!</strong> ${leavesCaught}/${LEAF_GOAL}. Keep going.`, 1800);
+    };
+
+    const dropLeaf = () => {
+      if (!isThanks() || document.hidden || leafSky.childElementCount >= 6) return;
+      const leaf = document.createElement('button');
+      leaf.type = 'button';
+      leaf.className = 'falling-leaf';
+      leaf.setAttribute('aria-label', 'Catch this falling leaf');
+      leaf.innerHTML = `<span aria-hidden="true">${LEAVES[Math.floor(Math.random() * LEAVES.length)]}</span>`;
+      leaf.style.left = `${4 + Math.random() * 88}%`;
+      leaf.style.setProperty('--leaf-size', `${1.5 + Math.random() * 0.8}rem`);
+      leaf.style.setProperty('--leaf-dur', `${10 + Math.random() * 6}s`);
+      leaf.style.setProperty('--leaf-sway', `${2.2 + Math.random() * 1.2}s`);
+      leaf.style.setProperty('--leaf-drift', `${(Math.random() - 0.5) * 120}px`);
+      if (reduceMagicMotion) leaf.style.top = `${15 + Math.random() * 65}%`;
+      leaf.addEventListener('click', (e) => catchLeaf(leaf, e));
+      leaf.addEventListener('animationend', (e) => { if (e.target === leaf) leaf.remove(); });
+      leafSky.appendChild(leaf);
+    };
+    setTimeout(dropLeaf, 1200);
+    setTimeout(dropLeaf, 3000);
+    setInterval(dropLeaf, reduceMagicMotion ? 5000 : 2800);
+
+    // ---- seasonal potions on the home page ----
+    const FLAVORS = [
+      { name: 'Pumpkin Spice', color: '#e0823f' },
+      { name: 'Cranberry', color: '#b5384a' },
+      { name: 'Maple Syrup', color: '#c4892f' },
+    ];
+    const potions = [...document.querySelectorAll('.potion')];
+    potions.forEach((p, i) => {
+      const flavor = FLAVORS[i % FLAVORS.length];
+      p.dataset.everydayLiquid = p.style.getPropertyValue('--liquid');
+      const tag = document.createElement('span');
+      tag.className = 'potion-flavor';
+      tag.textContent = flavor.name;
+      p.appendChild(tag);
+      p.dataset.flavor = flavor.color;
+    });
+    const applyPotions = (on) => potions.forEach((p) => p.style.setProperty('--liquid', on ? p.dataset.flavor : p.dataset.everydayLiquid));
+
+    // ---- a free homepage audit, offered on the Contact page ----
+    const wishWidget = document.querySelector('.wish-widget');
+    const wishInput = document.getElementById('wish-input');
+    let audit = null;
+    if (wishWidget && wishInput) {
+      audit = document.createElement('div');
+      audit.className = 'audit-offer';
+      audit.innerHTML = `<span class="audit-badge">🍁 Thanksgiving weekend gift · until Monday</span>
+        <h3>A Free Homepage Audit</h3>
+        <p>Send me your website and I will look over your homepage, then reply with a short list of quick wins for design, speed and SEO. No strings attached, just my way of saying thank you.</p>
+        <button type="button" class="btn btn-primary magnetic">Claim My Free Audit</button>`;
+      audit.id = 'free-audit';
+      wishWidget.parentNode.insertBefore(audit, wishWidget);
+      audit.querySelector('button').addEventListener('click', () => {
+        wishInput.value = 'Free homepage audit please! My site: ';
+        wishWidget.scrollIntoView({ behavior: reduceMagicMotion ? 'auto' : 'smooth', block: 'center' });
+        setTimeout(() => {
+          wishInput.focus();
+          wishInput.setSelectionRange(wishInput.value.length, wishInput.value.length);
+        }, reduceMagicMotion ? 0 : 450);
+      });
+    }
+
+    // arriving from the gift button or the home band: glide to the offer
+    if (audit && window.location.hash === '#free-audit') {
+      setTimeout(() => {
+        audit.scrollIntoView({ behavior: reduceMagicMotion ? 'auto' : 'smooth', block: 'center' });
+        audit.classList.add('is-glowing');
+      }, 500);
+    }
+
+    // ---- the gift, everywhere: a floating button on every page but Contact ----
+    let giftFab = null;
+    if (!audit) {
+      giftFab = document.createElement('a');
+      giftFab.href = '/contact#free-audit';
+      giftFab.className = 'gift-fab';
+      giftFab.setAttribute('aria-label', 'Thanksgiving gift: get a free homepage audit');
+      giftFab.innerHTML = '<span class="gift-fab-icon" aria-hidden="true">🎁</span><span class="gift-fab-text">Free Homepage Audit</span>';
+      document.body.appendChild(giftFab);
+    }
+
+    // ---- and a gift band on the home page, right under the hero ----
+    let giftBand = null;
+    const homeHero = document.querySelector('section.hero#home');
+    if (homeHero) {
+      giftBand = document.createElement('section');
+      giftBand.className = 'gift-band';
+      giftBand.setAttribute('aria-label', 'Thanksgiving gift');
+      giftBand.innerHTML = `<div class="container gift-band-inner">
+          <span class="gift-band-box" aria-hidden="true">🎁</span>
+          <div class="gift-band-copy">
+            <p class="gift-band-tag">🍁 A Thanksgiving gift · until Monday</p>
+            <h2>A free homepage audit, on me</h2>
+            <p>Send me your website and I will reply with a short list of quick wins for design, speed and SEO. No strings attached.</p>
+          </div>
+          <a href="/contact#free-audit" class="btn btn-primary magnetic">Claim My Free Audit</a>
+        </div>`;
+      homeHero.insertAdjacentElement('afterend', giftBand);
+    }
+
+    // ---- a few Thanksgiving headlines (restored when the mode is off) ----
+    const pageName = (window.location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
+    const THANKS_COPY = {
+      index: [
+        ['.hero .eyebrow', '🍁 Web Developer &amp; Designer · Thanksgiving Edition'],
+        ['.hero .hero-tagline', 'Grateful for every pixel, and for you 🍂'],
+      ],
+      about: [['#about-top .hero-tagline', 'Thankful for good food, good code and good people 🍁']],
+      contact: [['.invite-card .eyebrow', 'Happy Thanksgiving']],
+    };
+    const copySwaps = (THANKS_COPY[pageName] || [])
+      .map(([sel, html]) => ({ el: document.querySelector(sel), html }))
+      .filter((s) => s.el);
+    copySwaps.forEach((s) => { s.everyday = s.el.innerHTML; });
+
+    const setThanks = (on, remember) => {
+      root.classList.toggle('thanks', on);
+      copySwaps.forEach((s) => { s.el.innerHTML = on ? s.html : s.everyday; });
+      applyPotions(on);
+      if (banner) banner.hidden = !on;
+      if (audit) audit.hidden = !on;
+      if (giftFab) giftFab.hidden = !on;
+      if (giftBand) giftBand.hidden = !on;
+      leafSky.hidden = !on;
+      syncToggle();
+      if (remember) {
+        try { localStorage.setItem('mayaThanks', on ? 'on' : 'off'); } catch (e) { /* ignore */ }
+      }
+    };
+    toggle.addEventListener('click', () => {
+      const on = !isThanks();
+      setThanks(on, true);
+      showEggToast(on ? '🍁 <strong>Thanksgiving mode on.</strong> Happy Thanksgiving!' : '✨ <strong>Thanksgiving mode off.</strong> Back to everyday magic.', 2600);
+    });
+    setThanks(isThanks(), false);
   }
 
 });
