@@ -27,12 +27,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const isSpooky = () => document.documentElement.classList.contains('spooky');
 
   // ---- Thanksgiving: from Thanksgiving Day (the 4th Thursday of November)
-  // through Cyber Monday. ?thanks=1 / ?thanks=0 previews it any time ----
+  // through Dec 6, so the free audit offer has time for follow-ups.
+  // ?thanks=1 / ?thanks=0 previews it any time ----
   const thanksDay = (() => {
     const first = new Date(today.getFullYear(), 10, 1).getDay();
     return 1 + ((4 - first + 7) % 7) + 21;
   })();
-  const thanksEnd = new Date(today.getFullYear(), 10, thanksDay + 4, 23, 59, 59);
+  const thanksEnd = new Date(today.getFullYear(), 11, 6, 23, 59, 59);
   const inThanksSeason = today >= new Date(today.getFullYear(), 10, thanksDay) && today <= thanksEnd;
   const thanksParam = new URLSearchParams(window.location.search).get('thanks');
   let thanksChoice = null;
@@ -1032,7 +1033,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Do you like my pilgrim hat? It took me four naps to put on.',
       'Leaves keep falling on this website. Catch 5 of them, I dare you. 🍂',
       'I would like the turkey, please. All of it.',
-      'Psst, Maya is doing free homepage audits this weekend. The Contact page has the details.',
+      'Psst, Maya is doing free homepage audits until Dec 6. The Contact page has the details.',
       'Grateful for a warm laptop to sleep on. Maya calls it "her work".',
       'I will not chase the falling leaves. I will not chase the falling leaves. I will.',
     ];
@@ -1685,7 +1686,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   // Thanksgiving mode: a warm banner, falling leaves to catch, Wisp in a
   // pilgrim hat, seasonal potions, and a free homepage audit on the Contact
-  // page. Only built from Thanksgiving Day through Cyber Monday.
+  // page. Only built from Thanksgiving Day through Dec 6.
   // ==========================================================================
   if (thanksAvailable) {
     const root = document.documentElement;
@@ -1793,7 +1794,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (wishWidget && wishInput) {
       audit = document.createElement('div');
       audit.className = 'audit-offer';
-      audit.innerHTML = `<span class="audit-badge">🍁 Thanksgiving weekend gift · until Monday</span>
+      audit.innerHTML = `<span class="audit-badge">🍁 Thanksgiving gift · until Dec 6</span>
         <h3>A Free Homepage Audit</h3>
         <p>Send me your website and I will look over your homepage, then reply with a short list of quick wins for design, speed and SEO. No strings attached, just my way of saying thank you.</p>
         <button type="button" class="btn btn-primary magnetic">Claim My Free Audit</button>`;
@@ -1838,7 +1839,7 @@ document.addEventListener('DOMContentLoaded', () => {
       giftBand.innerHTML = `<div class="container gift-band-inner">
           <span class="gift-band-box" aria-hidden="true">🎁</span>
           <div class="gift-band-copy">
-            <p class="gift-band-tag">🍁 A Thanksgiving gift · until Monday</p>
+            <p class="gift-band-tag">🍁 A Thanksgiving gift · until Dec 6</p>
             <h2>A free homepage audit, on me</h2>
             <p>Send me your website and I will reply with a short list of quick wins for design, speed and SEO. No strings attached.</p>
           </div>
