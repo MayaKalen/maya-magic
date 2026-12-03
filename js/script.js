@@ -318,11 +318,23 @@ document.addEventListener('DOMContentLoaded', () => {
     let showTimer = null;
     let hideTimer = null;
 
-    const fillCover = (book) => {
-      const shelf = book.closest('.shelf');
+    // every book remembers its platform (and its tech, if it has one),
+    // so the cover reads right whichever way the shelves are sorted
+    const plaqueText = (shelf) => {
       const plaque = shelf.querySelector('.shelf-plaque').cloneNode(true);
       plaque.querySelectorAll('span, em').forEach((el) => el.remove());
-      coverEls.platform.textContent = plaque.textContent.trim();
+      return plaque.textContent.trim();
+    };
+    shelfBooks.forEach((book) => {
+      book.dataset.platform = plaqueText(book.closest('.shelf'));
+      book.homeRow = book.parentElement;
+    });
+
+    const fillCover = (book) => {
+      const shelf = book.closest('.shelf');
+      const coverBits = [book.dataset.platform, book.dataset.tech].filter(Boolean);
+      if (shelf.dataset.indShelf) coverBits.unshift(plaqueText(shelf));
+      coverEls.platform.textContent = coverBits.join(' · ');
       coverEls.emblem.textContent = book.querySelector('.book-mono').textContent;
       coverEls.title.textContent = book.querySelector('.book-title').textContent;
       coverEls.host.textContent = book.querySelector('.book-tag').textContent.replace('↗', '').trim();
@@ -410,6 +422,103 @@ document.addEventListener('DOMContentLoaded', () => {
       if (activeBook && !cover.classList.contains('is-modal')) placeCover(activeBook, false);
     }, { passive: true });
     window.addEventListener('resize', () => { if (activeBook) placeCover(activeBook, cover.classList.contains('is-modal')); });
+
+    // ---- flip the bookcase: shelve the same books by industry instead ----
+    const sortBtns = document.querySelectorAll('.shelf-sort-btn');
+    const bookcase = document.querySelector('.bookcase');
+    const platformInner = bookcase && bookcase.querySelector('.bookcase-inner');
+    if (sortBtns.length && platformInner) {
+      const INDUSTRIES = [
+        { key: 'creative', label: 'Agencies & Creative', curio: '🎨', color: '#CC704B' },
+        { key: 'food', label: 'Food & Drink', curio: '🍷', color: '#E8C07D' },
+        { key: 'health', label: 'Health & Wellness', curio: '🌿', color: '#9FC088' },
+        { key: 'retail', label: 'Fashion, Beauty & Retail', curio: '🛍️', color: '#d99478' },
+        { key: 'hospitality', label: 'Hotels & Travel', curio: '🧳', color: '#c9a66b' },
+        { key: 'business', label: 'Business & Trades', curio: '💼', color: '#a68a64' },
+        { key: 'realestate', label: 'Real Estate', curio: '🔑', color: '#7a5a3a' },
+        { key: 'home', label: 'Home & Interiors', curio: '🛋️', color: '#86a86e' },
+        { key: 'community', label: 'Coaching & Causes', curio: '🕊️', color: '#55734a' },
+      ];
+      const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+      const books = [...shelfBooks];
+      const groups = INDUSTRIES
+        .map((ind) => ({ ...ind, books: books.filter((b) => b.dataset.ind === ind.key) }))
+        .filter((g) => g.books.length);
+
+      // pack the industries into tiers of up to 16 books, biggest first,
+      // the same way the platform shelves are laid out
+      const tiersOut = [];
+      [...groups].sort((a, b) => b.books.length - a.books.length).forEach((g) => {
+        const tier = tiersOut.find((t) => t.count + g.books.length <= 16);
+        if (tier) { tier.groups.push(g); tier.count += g.books.length; } else tiersOut.push({ groups: [g], count: g.books.length });
+      });
+
+      const industryInner = document.createElement('div');
+      industryInner.className = 'bookcase-inner';
+      industryInner.hidden = true;
+      const rows = {};
+      let shelfNo = 0;
+      tiersOut.forEach((t) => {
+        const tierEl = document.createElement('div');
+        tierEl.className = 'shelf-tier';
+        t.groups.forEach((g) => {
+          const shelf = document.createElement('div');
+          shelf.className = 'shelf';
+          shelf.dataset.indShelf = g.key;
+          shelf.dataset.curio = g.curio;
+          shelf.style.setProperty('--n', g.books.length);
+          shelf.style.setProperty('--cat', g.color);
+          const plaque = document.createElement('p');
+          plaque.className = 'shelf-plaque';
+          const num = document.createElement('span');
+          num.textContent = ROMAN[shelfNo] || '';
+          const count = document.createElement('em');
+          count.textContent = g.books.length;
+          plaque.append(num, ` ${g.label} `, count);
+          const row = document.createElement('div');
+          row.className = 'shelf-row';
+          const plank = document.createElement('div');
+          plank.className = 'shelf-plank';
+          plank.setAttribute('aria-hidden', 'true');
+          shelf.append(plaque, row, plank);
+          tierEl.appendChild(shelf);
+          rows[g.key] = row;
+          shelfNo += 1;
+        });
+        industryInner.appendChild(tierEl);
+      });
+      platformInner.after(industryInner);
+
+      const flipReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let sortMode = 'platform';
+      let flipping = false;
+      const arrange = (mode) => {
+        books.forEach((b) => (mode === 'industry' ? rows[b.dataset.ind] : b.homeRow)?.appendChild(b));
+        platformInner.hidden = mode === 'industry';
+        industryInner.hidden = mode !== 'industry';
+        bookcase.querySelectorAll('.shelf-row').forEach((r) => { r.scrollLeft = 0; });
+        sortBtns.forEach((btn) => btn.setAttribute('aria-pressed', btn.dataset.sort === mode ? 'true' : 'false'));
+        sortMode = mode;
+      };
+      const setSort = (mode, animate = true) => {
+        if (mode === sortMode || flipping) return;
+        closeCover();
+        try { localStorage.setItem('mayaShelfSort', mode); } catch (e) { /* ignore */ }
+        if (!animate || flipReduceMotion) { arrange(mode); return; }
+        flipping = true;
+        bookcase.classList.add('is-flip-out');
+        setTimeout(() => {
+          arrange(mode);
+          bookcase.classList.remove('is-flip-out');
+          bookcase.classList.add('is-flip-in');
+          setTimeout(() => { bookcase.classList.remove('is-flip-in'); flipping = false; }, 460);
+        }, 380);
+      };
+      sortBtns.forEach((btn) => btn.addEventListener('click', () => setSort(btn.dataset.sort)));
+      let savedSort = null;
+      try { savedSort = localStorage.getItem('mayaShelfSort'); } catch (e) { /* ignore */ }
+      if (savedSort === 'industry') setSort('industry', false);
+    }
   }
 
 
@@ -787,7 +896,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const FACTS = [
       '8+ years turning ideas into working websites.',
       "Bachelor's degree in Computer Science and Engineering.",
-      'Fluent in WordPress, Shopify, Webflow, HubSpot, Squarespace, Wix and Go High Level.',
+      'Fluent in WordPress, Shopify, Webflow, HubSpot, Squarespace, Wix, Kajabi and Go High Level.',
       'Comfortable in HTML, CSS, JavaScript, PHP, React and Node.',
       'Also does SEO, graphic design, marketing and automation.',
       'Currently learning new AI tools for design and automation.',

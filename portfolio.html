@@ -57,8 +57,8 @@
     <h1 data-animate>Spellbook of Projects</h1>
     <p class="hero-text section-lede" data-animate style="margin-left:auto; margin-right:auto;">Real sites, live right now, built for businesses around the world. Pull any book off the shelf to open the live site.</p>
     <div class="portfolio-stats" data-animate>
-      <span><strong id="project-total">38</strong> live projects</span>
-      <span><strong id="platform-total">8</strong> platforms</span>
+      <span><strong id="project-total">72</strong> live projects</span>
+      <span><strong id="platform-total">12</strong> platforms</span>
       <span><strong>8+</strong> years of magic</span>
     </div>
   </div>
@@ -67,193 +67,422 @@
 <section class="portfolio">
   <div class="container">
     <p class="shelf-hint" data-animate><span class="hint-hover">Hover over any book to pull it off the shelf and see its cover.</span><span class="hint-tap">Tap any book to take it off the shelf and see its cover.</span><span class="hint-slide"> Slide each shelf sideways to see every book.</span></p>
+    <div class="shelf-sort" role="group" aria-label="Arrange the shelves" data-animate>
+      <span class="shelf-sort-label">Shelve the books by</span>
+      <button type="button" class="shelf-sort-btn" data-sort="platform" aria-pressed="true"><span aria-hidden="true">🪄</span> Platform</button>
+      <button type="button" class="shelf-sort-btn" data-sort="industry" aria-pressed="false"><span aria-hidden="true">🏷️</span> Industry</button>
+    </div>
     <div class="bookcase" data-animate>
       <div class="bookcase-crown" aria-hidden="true"><span>✦ The Spellbook Shelves ✦</span></div>
       <div class="bookcase-inner">
         <div class="shelf-tier">
-          <div class="shelf" data-cat="wordpress" style="--n:10;">
-            <p class="shelf-plaque"><span>I</span> WordPress <em>10</em></p>
+          <div class="shelf" data-cat="wordpress" style="--n:18;">
+            <p class="shelf-plaque"><span>I</span> WordPress <em>18</em></p>
             <div class="shelf-row">
-              <a class="book p1" href="https://thehungryfamily.com/" target="_blank" rel="noopener" style="--h:255px; --w:62px; --g:1.05;">
-                <span class="book-title">The Hungry Family</span>
-                <span class="book-mono" aria-hidden="true">HF</span>
-                <span class="book-tag" aria-hidden="true">thehungryfamily.com ↗</span>
+              <a class="book p1" href="https://neighbourhoodwine.com/" target="_blank" rel="noopener" data-ind="food" style="--h:290px; --w:62px; --g:1.05;">
+                <span class="book-title">Neighbourhood Wine</span>
+                <span class="book-mono" aria-hidden="true">NW</span>
+                <span class="book-tag" aria-hidden="true">neighbourhoodwine.com ↗</span>
               </a>
-              <a class="book p2" href="https://zelfbewustekinderen.nl/" target="_blank" rel="noopener" style="--h:284px; --w:56px; --g:0.9;">
-                <span class="book-title">Zelfbewuste Kinderen</span>
-                <span class="book-mono" aria-hidden="true">ZK</span>
-                <span class="book-tag" aria-hidden="true">zelfbewustekinderen.nl ↗</span>
+              <a class="book p2" href="https://www.alliancehomecare.com/" target="_blank" rel="noopener" data-ind="health" style="--h:277px; --w:56px; --g:0.9;">
+                <span class="book-title">Alliance Homecare</span>
+                <span class="book-mono" aria-hidden="true">AH</span>
+                <span class="book-tag" aria-hidden="true">alliancehomecare.com ↗</span>
               </a>
-              <a class="book p3 long" href="https://connaughtcare.co.uk/" target="_blank" rel="noopener" style="--h:302px; --w:68px; --g:1.15;">
-                <span class="book-title">Connaught Care Collection</span>
-                <span class="book-mono" aria-hidden="true">CC</span>
-                <span class="book-tag" aria-hidden="true">connaughtcare.co.uk ↗</span>
-              </a>
-              <a class="book p4" href="https://www.nuovopasta.com/" target="_blank" rel="noopener" style="--h:200px; --w:60px; --g:1;">
+              <a class="book p3" href="https://www.nuovopasta.com/" target="_blank" rel="noopener" data-ind="food" style="--h:210px; --w:68px; --g:1.15;">
                 <span class="book-title">Nuovo Pasta</span>
                 <span class="book-mono" aria-hidden="true">NP</span>
                 <span class="book-tag" aria-hidden="true">nuovopasta.com ↗</span>
               </a>
-              <a class="book p5" href="https://www.boldstreet.ai/" target="_blank" rel="noopener" style="--h:226px; --w:62px; --g:1.05;">
+              <a class="book p4" href="https://www.boldstreet.ai/" target="_blank" rel="noopener" data-ind="realestate" style="--h:238px; --w:60px; --g:1;">
                 <span class="book-title">Bold Street AI</span>
                 <span class="book-mono" aria-hidden="true">BS</span>
                 <span class="book-tag" aria-hidden="true">boldstreet.ai ↗</span>
               </a>
-              <a class="book p6" href="https://unitedtalent.be/" target="_blank" rel="noopener" style="--h:216px; --w:56px; --g:0.9;">
-                <span class="book-title">United Talent</span>
-                <span class="book-mono" aria-hidden="true">UT</span>
-                <span class="book-tag" aria-hidden="true">unitedtalent.be ↗</span>
-              </a>
-              <a class="book p1 long" href="https://girliegetawayireland.ie/" target="_blank" rel="noopener" style="--h:276px; --w:68px; --g:1.15;">
+              <a class="book p5 long" href="https://girliegetawayireland.ie/" target="_blank" rel="noopener" data-ind="hospitality" style="--h:271px; --w:62px; --g:1.05;">
                 <span class="book-title">Girlie Getaway Ireland</span>
                 <span class="book-mono" aria-hidden="true">GG</span>
                 <span class="book-tag" aria-hidden="true">girliegetawayireland.ie ↗</span>
               </a>
-              <a class="book p2" href="https://momdernemer.be/" target="_blank" rel="noopener" style="--h:200px; --w:60px; --g:1;">
-                <span class="book-title">Momdernemer</span>
-                <span class="book-mono" aria-hidden="true">Mo</span>
-                <span class="book-tag" aria-hidden="true">momdernemer.be ↗</span>
-              </a>
-              <a class="book p3 long" href="https://clearpathpropertysolutions.us/" target="_blank" rel="noopener" style="--h:335px; --w:62px; --g:1.05;">
-                <span class="book-title">Clear Path Property Solutions</span>
-                <span class="book-mono" aria-hidden="true">CP</span>
-                <span class="book-tag" aria-hidden="true">clearpathpropertysolutions.us ↗</span>
-              </a>
-              <a class="book p4" href="https://schuhjunkremoval.com/" target="_blank" rel="noopener" style="--h:264px; --w:56px; --g:0.9;">
+              <a class="book p6" href="https://schuhjunkremoval.com/" target="_blank" rel="noopener" data-ind="business" style="--h:290px; --w:56px; --g:0.9;">
                 <span class="book-title">Schuh Junk Removal</span>
                 <span class="book-mono" aria-hidden="true">SJ</span>
                 <span class="book-tag" aria-hidden="true">schuhjunkremoval.com ↗</span>
               </a>
-            </div>
-            <div class="shelf-plank" aria-hidden="true"></div>
-          </div>
-          <div class="shelf" data-cat="woocommerce" style="--n:3;">
-            <p class="shelf-plaque"><span>II</span> WooCommerce <em>3</em></p>
-            <div class="shelf-row">
-              <a class="book p5" href="https://ebdicorp.com.br/" target="_blank" rel="noopener" style="--h:200px; --w:62px; --g:1.05;">
-                <span class="book-title">ebdi</span>
-                <span class="book-mono" aria-hidden="true">Eb</span>
-                <span class="book-tag" aria-hidden="true">ebdicorp.com.br ↗</span>
+              <a class="book p1" href="https://www.bf-brunch.com/" target="_blank" rel="noopener" data-ind="food" style="--h:210px; --w:68px; --g:1.15;">
+                <span class="book-title">BF Brunch</span>
+                <span class="book-mono" aria-hidden="true">BB</span>
+                <span class="book-tag" aria-hidden="true">bf-brunch.com ↗</span>
               </a>
-              <a class="book p6 long" href="https://veramar.gt/" target="_blank" rel="noopener" style="--h:293px; --w:56px; --g:0.9;">
-                <span class="book-title">Veramar by Sara Guerrero</span>
-                <span class="book-mono" aria-hidden="true">VS</span>
-                <span class="book-tag" aria-hidden="true">veramar.gt ↗</span>
+              <a class="book p2" href="https://www.marlette.fr/" target="_blank" rel="noopener" data-ind="food" style="--h:210px; --w:60px; --g:1;">
+                <span class="book-title">Marlette</span>
+                <span class="book-mono" aria-hidden="true">Ma</span>
+                <span class="book-tag" aria-hidden="true">marlette.fr ↗</span>
               </a>
-              <a class="book p1" href="https://www.studiohollond.com/" target="_blank" rel="noopener" style="--h:226px; --w:68px; --g:1.15;">
-                <span class="book-title">Studio Hollond</span>
-                <span class="book-mono" aria-hidden="true">SH</span>
-                <span class="book-tag" aria-hidden="true">studiohollond.com ↗</span>
+              <a class="book p3" href="https://thecharmedemporium.com/" target="_blank" rel="noopener" data-ind="retail" style="--h:316px; --w:62px; --g:1.05;">
+                <span class="book-title">The Charmed Emporium</span>
+                <span class="book-mono" aria-hidden="true">CE</span>
+                <span class="book-tag" aria-hidden="true">thecharmedemporium.com ↗</span>
+              </a>
+              <a class="book p4" href="https://access2soberliving.com/" target="_blank" rel="noopener" data-ind="health" style="--h:277px; --w:56px; --g:0.9;">
+                <span class="book-title">Access Foundation</span>
+                <span class="book-mono" aria-hidden="true">AF</span>
+                <span class="book-tag" aria-hidden="true">access2soberliving.com ↗</span>
+              </a>
+              <a class="book p5" href="https://highdesert.help/" target="_blank" rel="noopener" data-ind="health" style="--h:210px; --w:68px; --g:1.15;">
+                <span class="book-title">High Desert</span>
+                <span class="book-mono" aria-hidden="true">HD</span>
+                <span class="book-tag" aria-hidden="true">highdesert.help ↗</span>
+              </a>
+              <a class="book p6" href="https://94xmovement.org/" target="_blank" rel="noopener" data-ind="community" style="--h:212px; --w:60px; --g:1;">
+                <span class="book-title">94X Movement</span>
+                <span class="book-mono" aria-hidden="true">9M</span>
+                <span class="book-tag" aria-hidden="true">94xmovement.org ↗</span>
+              </a>
+              <a class="book p1" href="https://www.blueprintcabinets.ca/" target="_blank" rel="noopener" data-ind="home" style="--h:290px; --w:62px; --g:1.05;">
+                <span class="book-title">Blueprint Cabinets</span>
+                <span class="book-mono" aria-hidden="true">BC</span>
+                <span class="book-tag" aria-hidden="true">blueprintcabinets.ca ↗</span>
+              </a>
+              <a class="book p2" href="https://draftitdigital.com/" target="_blank" rel="noopener" data-ind="creative" style="--h:264px; --w:56px; --g:0.9;">
+                <span class="book-title">Draft It Digital</span>
+                <span class="book-mono" aria-hidden="true">DI</span>
+                <span class="book-tag" aria-hidden="true">draftitdigital.com ↗</span>
+              </a>
+              <a class="book p3" href="https://wincstudio.co.uk/" target="_blank" rel="noopener" data-ind="creative" style="--h:210px; --w:68px; --g:1.15;">
+                <span class="book-title">WINC Studio</span>
+                <span class="book-mono" aria-hidden="true">WS</span>
+                <span class="book-tag" aria-hidden="true">wincstudio.co.uk ↗</span>
+              </a>
+              <a class="book p4" href="https://fourthascent.com/" target="_blank" rel="noopener" data-ind="health" style="--h:225px; --w:60px; --g:1;">
+                <span class="book-title">Fourth Ascent</span>
+                <span class="book-mono" aria-hidden="true">FA</span>
+                <span class="book-tag" aria-hidden="true">fourthascent.com ↗</span>
+              </a>
+              <a class="book p5" href="https://pontofuba.com/" target="_blank" rel="noopener" data-ind="creative" style="--h:210px; --w:62px; --g:1.05;">
+                <span class="book-title">Ponto Fubá</span>
+                <span class="book-mono" aria-hidden="true">PF</span>
+                <span class="book-tag" aria-hidden="true">pontofuba.com ↗</span>
+              </a>
+              <a class="book p6" href="https://www.viliclaw.com.au/" target="_blank" rel="noopener" data-ind="business" style="--h:210px; --w:56px; --g:0.9;">
+                <span class="book-title">Vilic Law</span>
+                <span class="book-mono" aria-hidden="true">VL</span>
+                <span class="book-tag" aria-hidden="true">viliclaw.com.au ↗</span>
               </a>
             </div>
             <div class="shelf-plank" aria-hidden="true"></div>
           </div>
         </div>
         <div class="shelf-tier">
-          <div class="shelf" data-cat="shopify" style="--n:8;">
-            <p class="shelf-plaque"><span>III</span> Shopify <em>8</em></p>
+          <div class="shelf" data-cat="shopify" style="--n:10;">
+            <p class="shelf-plaque"><span>II</span> Shopify <em>10</em></p>
             <div class="shelf-row">
-              <a class="book p2" href="https://sinnersattire.com/" target="_blank" rel="noopener" style="--h:226px; --w:62px; --g:1.05;">
+              <a class="book p1" href="https://sinnersattire.com/" target="_blank" rel="noopener" data-ind="retail" style="--h:238px; --w:62px; --g:1.05;">
                 <span class="book-title">Sinners Attire</span>
                 <span class="book-mono" aria-hidden="true">SA</span>
                 <span class="book-tag" aria-hidden="true">sinnersattire.com ↗</span>
               </a>
-              <a class="book p3" href="https://ghospell.com/" target="_blank" rel="noopener" style="--h:207px; --w:56px; --g:0.9;">
-                <span class="book-title">Ghospell.com</span>
+              <a class="book p2" href="https://ghospell.com/" target="_blank" rel="noopener" data-ind="retail" style="--h:210px; --w:56px; --g:0.9;">
+                <span class="book-title">Ghospell</span>
                 <span class="book-mono" aria-hidden="true">Gh</span>
                 <span class="book-tag" aria-hidden="true">ghospell.com ↗</span>
               </a>
-              <a class="book p4" href="https://stage4tuning.com/" target="_blank" rel="noopener" style="--h:226px; --w:68px; --g:1.15;">
+              <a class="book p3" href="https://stage4tuning.com/" target="_blank" rel="noopener" data-ind="business" style="--h:238px; --w:68px; --g:1.15;">
                 <span class="book-title">Stage 4 Tuning</span>
-                <span class="book-mono" aria-hidden="true">ST</span>
+                <span class="book-mono" aria-hidden="true">S4</span>
                 <span class="book-tag" aria-hidden="true">stage4tuning.com ↗</span>
               </a>
-              <a class="book p5" href="https://mrtools.com/" target="_blank" rel="noopener" style="--h:200px; --w:60px; --g:1;">
+              <a class="book p4" href="https://mrtools.com/" target="_blank" rel="noopener" data-ind="business" style="--h:210px; --w:60px; --g:1;">
                 <span class="book-title">Mr. Tools</span>
                 <span class="book-mono" aria-hidden="true">MT</span>
                 <span class="book-tag" aria-hidden="true">mrtools.com ↗</span>
               </a>
-              <a class="book p6" href="https://www.pagerie.com/" target="_blank" rel="noopener" style="--h:200px; --w:62px; --g:1.05;">
+              <a class="book p5" href="https://www.pagerie.com/" target="_blank" rel="noopener" data-ind="retail" style="--h:210px; --w:62px; --g:1.05;">
                 <span class="book-title">Pagerie</span>
                 <span class="book-mono" aria-hidden="true">Pa</span>
                 <span class="book-tag" aria-hidden="true">pagerie.com ↗</span>
               </a>
-              <a class="book p1 long" href="https://mckenziesmidtown.com/" target="_blank" rel="noopener" style="--h:302px; --w:56px; --g:0.9;">
-                <span class="book-title">Mckenzie's Midtown Tavern</span>
+              <a class="book p6 long" href="https://mckenziesmidtown.com/" target="_blank" rel="noopener" data-ind="food" style="--h:303px; --w:56px; --g:0.9;">
+                <span class="book-title">McKenzie's Midtown Tavern</span>
                 <span class="book-mono" aria-hidden="true">MM</span>
                 <span class="book-tag" aria-hidden="true">mckenziesmidtown.com ↗</span>
               </a>
-              <a class="book p2" href="https://definemedigital.com/" target="_blank" rel="noopener" style="--h:200px; --w:68px; --g:1.15;">
+              <a class="book p1" href="https://definemedigital.com/" target="_blank" rel="noopener" data-ind="creative" style="--h:210px; --w:68px; --g:1.15;">
                 <span class="book-title">DefineMe</span>
                 <span class="book-mono" aria-hidden="true">DM</span>
                 <span class="book-tag" aria-hidden="true">definemedigital.com ↗</span>
               </a>
-              <a class="book p3" href="https://lifeamore.com/" target="_blank" rel="noopener" style="--h:200px; --w:60px; --g:1;">
-                <span class="book-title">LifeAmore</span>
-                <span class="book-mono" aria-hidden="true">LA</span>
-                <span class="book-tag" aria-hidden="true">lifeamore.com ↗</span>
+              <a class="book p2" href="https://moresso.co.uk/" target="_blank" rel="noopener" data-ind="food" style="--h:210px; --w:60px; --g:1;">
+                <span class="book-title">Moresso</span>
+                <span class="book-mono" aria-hidden="true">Mo</span>
+                <span class="book-tag" aria-hidden="true">moresso.co.uk ↗</span>
+              </a>
+              <a class="book p3" href="https://ameliaskincare.co.nz/" target="_blank" rel="noopener" data-ind="retail" style="--h:251px; --w:62px; --g:1.05;">
+                <span class="book-title">Amelia Skincare</span>
+                <span class="book-mono" aria-hidden="true">AS</span>
+                <span class="book-tag" aria-hidden="true">ameliaskincare.co.nz ↗</span>
+              </a>
+              <a class="book p4 long" href="https://southernxfitness.com.au/" target="_blank" rel="noopener" data-ind="health" style="--h:271px; --w:56px; --g:0.9;">
+                <span class="book-title">Southern Cross Fitness</span>
+                <span class="book-mono" aria-hidden="true">SC</span>
+                <span class="book-tag" aria-hidden="true">southernxfitness.com.au ↗</span>
               </a>
             </div>
             <div class="shelf-plank" aria-hidden="true"></div>
           </div>
-          <div class="shelf" data-cat="fullstack" style="--n:3;">
-            <p class="shelf-plaque"><span>IV</span> Full Stack <em>3</em></p>
+          <div class="shelf" data-cat="woocommerce" style="--n:2;">
+            <p class="shelf-plaque"><span>III</span> WooCommerce <em>2</em></p>
             <div class="shelf-row">
-              <a class="book p4" href="https://platformvoeding.nl/" target="_blank" rel="noopener" style="--h:245px; --w:62px; --g:1.05;">
+              <a class="book p5" href="https://www.studiohollond.com/" target="_blank" rel="noopener" data-ind="home" style="--h:238px; --w:62px; --g:1.05;">
+                <span class="book-title">Studio Hollond</span>
+                <span class="book-mono" aria-hidden="true">SH</span>
+                <span class="book-tag" aria-hidden="true">studiohollond.com ↗</span>
+              </a>
+              <a class="book p6" href="https://cartapani.it/" target="_blank" rel="noopener" data-ind="food" style="--h:210px; --w:56px; --g:0.9;">
+                <span class="book-title">Cartapani</span>
+                <span class="book-mono" aria-hidden="true">Ca</span>
+                <span class="book-tag" aria-hidden="true">cartapani.it ↗</span>
+              </a>
+            </div>
+            <div class="shelf-plank" aria-hidden="true"></div>
+          </div>
+          <div class="shelf" data-cat="kajabi" style="--n:2;">
+            <p class="shelf-plaque"><span>IV</span> Kajabi <em>2</em></p>
+            <div class="shelf-row">
+              <a class="book p1" href="https://www.realestateskills.com/" target="_blank" rel="noopener" data-ind="realestate" style="--h:290px; --w:62px; --g:1.05;">
+                <span class="book-title">Real Estate Skills</span>
+                <span class="book-mono" aria-hidden="true">RE</span>
+                <span class="book-tag" aria-hidden="true">realestateskills.com ↗</span>
+              </a>
+              <a class="book p2" href="https://shaematthews.com/shae-matthews/home" target="_blank" rel="noopener" data-ind="community" style="--h:225px; --w:56px; --g:0.9;">
+                <span class="book-title">Shae Matthews</span>
+                <span class="book-mono" aria-hidden="true">SM</span>
+                <span class="book-tag" aria-hidden="true">shaematthews.com ↗</span>
+              </a>
+            </div>
+            <div class="shelf-plank" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="shelf-tier">
+          <div class="shelf" data-cat="custom" style="--n:8;">
+            <p class="shelf-plaque"><span>V</span> Custom Builds <em>8</em></p>
+            <div class="shelf-row">
+              <a class="book p3" href="https://www.breakthefast.co.uk/" target="_blank" rel="noopener" data-ind="food" data-tech="React" style="--h:238px; --w:62px; --g:1.05;">
+                <span class="book-title">Break The Fast</span>
+                <span class="book-mono" aria-hidden="true">BF</span>
+                <span class="book-tag" aria-hidden="true">breakthefast.co.uk ↗</span>
+              </a>
+              <a class="book p4" href="https://rfphomes.com/" target="_blank" rel="noopener" data-ind="realestate" data-tech="React" style="--h:210px; --w:56px; --g:0.9;">
+                <span class="book-title">RFP Homes</span>
+                <span class="book-mono" aria-hidden="true">RH</span>
+                <span class="book-tag" aria-hidden="true">rfphomes.com ↗</span>
+              </a>
+              <a class="book p5 long" href="https://www.activedutypassiveincome.com/" target="_blank" rel="noopener" data-ind="realestate" data-tech="React" style="--h:313px; --w:68px; --g:1.15;">
+                <span class="book-title">Active Duty Passive Income</span>
+                <span class="book-mono" aria-hidden="true">AD</span>
+                <span class="book-tag" aria-hidden="true">activedutypassiveincome.com ↗</span>
+              </a>
+              <a class="book p6" href="https://neststudio.au/" target="_blank" rel="noopener" data-ind="retail" data-tech="HTML, CSS &amp; JS" style="--h:210px; --w:60px; --g:1;">
+                <span class="book-title">NEST Studio</span>
+                <span class="book-mono" aria-hidden="true">NS</span>
+                <span class="book-tag" aria-hidden="true">neststudio.au ↗</span>
+              </a>
+              <a class="book p1" href="https://strathstudio.com/" target="_blank" rel="noopener" data-ind="home" data-tech="Lovable" style="--h:225px; --w:62px; --g:1.05;">
+                <span class="book-title">Strath Studio</span>
+                <span class="book-mono" aria-hidden="true">SS</span>
+                <span class="book-tag" aria-hidden="true">strathstudio.com ↗</span>
+              </a>
+              <a class="book p2" href="https://smiledogsalon.com/" target="_blank" rel="noopener" data-ind="retail" data-tech="React + Next.js" style="--h:251px; --w:56px; --g:0.9;">
+                <span class="book-title">Smile Dog Salon</span>
+                <span class="book-mono" aria-hidden="true">SD</span>
+                <span class="book-tag" aria-hidden="true">smiledogsalon.com ↗</span>
+              </a>
+              <a class="book p3" href="https://houbi.studio/" target="_blank" rel="noopener" data-ind="creative" data-tech="React + Vite" style="--h:212px; --w:68px; --g:1.15;">
+                <span class="book-title">Houbi Studio</span>
+                <span class="book-mono" aria-hidden="true">HS</span>
+                <span class="book-tag" aria-hidden="true">houbi.studio ↗</span>
+              </a>
+              <a class="book p4 long" href="https://www.chapelhousepz.co.uk/" target="_blank" rel="noopener" data-ind="hospitality" data-tech="React + Vite" style="--h:260px; --w:60px; --g:1;">
+                <span class="book-title">Chapel House Penzance</span>
+                <span class="book-mono" aria-hidden="true">CH</span>
+                <span class="book-tag" aria-hidden="true">chapelhousepz.co.uk ↗</span>
+              </a>
+            </div>
+            <div class="shelf-plank" aria-hidden="true"></div>
+          </div>
+          <div class="shelf" data-cat="wix" style="--n:7;">
+            <p class="shelf-plaque"><span>VI</span> Wix <em>7</em></p>
+            <div class="shelf-row">
+              <a class="book p5" href="https://www.yoga-moon.com/en" target="_blank" rel="noopener" data-ind="health" style="--h:210px; --w:62px; --g:1.05;">
+                <span class="book-title">Yoga Moon</span>
+                <span class="book-mono" aria-hidden="true">YM</span>
+                <span class="book-tag" aria-hidden="true">yoga-moon.com ↗</span>
+              </a>
+              <a class="book p6" href="https://www.landycampers.co.uk/" target="_blank" rel="noopener" data-ind="hospitality" style="--h:212px; --w:56px; --g:0.9;">
+                <span class="book-title">LandyCampers</span>
+                <span class="book-mono" aria-hidden="true">LC</span>
+                <span class="book-tag" aria-hidden="true">landycampers.co.uk ↗</span>
+              </a>
+              <a class="book p1" href="https://www.dhi-scotland.com/" target="_blank" rel="noopener" data-ind="health" style="--h:212px; --w:68px; --g:1.15;">
+                <span class="book-title">DHI Scotland</span>
+                <span class="book-mono" aria-hidden="true">DS</span>
+                <span class="book-tag" aria-hidden="true">dhi-scotland.com ↗</span>
+              </a>
+              <a class="book p2" href="https://www.getsomewine.com/" target="_blank" rel="noopener" data-ind="creative" style="--h:210px; --w:60px; --g:1;">
+                <span class="book-title">GetSomeWine</span>
+                <span class="book-mono" aria-hidden="true">GS</span>
+                <span class="book-tag" aria-hidden="true">getsomewine.com ↗</span>
+              </a>
+              <a class="book p3" href="https://www.tallyfloatation.com.au/" target="_blank" rel="noopener" data-ind="health" style="--h:264px; --w:62px; --g:1.05;">
+                <span class="book-title">Tally Floathouse</span>
+                <span class="book-mono" aria-hidden="true">TF</span>
+                <span class="book-tag" aria-hidden="true">tallyfloatation.com.au ↗</span>
+              </a>
+              <a class="book p4" href="https://www.nexussecurity.com.au/" target="_blank" rel="noopener" data-ind="business" style="--h:238px; --w:56px; --g:0.9;">
+                <span class="book-title">Nexus Security</span>
+                <span class="book-mono" aria-hidden="true">NS</span>
+                <span class="book-tag" aria-hidden="true">nexussecurity.com.au ↗</span>
+              </a>
+              <a class="book p5" href="https://www.thespacebetween.ie/" target="_blank" rel="noopener" data-ind="health" style="--h:277px; --w:68px; --g:1.15;">
+                <span class="book-title">The Space Between</span>
+                <span class="book-mono" aria-hidden="true">SB</span>
+                <span class="book-tag" aria-hidden="true">thespacebetween.ie ↗</span>
+              </a>
+            </div>
+            <div class="shelf-plank" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="shelf-tier">
+          <div class="shelf" data-cat="webflow" style="--n:5;">
+            <p class="shelf-plaque"><span>VII</span> Webflow <em>5</em></p>
+            <div class="shelf-row">
+              <a class="book p6" href="https://www.greatdwellings.com/" target="_blank" rel="noopener" data-ind="hospitality" style="--h:251px; --w:62px; --g:1.05;">
+                <span class="book-title">Great Dwellings</span>
+                <span class="book-mono" aria-hidden="true">GD</span>
+                <span class="book-tag" aria-hidden="true">greatdwellings.com ↗</span>
+              </a>
+              <a class="book p1" href="https://www.le-mont.ca/" target="_blank" rel="noopener" data-ind="hospitality" style="--h:210px; --w:56px; --g:0.9;">
+                <span class="book-title">Le Mont</span>
+                <span class="book-mono" aria-hidden="true">LM</span>
+                <span class="book-tag" aria-hidden="true">le-mont.ca ↗</span>
+              </a>
+              <a class="book p2" href="https://www.propa.productions/" target="_blank" rel="noopener" data-ind="creative" style="--h:277px; --w:68px; --g:1.15;">
+                <span class="book-title">Propa Productions</span>
+                <span class="book-mono" aria-hidden="true">PP</span>
+                <span class="book-tag" aria-hidden="true">propa.productions ↗</span>
+              </a>
+              <a class="book p3" href="https://www.parameterpoint.com.au/" target="_blank" rel="noopener" data-ind="business" style="--h:251px; --w:60px; --g:1;">
+                <span class="book-title">Parameter Point</span>
+                <span class="book-mono" aria-hidden="true">PP</span>
+                <span class="book-tag" aria-hidden="true">parameterpoint.com.au ↗</span>
+              </a>
+              <a class="book p4" href="https://www.orca.studio/" target="_blank" rel="noopener" data-ind="creative" style="--h:210px; --w:62px; --g:1.05;">
+                <span class="book-title">ORCA Studio</span>
+                <span class="book-mono" aria-hidden="true">OS</span>
+                <span class="book-tag" aria-hidden="true">orca.studio ↗</span>
+              </a>
+            </div>
+            <div class="shelf-plank" aria-hidden="true"></div>
+          </div>
+          <div class="shelf" data-cat="squarespace" style="--n:5;">
+            <p class="shelf-plaque"><span>VIII</span> Squarespace <em>5</em></p>
+            <div class="shelf-row">
+              <a class="book p5" href="https://www.thebungalowdesign.com.au/" target="_blank" rel="noopener" data-ind="home" style="--h:303px; --w:62px; --g:1.05;">
+                <span class="book-title">The Bungalow Design</span>
+                <span class="book-mono" aria-hidden="true">BD</span>
+                <span class="book-tag" aria-hidden="true">thebungalowdesign.com.au ↗</span>
+              </a>
+              <a class="book p6" href="https://www.stilllifeflowers.co.uk/" target="_blank" rel="noopener" data-ind="creative" style="--h:290px; --w:56px; --g:0.9;">
+                <span class="book-title">Still Life Flowers</span>
+                <span class="book-mono" aria-hidden="true">SL</span>
+                <span class="book-tag" aria-hidden="true">stilllifeflowers.co.uk ↗</span>
+              </a>
+              <a class="book p1 long" href="https://www.marigoldbulimba.com/" target="_blank" rel="noopener" data-ind="retail" style="--h:260px; --w:68px; --g:1.15;">
+                <span class="book-title">Marigold Hairdressing</span>
+                <span class="book-mono" aria-hidden="true">MH</span>
+                <span class="book-tag" aria-hidden="true">marigoldbulimba.com ↗</span>
+              </a>
+              <a class="book p2" href="https://www.marionwine.com.au/" target="_blank" rel="noopener" data-ind="food" style="--h:251px; --w:60px; --g:1;">
+                <span class="book-title">Marion Wine Bar</span>
+                <span class="book-mono" aria-hidden="true">MW</span>
+                <span class="book-tag" aria-hidden="true">marionwine.com.au ↗</span>
+              </a>
+              <a class="book p3" href="https://www.benjworkshop.com/" target="_blank" rel="noopener" data-ind="home" style="--h:303px; --w:62px; --g:1.05;">
+                <span class="book-title">Benjamin's Workshop</span>
+                <span class="book-mono" aria-hidden="true">BW</span>
+                <span class="book-tag" aria-hidden="true">benjworkshop.com ↗</span>
+              </a>
+            </div>
+            <div class="shelf-plank" aria-hidden="true"></div>
+          </div>
+          <div class="shelf" data-cat="hubspot" style="--n:4;">
+            <p class="shelf-plaque"><span>IX</span> HubSpot <em>4</em></p>
+            <div class="shelf-row">
+              <a class="book p4" href="https://www.reination.com/" target="_blank" rel="noopener" data-ind="realestate" style="--h:210px; --w:62px; --g:1.05;">
+                <span class="book-title">REI Nation</span>
+                <span class="book-mono" aria-hidden="true">RN</span>
+                <span class="book-tag" aria-hidden="true">reination.com ↗</span>
+              </a>
+              <a class="book p5 long" href="https://www.concordehotelnewyork.com/" target="_blank" rel="noopener" data-ind="hospitality" style="--h:281px; --w:56px; --g:0.9;">
+                <span class="book-title">Concorde Hotel New York</span>
+                <span class="book-mono" aria-hidden="true">CH</span>
+                <span class="book-tag" aria-hidden="true">concordehotelnewyork.com ↗</span>
+              </a>
+              <a class="book p6" href="https://www.lesupremedetroit.com/" target="_blank" rel="noopener" data-ind="food" style="--h:210px; --w:68px; --g:1.15;">
+                <span class="book-title">Le Suprême</span>
+                <span class="book-mono" aria-hidden="true">LS</span>
+                <span class="book-tag" aria-hidden="true">lesupremedetroit.com ↗</span>
+              </a>
+              <a class="book p1" href="https://seconn.com/" target="_blank" rel="noopener" data-ind="business" style="--h:290px; --w:60px; --g:1;">
+                <span class="book-title">Seconn Fabrication</span>
+                <span class="book-mono" aria-hidden="true">SF</span>
+                <span class="book-tag" aria-hidden="true">seconn.com ↗</span>
+              </a>
+            </div>
+            <div class="shelf-plank" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="shelf-tier">
+          <div class="shelf" data-cat="fullstack" style="--n:3;">
+            <p class="shelf-plaque"><span>X</span> Full Stack <em>3</em></p>
+            <div class="shelf-row">
+              <a class="book p2" href="https://platformvoeding.nl/" target="_blank" rel="noopener" data-ind="health" style="--h:264px; --w:62px; --g:1.05;">
                 <span class="book-title">Platform Voeding</span>
                 <span class="book-mono" aria-hidden="true">PV</span>
                 <span class="book-tag" aria-hidden="true">platformvoeding.nl ↗</span>
               </a>
-              <a class="book p5" href="https://www.districenter.fr/" target="_blank" rel="noopener" style="--h:207px; --w:56px; --g:0.9;">
+              <a class="book p3" href="https://www.districenter.fr/" target="_blank" rel="noopener" data-ind="retail" style="--h:212px; --w:56px; --g:0.9;">
                 <span class="book-title">DistriCenter</span>
                 <span class="book-mono" aria-hidden="true">DC</span>
                 <span class="book-tag" aria-hidden="true">districenter.fr ↗</span>
               </a>
-              <a class="book p6" href="https://jobs.atelierdeschefs.fr/" target="_blank" rel="noopener" style="--h:274px; --w:68px; --g:1.15;">
+              <a class="book p4" href="https://jobs.atelierdeschefs.fr/" target="_blank" rel="noopener" data-ind="food" style="--h:303px; --w:68px; --g:1.15;">
                 <span class="book-title">L'atelier des Chefs</span>
-                <span class="book-mono" aria-hidden="true">LA</span>
+                <span class="book-mono" aria-hidden="true">LC</span>
                 <span class="book-tag" aria-hidden="true">jobs.atelierdeschefs.fr ↗</span>
               </a>
             </div>
             <div class="shelf-plank" aria-hidden="true"></div>
           </div>
-          <div class="shelf" data-cat="webflow" style="--n:2;">
-            <p class="shelf-plaque"><span>V</span> Webflow <em>2</em></p>
-            <div class="shelf-row">
-              <a class="book p1" href="https://www.greatdwellings.com/" target="_blank" rel="noopener" style="--h:236px; --w:62px; --g:1.05;">
-                <span class="book-title">Great Dwellings</span>
-                <span class="book-mono" aria-hidden="true">GD</span>
-                <span class="book-tag" aria-hidden="true">greatdwellings.com ↗</span>
-              </a>
-              <a class="book p2" href="https://www.le-mont.ca/" target="_blank" rel="noopener" style="--h:200px; --w:56px; --g:0.9;">
-                <span class="book-title">le-mont.ca</span>
-                <span class="book-mono" aria-hidden="true">LM</span>
-                <span class="book-tag" aria-hidden="true">le-mont.ca ↗</span>
-              </a>
-            </div>
-            <div class="shelf-plank" aria-hidden="true"></div>
-          </div>
-        </div>
-        <div class="shelf-tier">
           <div class="shelf" data-cat="phpjs" style="--n:4;">
-            <p class="shelf-plaque"><span>VI</span> PHP/JS &amp; React <em>4</em></p>
+            <p class="shelf-plaque"><span>XI</span> PHP/JS &amp; React <em>4</em></p>
             <div class="shelf-row">
-              <a class="book p3" href="https://www.coffeeaddress.com/" target="_blank" rel="noopener" style="--h:226px; --w:62px; --g:1.05;">
+              <a class="book p5" href="https://www.coffeeaddress.com/" target="_blank" rel="noopener" data-ind="food" style="--h:238px; --w:62px; --g:1.05;">
                 <span class="book-title">Coffee Address</span>
                 <span class="book-mono" aria-hidden="true">CA</span>
                 <span class="book-tag" aria-hidden="true">coffeeaddress.com ↗</span>
               </a>
-              <a class="book p4" href="https://evermoreinlove.org/" target="_blank" rel="noopener" style="--h:245px; --w:56px; --g:0.9;">
+              <a class="book p6" href="https://evermoreinlove.org/" target="_blank" rel="noopener" data-ind="community" style="--h:264px; --w:56px; --g:0.9;">
                 <span class="book-title">EverMore In Love</span>
-                <span class="book-mono" aria-hidden="true">EM</span>
+                <span class="book-mono" aria-hidden="true">EI</span>
                 <span class="book-tag" aria-hidden="true">evermoreinlove.org ↗</span>
               </a>
-              <a class="book p5 long" href="https://www.luluandisabelle.com/" target="_blank" rel="noopener" style="--h:293px; --w:68px; --g:1.15;">
+              <a class="book p1 long" href="https://www.luluandisabelle.com/" target="_blank" rel="noopener" data-ind="creative" style="--h:292px; --w:68px; --g:1.15;">
                 <span class="book-title">Lulu and Isabelle Studio</span>
                 <span class="book-mono" aria-hidden="true">LI</span>
                 <span class="book-tag" aria-hidden="true">luluandisabelle.com ↗</span>
               </a>
-              <a class="book p6" href="https://caprocat.com/" target="_blank" rel="noopener" style="--h:200px; --w:60px; --g:1;">
+              <a class="book p2" href="https://caprocat.com/" target="_blank" rel="noopener" data-ind="hospitality" style="--h:210px; --w:60px; --g:1;">
                 <span class="book-title">Cap Rocat</span>
                 <span class="book-mono" aria-hidden="true">CR</span>
                 <span class="book-tag" aria-hidden="true">caprocat.com ↗</span>
@@ -261,51 +490,25 @@
             </div>
             <div class="shelf-plank" aria-hidden="true"></div>
           </div>
-          <div class="shelf" data-cat="wix" style="--n:4;">
-            <p class="shelf-plaque"><span>VII</span> Wix <em>4</em></p>
-            <div class="shelf-row">
-              <a class="book p1" href="https://www.yoga-moon.com/en" target="_blank" rel="noopener" style="--h:200px; --w:62px; --g:1.05;">
-                <span class="book-title">Yoga Moon</span>
-                <span class="book-mono" aria-hidden="true">YM</span>
-                <span class="book-tag" aria-hidden="true">yoga-moon.com ↗</span>
-              </a>
-              <a class="book p2" href="https://www.landycampers.co.uk/" target="_blank" rel="noopener" style="--h:207px; --w:56px; --g:0.9;">
-                <span class="book-title">LandyCampers</span>
-                <span class="book-mono" aria-hidden="true">LC</span>
-                <span class="book-tag" aria-hidden="true">landycampers.co.uk ↗</span>
-              </a>
-              <a class="book p3" href="https://www.dhi-scotland.com/" target="_blank" rel="noopener" style="--h:207px; --w:68px; --g:1.15;">
-                <span class="book-title">DHI Scotland</span>
-                <span class="book-mono" aria-hidden="true">DS</span>
-                <span class="book-tag" aria-hidden="true">dhi-scotland.com ↗</span>
-              </a>
-              <a class="book p4" href="https://www.getsomewine.com/" target="_blank" rel="noopener" style="--h:200px; --w:60px; --g:1;">
-                <span class="book-title">GetSomeWine</span>
-                <span class="book-mono" aria-hidden="true">GS</span>
-                <span class="book-tag" aria-hidden="true">getsomewine.com ↗</span>
-              </a>
-            </div>
-            <div class="shelf-plank" aria-hidden="true"></div>
-          </div>
           <div class="shelf" data-cat="ghl" style="--n:4;">
-            <p class="shelf-plaque"><span>VIII</span> Go High Level <em>4</em></p>
+            <p class="shelf-plaque"><span>XII</span> Go High Level <em>4</em></p>
             <div class="shelf-row">
-              <a class="book p5 long" href="https://start.draftitdigital.com/landing-page-page-7302" target="_blank" rel="noopener" style="--h:352px; --w:62px; --g:1.05;">
+              <a class="book p3 long" href="https://start.draftitdigital.com/landing-page-page-7302" target="_blank" rel="noopener" data-ind="creative" style="--h:377px; --w:62px; --g:1.05;">
                 <span class="book-title">Draft It Digital · Landing Page</span>
                 <span class="book-mono" aria-hidden="true">DI</span>
                 <span class="book-tag" aria-hidden="true">start.draftitdigital.com ↗</span>
               </a>
-              <a class="book p6 long" href="https://start.draftitdigital.com/thank-you-page-page-7479" target="_blank" rel="noopener" style="--h:369px; --w:56px; --g:0.9;">
+              <a class="book p4 long" href="https://start.draftitdigital.com/thank-you-page-page-7479" target="_blank" rel="noopener" data-ind="creative" style="--h:380px; --w:56px; --g:0.9;">
                 <span class="book-title">Draft It Digital · Thank You Page</span>
                 <span class="book-mono" aria-hidden="true">DI</span>
                 <span class="book-tag" aria-hidden="true">start.draftitdigital.com ↗</span>
               </a>
-              <a class="book p1 long" href="https://app.gohighlevel.com/v2/preview/BCX2h0nJ5kZwlBs8a6Zi?notrack=true" target="_blank" rel="noopener" style="--h:318px; --w:68px; --g:1.15;">
+              <a class="book p5 long" href="https://app.gohighlevel.com/v2/preview/BCX2h0nJ5kZwlBs8a6Zi?notrack=true" target="_blank" rel="noopener" data-ind="creative" style="--h:324px; --w:68px; --g:1.15;">
                 <span class="book-title">Landing Page Funnel Preview</span>
                 <span class="book-mono" aria-hidden="true">LP</span>
                 <span class="book-tag" aria-hidden="true">app.gohighlevel.com ↗</span>
               </a>
-              <a class="book p2" href="https://alphaleadacademy.com/" target="_blank" rel="noopener" style="--h:264px; --w:60px; --g:1;">
+              <a class="book p6" href="https://alphaleadacademy.com/" target="_blank" rel="noopener" data-ind="community" style="--h:290px; --w:60px; --g:1;">
                 <span class="book-title">Alpha Lead Academy</span>
                 <span class="book-mono" aria-hidden="true">AL</span>
                 <span class="book-tag" aria-hidden="true">alphaleadacademy.com ↗</span>

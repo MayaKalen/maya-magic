@@ -56,6 +56,10 @@
   --c-phpjs: #86a86e;
   --c-wix: #d99478;
   --c-webflow: var(--ink-soft);
+  --c-squarespace: #a68a64;
+  --c-kajabi: #c9a66b;
+  --c-hubspot: #CC704B;
+  --c-custom: #55734a;
 }
 
 * { box-sizing: border-box; }
@@ -1338,6 +1342,10 @@ button.chip[aria-pressed="true"]::before { content: "✦"; margin-right: 6px; co
 [data-cat="wix"] { --cat: var(--c-wix); }
 [data-cat="webflow"] { --cat: var(--c-webflow); }
 [data-cat="ghl"] { --cat: var(--gold); }
+[data-cat="squarespace"] { --cat: var(--c-squarespace); }
+[data-cat="kajabi"] { --cat: var(--c-kajabi); }
+[data-cat="hubspot"] { --cat: var(--c-hubspot); }
+[data-cat="custom"] { --cat: var(--c-custom); }
 
 .shelf-hint { text-align: center; font-size: 1.02rem; font-weight: 600; margin: 0 auto 26px; }
 .hint-tap, .hint-slide { display: none; }
@@ -1431,6 +1439,11 @@ button.chip[aria-pressed="true"]::before { content: "✦"; margin-right: 6px; co
 .shelf[data-cat="wix"]::after { content: "🦉"; }
 .shelf[data-cat="ghl"]::after { content: "⏳"; }
 .shelf[data-cat="webflow"]::after { content: "🪶"; }
+.shelf[data-cat="squarespace"]::after { content: "📜"; }
+.shelf[data-cat="kajabi"]::after { content: "🎓"; }
+.shelf[data-cat="hubspot"]::after { content: "🧭"; }
+.shelf[data-cat="custom"]::after { content: "⚗️"; }
+.shelf[data-curio]::after { content: attr(data-curio); }
 
 .shelf-plank {
   position: relative;
@@ -3560,4 +3573,47 @@ html.spooky {
 @keyframes auditGlow { 50% { box-shadow: 0 0 0 6px rgba(204, 112, 75, 0.35), 0 0 34px rgba(232, 192, 125, 0.8); } }
 @media (prefers-reduced-motion: reduce) {
   .gift-fab-icon, .gift-band-box, .audit-offer.is-glowing { animation: none; }
+}
+
+/* ==========================================================================
+   Portfolio: flip the bookcase to shelve the books by industry
+   ========================================================================== */
+.shelf-sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: -8px auto 24px;
+}
+.shelf-sort-label { margin-right: 4px; font-size: 0.86rem; font-weight: 700; color: var(--ink-soft); }
+.shelf-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.shelf-sort-btn:hover { transform: translateY(-2px); }
+.shelf-sort-btn[aria-pressed="true"] { background: var(--ink); color: var(--sand); }
+.shelf-sort-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.bookcase-inner[hidden] { display: none; }
+.bookcase.is-flip-out .bookcase-inner { animation: shelfFlipOut 0.38s cubic-bezier(.55,0,.8,.4) forwards; }
+.bookcase.is-flip-in .bookcase-inner { animation: shelfFlipIn 0.46s cubic-bezier(.2,.7,.3,1); }
+@keyframes shelfFlipOut { to { transform: perspective(1600px) rotateY(88deg); opacity: 0.3; } }
+@keyframes shelfFlipIn { from { transform: perspective(1600px) rotateY(-88deg); opacity: 0.3; } }
+.spooky .shelf-sort-btn { border-color: var(--pumpkin-soft); color: var(--ink); }
+.spooky .shelf-sort-btn[aria-pressed="true"] { background: var(--pumpkin); color: var(--night); }
+/* small compartments keep room for their plaque and curio */
+@media (min-width: 641px) {
+  .shelf { min-width: 236px; }
+  .shelf-plaque { margin-right: 30px; }
 }
