@@ -1322,7 +1322,8 @@ button.chip[aria-pressed="true"]::before { content: "✦"; margin-right: 6px; co
   gap: 10px;
   margin-top: 22px;
 }
-.portfolio-stats span {
+.portfolio-stats span,
+.portfolio-stats a {
   padding: 7px 16px;
   border-radius: 999px;
   background: var(--white);
@@ -3616,4 +3617,225 @@ html.spooky {
 @media (min-width: 641px) {
   .shelf { min-width: 236px; }
   .shelf-plaque { margin-right: 30px; }
+}
+
+.portfolio-stats a { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.portfolio-stats a:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+/* ==========================================================================
+   Portfolio: the Restricted Section. A dark cabinet of chained, padlocked
+   tomes; break a seal and the case file opens as a two-page spread.
+   ========================================================================== */
+.vault { margin-top: 96px; scroll-margin-top: 110px; }
+.vault-intro { text-align: center; margin-bottom: 34px; }
+.vault-intro h2 { margin: 6px 0 12px; }
+.vault-intro .section-lede { margin: 0 auto; }
+
+.vault-cabinet {
+  position: relative;
+  padding: 0 22px 22px;
+  border-radius: 26px 26px 16px 16px;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(232, 192, 125, 0.18), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #3a2a1d, #1d1410);
+  box-shadow: var(--shadow-md), inset 0 2px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+/* an iron grille behind the books */
+.vault-cabinet::before {
+  content: "";
+  position: absolute;
+  inset: 70px 22px 22px;
+  background: repeating-linear-gradient(90deg, rgba(232, 192, 125, 0.07) 0 3px, transparent 3px 46px);
+  pointer-events: none;
+}
+.vault-sign {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 18px 0 14px;
+  font-family: var(--font-script);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #E8C07D;
+  text-shadow: 0 0 18px rgba(232, 192, 125, 0.45);
+}
+.vault-sign-sub { font-family: var(--font-body); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(253, 246, 233, 0.55); text-shadow: none; }
+.vault-shelf {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 26px 18px;
+  padding: 16px 12px 20px;
+}
+.vault-plank { margin: 0 -22px; }
+
+/* ---- the tomes ---- */
+.tome { --tome: #2b201a; --tome-ink: #E8C07D; position: relative; }
+.tome.t2 { --tome: #7a3b26; --tome-ink: #f3d9a8; }
+.tome.t3 { --tome: #3f5a33; --tome-ink: #f3e2b8; }
+.tome-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 22px 12px 78px 20px;
+  border: 0;
+  border-radius: 4px 12px 12px 4px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 9px, rgba(255, 255, 255, 0.08) 9px 11px, transparent 11px),
+    radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.1), transparent 55%),
+    var(--tome);
+  box-shadow: inset 0 0 0 3px var(--tome), inset 0 0 0 4.5px color-mix(in srgb, var(--tome-ink) 55%, transparent), 6px 10px 18px rgba(0, 0, 0, 0.45);
+  color: var(--tome-ink);
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s ease;
+}
+.tome-cover:hover, .tome-cover:focus-visible { transform: translateY(-8px) rotate(-1.5deg); box-shadow: inset 0 0 0 3px var(--tome), inset 0 0 0 4.5px var(--tome-ink), 0 0 26px rgba(232, 192, 125, 0.35), 8px 18px 26px rgba(0, 0, 0, 0.5); }
+.tome-cover:focus-visible { outline: 3px solid #E8C07D; outline-offset: 4px; }
+.tome-no { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.75; }
+.tome-emblem { font-size: 1.9rem; line-height: 1; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4)); }
+.tome-title { font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; line-height: 1.2; }
+.tome-ind { font-size: 0.68rem; font-weight: 700; opacity: 0.7; }
+
+/* two iron chains crossing the cover */
+.tome-chain { position: absolute; inset: 0; pointer-events: none; transition: opacity 0.4s ease, transform 0.6s cubic-bezier(.5,0,.75,0); }
+.tome-chain::before, .tome-chain::after {
+  content: "";
+  position: absolute;
+  top: 76%; left: -20%;
+  width: 140%; height: 9px;
+  margin-top: -4px;
+  background: repeating-linear-gradient(90deg, #8f8576 0 9px, transparent 9px 11px, #b9b0a1 11px 20px, transparent 20px 22px);
+  border-radius: 4px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+  opacity: 0.92;
+}
+.tome-chain::before { transform: rotate(9deg); }
+.tome-chain::after { transform: rotate(-9deg); }
+.tome-lock {
+  position: absolute;
+  left: 50%; top: 76%;
+  width: 34px; height: 42px;
+  margin: -21px 0 0 -17px;
+  color: #d9b36a;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55));
+  transition: transform 0.3s ease;
+}
+.tome-lock svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.tome-lock .shackle { transform-origin: 23px 18px; transition: transform 0.35s cubic-bezier(.3,1.6,.5,1); }
+.tome-cover:hover .tome-lock { animation: lockRattle 0.5s ease; }
+@keyframes lockRattle { 20% { transform: rotate(-12deg); } 45% { transform: rotate(10deg); } 70% { transform: rotate(-6deg); } }
+/* the title sits clear of the lock */
+.tome-cover .tome-title { margin-top: 2px; }
+.tome-cover { justify-content: flex-start; }
+
+/* breaking the seal */
+.tome.is-unlocking .tome-lock .shackle { transform: translateY(-5px) rotate(28deg); }
+.tome.is-unlocking .tome-lock { animation: lockDrop 0.7s cubic-bezier(.5,0,.75,0) 0.3s forwards; }
+.tome.is-unlocking .tome-chain { opacity: 0; transform: translateY(40px); transition-delay: 0.25s; }
+@keyframes lockDrop { to { transform: translateY(90px) rotate(30deg); opacity: 0; } }
+.tome.is-open .tome-chain, .tome.is-open .tome-lock { opacity: 0; }
+.tome.is-open .tome-cover::after {
+  content: "Unsealed";
+  position: absolute;
+  right: 8px; bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(232, 192, 125, 0.2);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---- the reader: the case file opens as a book ---- */
+.tome-reader { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 24px; }
+.tome-reader[hidden] { display: none; }
+.tome-reader-backdrop { position: absolute; inset: 0; background: rgba(20, 13, 9, 0.72); backdrop-filter: blur(3px); animation: readerFade 0.3s ease; }
+@keyframes readerFade { from { opacity: 0; } }
+.tome-book {
+  position: relative;
+  width: min(980px, 100%);
+  max-height: calc(100vh - 48px);
+  padding: 14px;
+  border-radius: 10px 10px 14px 14px;
+  background: var(--book-leather, #2b201a);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  perspective: 2200px;
+  animation: bookRise 0.45s cubic-bezier(.22,1,.36,1);
+}
+@keyframes bookRise { from { transform: translateY(40px) scale(0.9); opacity: 0; } }
+.tome-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-height: calc(100vh - 76px);
+  overflow-y: auto;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #f6e9cf 0%, #fdf6e9 46%, #e6d2ad 49.6%, #c9b089 50%, #e6d2ad 50.4%, #fdf6e9 54%, #f6e9cf 100%);
+  transform-style: preserve-3d;
+}
+.tome-page { padding: 34px 38px 30px; color: #614124; }
+.tome-right { transform-origin: left center; animation: pageOpen 0.8s cubic-bezier(.22,1,.36,1) 0.1s both; backface-visibility: hidden; }
+@keyframes pageOpen { from { transform: rotateY(-160deg); } }
+.tome-page-no { margin: 0 0 8px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #CC704B; }
+.tome-page h3 { margin: 0 0 14px; font-size: 1.45rem; line-height: 1.25; color: #614124; }
+.tome-page > p:not(.vault-label):not(.tome-page-no) { margin: 0 0 18px; font-size: 0.97rem; line-height: 1.65; }
+.tome-left > p:not(.vault-label):not(.tome-page-no):first-of-type::first-letter { font-family: var(--font-display); }
+.vault-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; padding: 0; list-style: none; }
+.vault-tags li { padding: 4px 11px; border-radius: 999px; background: rgba(159, 192, 136, 0.35); color: #3f5a33; font-size: 0.76rem; font-weight: 700; }
+.vault-tags .vault-tag-platform { background: rgba(97, 65, 36, 0.1); color: #614124; }
+.vault-label { margin: 0 0 6px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #8a6440; }
+.tome-list { margin: 0 0 20px; padding-left: 0; list-style: none; }
+.tome-list li { position: relative; margin-bottom: 9px; padding-left: 24px; font-size: 0.95rem; line-height: 1.55; }
+.tome-list li::before { content: "✦"; position: absolute; left: 2px; top: 0; color: #CC704B; }
+.vault-ask { margin-top: 8px; padding: 18px 18px 20px; border-radius: 14px; border: 2px dashed rgba(204, 112, 75, 0.5); background: rgba(232, 192, 125, 0.18); text-align: center; }
+.vault-ask p { margin: 0 0 12px; font-family: var(--font-script); font-size: 1.25rem; font-weight: 700; color: #614124; }
+.tome-close {
+  position: absolute;
+  top: -14px; right: -14px;
+  z-index: 2;
+  width: 40px; height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #E8C07D;
+  color: #2b201a;
+  font-size: 1.4rem;
+  line-height: 1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+.tome-close:focus-visible { outline: 3px solid #fdf6e9; outline-offset: 2px; }
+
+@media (max-width: 1000px) { .vault-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 820px) { .vault-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .tome-spread { grid-template-columns: 1fr; background: #fdf6e9; }
+  .tome-page { padding: 26px 22px 18px; }
+  .tome-right { padding-top: 0; animation-name: pageRise; }
+  @keyframes pageRise { from { opacity: 0; transform: translateY(16px); } }
+  .tome-book { padding: 10px; }
+  .tome-reader { padding: 18px 12px; }
+  .tome-close { top: -10px; right: -6px; }
+}
+@media (max-width: 560px) {
+  .vault-cabinet { padding: 0 12px 14px; }
+  .vault-cabinet::before { inset: 70px 12px 14px; }
+  .vault-plank { margin: 0 -12px; }
+  .vault-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; padding: 12px 4px 16px; }
+  .tome-title { font-size: 0.92rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tome-cover, .tome-lock, .tome-chain, .tome-lock .shackle { transition: none; }
+  .tome-cover:hover .tome-lock, .tome.is-unlocking .tome-lock, .tome-book, .tome-right, .tome-reader-backdrop { animation: none; }
 }

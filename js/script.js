@@ -523,6 +523,73 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+  // ---- Portfolio: the Restricted Section. Break a tome's seal and its
+  // case file opens as a two-page book ----
+  const tomeReader = document.getElementById('tome-reader');
+  const tomes = document.querySelectorAll('[data-tome]');
+  if (tomeReader && tomes.length) {
+    // live at the top of the page, above the header and the floating buttons
+    document.body.appendChild(tomeReader);
+    const spread = tomeReader.querySelector('.tome-spread');
+    const tomeReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lastTome = null;
+
+    const closeReader = () => {
+      if (tomeReader.hidden) return;
+      tomeReader.hidden = true;
+      spread.innerHTML = '';
+      document.documentElement.style.overflow = '';
+      if (lastTome) lastTome.querySelector('.tome-cover').focus({ preventScroll: true });
+    };
+    const openReader = (tome) => {
+      spread.innerHTML = tome.querySelector('.tome-pages').innerHTML;
+      const heading = spread.querySelector('h3');
+      if (heading) heading.id = 'tome-reader-title';
+      tomeReader.querySelector('.tome-book').style.setProperty('--book-leather', getComputedStyle(tome).getPropertyValue('--tome'));
+      tomeReader.hidden = false;
+      spread.scrollTop = 0;
+      document.documentElement.style.overflow = 'hidden';
+      tomeReader.querySelector('.tome-close').focus({ preventScroll: true });
+    };
+
+    tomes.forEach((tome) => {
+      tome.querySelector('.tome-cover').addEventListener('click', (e) => {
+        lastTome = tome;
+        if (tome.classList.contains('is-open') || tomeReduceMotion) {
+          tome.classList.add('is-open');
+          openReader(tome);
+          findEgg('vault', e.clientX, e.clientY);
+          return;
+        }
+        tome.classList.add('is-unlocking');
+        const r = tome.getBoundingClientRect();
+        for (let i = 0; i < 10; i += 1) {
+          setTimeout(() => spawnViewportStar(r.left + r.width / 2 + (Math.random() - 0.5) * 60, r.top + r.height / 2 + (Math.random() - 0.5) * 50), 250 + i * 30);
+        }
+        setTimeout(() => {
+          tome.classList.remove('is-unlocking');
+          tome.classList.add('is-open');
+          openReader(tome);
+          findEgg('vault', e.clientX, e.clientY);
+        }, 900);
+      });
+    });
+
+    tomeReader.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeReader(); });
+    document.addEventListener('keydown', (e) => {
+      if (tomeReader.hidden) return;
+      if (e.key === 'Escape') closeReader();
+      if (e.key === 'Tab') {
+        // keep focus inside the open book
+        const focusables = [...tomeReader.querySelectorAll('button, a[href]')];
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
   // ---- Toolkit: click the cabinet doors to swing them open ----
   const cabinet = document.getElementById('cabinet');
   const cabinetDoors = document.getElementById('cabinet-doors');
@@ -1369,6 +1436,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cat: { label: 'You caught Midnight, Wisp\'s shy cousin', hint: 'A shy black cat peeks out between sections. Catch her if you can.' },
     spell: { label: 'You spoke the secret word', hint: 'Every wizard knows the magic word. Just type it, anywhere on the page.' },
     potion: { label: 'Oops, you blew up a potion', hint: 'The potions on the home page look a little unstable. Give one a tap.' },
+    vault: { label: 'You broke into the Restricted Section', hint: 'The Portfolio page keeps a locked cabinet of secret books. Break one of the seals.' },
     // a seasonal bonus: it only appears in spooky season and never counts
     // against the regular 12, so the hunt stays fair the rest of the year
     pumpkin: { label: 'You found the hidden pumpkin', hint: 'A pumpkin is hiding somewhere on every page this Halloween. Look low, near the corners.', points: 13, bonus: true, emoji: '🎃', greeting: 'Happy Halloween!', word: 'spooky' },
