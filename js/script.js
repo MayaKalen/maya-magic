@@ -43,6 +43,17 @@ document.addEventListener('DOMContentLoaded', () => {
   document.documentElement.classList.toggle('thanks', thanksStartsOn);
   const isThanks = () => document.documentElement.classList.contains('thanks');
 
+  // ---- Christmas: from Dec 7 (the day after Thanksgiving mode ends)
+  // through New Year's Day. ?xmas=1 / ?xmas=0 previews it any time ----
+  const inXmasSeason = (today.getMonth() === 11 && today.getDate() >= 7) || (today.getMonth() === 0 && today.getDate() === 1);
+  const xmasParam = new URLSearchParams(window.location.search).get('xmas');
+  let xmasChoice = null;
+  try { xmasChoice = localStorage.getItem('mayaXmas'); } catch (e) { /* ignore */ }
+  const xmasAvailable = inXmasSeason || xmasParam === '1';
+  const xmasStartsOn = xmasParam === '1' || (xmasParam !== '0' && inXmasSeason && xmasChoice !== 'off');
+  document.documentElement.classList.toggle('xmas', xmasStartsOn);
+  const isXmas = () => document.documentElement.classList.contains('xmas');
+
   // ---- Footer year ----
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -143,6 +154,8 @@ document.addEventListener('DOMContentLoaded', () => {
       layer.appendChild(el);
     };
     const explode = (potion) => {
+      // in Christmas mode the potions are treats, and a tap takes a bite
+      if (isXmas() && potion.biteTreat) { potion.biteTreat(); return; }
       if (potion.classList.contains('is-shaking') || potion.classList.contains('is-boom')) return;
       const layer = document.createElement('span');
       layer.className = 'potion-fx';
@@ -1056,18 +1069,349 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ---- Hero collage: the whole scene tilts gently toward the cursor ----
-  const collage = document.getElementById('collage');
-  const collageGrid = document.getElementById('collage-grid');
-  if (collage && collageGrid && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
-    collage.addEventListener('mousemove', (e) => {
-      const rect = collage.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width - 0.5;
-      const py = (e.clientY - rect.top) / rect.height - 0.5;
-      collageGrid.style.transform = `rotateX(${(-py * 10).toFixed(1)}deg) rotateY(${(px * 10).toFixed(1)}deg)`;
+  // ---- Footer night sky: stars drift together into the outline of a
+  // website (or a Christmas tree in Christmas mode),
+  // and the cursor leaves a sparkle trail. Runs in every page footer ----
+  const skyHost = document.querySelector('.site-footer');
+  const skyCanvas = document.getElementById('sky-canvas');
+  const skyStage = document.getElementById('sky-stage');
+  if (skyHost && skyCanvas && skyStage && skyCanvas.getContext) {
+    const ctx = skyCanvas.getContext('2d');
+    const COLORS = ['#fdf6e9', '#e8c07d', '#e8c07d', '#9fc088', '#cc704b'];
+    let W = 0; let H = 0; let dpr = 1;
+    let dust = [];      // background twinkles
+    let snow = [];      // Christmas snowflakes
+    let shape = [];     // stars that form the picture
+    let lines = [];     // [a, b, colour] links between shape stars
+    let trail = [];     // cursor sparkles
+    let shooting = null;
+    let mouse = null;
+    let start = 0;
+    let running = false;
+    let topStar = null; // the tree's star, once it is lit
+    let bursts = [];
+    const FORM_MS = 2600;
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    // pictures, in 0..1 units of the stage box
+    const rect = (x1, y1, x2, y2) => [[x1, y1], [x2, y1], [x2, y2], [x1, y2], [x1, y1]];
+    const GOLD = '#e8c07d';
+    const WEBSITE = {
+      polys: [
+        rect(0, 0, 1, 1),                                   // browser window
+        [[0, 0.13], [1, 0.13]],                             // toolbar
+        [[0.07, 0.29], [0.52, 0.29]],                       // headline
+        [[0.07, 0.38], [0.4, 0.38]],
+        rect(0.07, 0.48, 0.27, 0.57),                       // button
+        rect(0.6, 0.24, 0.93, 0.6),                         // image
+        [[0.6, 0.6], [0.69, 0.45], [0.76, 0.53], [0.84, 0.38], [0.93, 0.6]],
+        rect(0.07, 0.7, 0.3, 0.9),                          // three cards
+        rect(0.385, 0.7, 0.615, 0.9),
+        rect(0.7, 0.7, 0.93, 0.9),
+      ].map((p) => ({ p, line: GOLD })),
+      dots: [[0.045, 0.065], [0.085, 0.065], [0.125, 0.065]].map(([x, y]) => ({ x, y }))
+        .concat([{ x: 0.865, y: 0.33, kind: 'moon', c: GOLD }]),
+    };
+    const TREE = {
+      polys: [
+        { // the tree: three tiers and a trunk
+          p: [[0.5, 0.13], [0.6, 0.33], [0.555, 0.33], [0.665, 0.56], [0.605, 0.56], [0.73, 0.82],
+            [0.55, 0.82], [0.55, 0.95], [0.45, 0.95], [0.45, 0.82], [0.27, 0.82], [0.395, 0.56],
+            [0.335, 0.56], [0.445, 0.33], [0.4, 0.33], [0.5, 0.13]],
+          c: '#9fc088', line: '#9fc088',
+        },
+        { p: [[0.43, 0.29], [0.5, 0.315], [0.565, 0.29]], c: GOLD, line: GOLD },          // garlands
+        { p: [[0.39, 0.47], [0.5, 0.515], [0.615, 0.47]], c: GOLD, line: GOLD },
+        { p: [[0.335, 0.72], [0.5, 0.775], [0.67, 0.72]], c: GOLD, line: GOLD },
+      ],
+      dots: [
+        [0.49, 0.22, '#cc704b'], [0.46, 0.41, '#fdf6e9'], [0.56, 0.4, '#cc704b'], [0.43, 0.6, GOLD],
+        [0.53, 0.63, '#cc704b'], [0.62, 0.62, '#fdf6e9'], [0.38, 0.68, '#cc704b'], [0.47, 0.7, '#fdf6e9'],
+        [0.58, 0.7, GOLD], [0.64, 0.79, '#cc704b'], [0.41, 0.79, GOLD],
+      ].map(([x, y, c]) => ({ x, y, c, kind: 'ornament' }))
+        .concat([{ x: 0.5, y: 0.075, kind: 'topstar', c: GOLD }]),
+    };
+    const picture = () => (isXmas() ? TREE : WEBSITE);
+
+    const buildTargets = () => {
+      const hr = skyHost.getBoundingClientRect();
+      const sr = skyStage.getBoundingClientRect();
+      const ox = sr.left - hr.left; const oy = sr.top - hr.top;
+      const sw = sr.width; const sh = sr.height;
+      const pts = []; const segs = [];
+      const step = Math.max(20, sw / 12);
+      const pic = picture();
+      pic.polys.forEach(({ p: poly, c, line }) => {
+        const first = pts.length;
+        let prev = -1;
+        for (let i = 0; i < poly.length - 1; i += 1) {
+          const [ax, ay] = poly[i]; const [bx, by] = poly[i + 1];
+          const len = Math.hypot((bx - ax) * sw, (by - ay) * sh);
+          const n = Math.max(1, Math.round(len / step));
+          for (let k = (i === 0 ? 0 : 1); k <= n; k += 1) {
+            const t = k / n;
+            // a closed shape ends where it began: link back to its first star
+            const closing = i === poly.length - 2 && k === n && poly[0][0] === bx && poly[0][1] === by;
+            let idx = first;
+            if (!closing) {
+              idx = pts.length;
+              pts.push({ x: ox + (ax + (bx - ax) * t) * sw, y: oy + (ay + (by - ay) * t) * sh, big: k === 0 || k === n, c });
+            }
+            if (prev >= 0) segs.push([prev, idx, line]);
+            prev = idx;
+          }
+        }
+      });
+      pic.dots.forEach((d) => pts.push({ x: ox + d.x * sw, y: oy + d.y * sh, big: true, kind: d.kind, c: d.c }));
+      return { pts, segs };
+    };
+
+    // where each star is drawn right now, so a new picture can start from there
+    let lastPos = [];
+    const reshape = (fromCurrent) => {
+      const { pts, segs } = buildTargets();
+      lines = segs;
+      shape = pts.map((p, i) => {
+        const from = fromCurrent && lastPos.length ? lastPos[i % lastPos.length] : null;
+        return {
+          tx: p.x, ty: p.y, big: p.big, kind: p.kind,
+          sx: from ? from.x : Math.random() * W, sy: from ? from.y : Math.random() * H,
+          d: Math.random() * 0.35,
+          c: p.c || COLORS[i % COLORS.length],
+          p: Math.random() * Math.PI * 2,
+          ox: 0, oy: 0,
+        };
+      });
+    };
+
+    const resize = (fresh) => {
+      const r = skyHost.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      skyCanvas.width = Math.round(W * dpr); skyCanvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.round(Math.min(220, (W * H) / 6500));
+      dust = Array.from({ length: count }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: 0.4 + Math.random() * 1.1,
+        c: Math.random() < 0.75 ? '#fdf6e9' : GOLD,
+        p: Math.random() * Math.PI * 2, s: 0.6 + Math.random() * 1.6,
+      }));
+      snow = Array.from({ length: Math.round(Math.min(90, (W * H) / 14000)) }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: 0.8 + Math.random() * 2.2, v: 14 + Math.random() * 26, p: Math.random() * Math.PI * 2,
+      }));
+      if (fresh) reshape(false);
+      else {
+        // keep finished stars in place: just move their targets
+        const { pts, segs } = buildTargets();
+        lines = segs;
+        shape.forEach((s, i) => { if (pts[i]) { s.tx = pts[i].x; s.ty = pts[i].y; s.sx = pts[i].x; s.sy = pts[i].y; } });
+      }
+    };
+
+    const starPath = (x, y, outer, inner) => {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i += 1) {
+        const a = -Math.PI / 2 + (i * Math.PI) / 5;
+        const rr = i % 2 ? inner : outer;
+        ctx[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+      }
+      ctx.closePath();
+    };
+    const flakePath = (x, y, r) => {
+      ctx.beginPath();
+      for (let i = 0; i < 3; i += 1) {
+        const a = (i * Math.PI) / 3;
+        ctx.moveTo(x - Math.cos(a) * r, y - Math.sin(a) * r);
+        ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+      }
+    };
+
+    let lastNow = 0;
+    const draw = (now) => {
+      const t = now - start;
+      const dt = Math.min(0.05, (now - (lastNow || now)) / 1000);
+      lastNow = now;
+      const xmas = isXmas();
+      ctx.clearRect(0, 0, W, H);
+      // background twinkles
+      dust.forEach((s) => {
+        const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(now / 1000 * s.s + s.p));
+        ctx.globalAlpha = a;
+        ctx.fillStyle = s.c;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      });
+      // gentle snow, only in Christmas mode
+      if (xmas) {
+        ctx.fillStyle = '#fdf6e9';
+        snow.forEach((f) => {
+          f.y += f.v * dt;
+          f.x += Math.sin(now / 1500 + f.p) * 0.25;
+          if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+          ctx.globalAlpha = 0.35 + f.r * 0.15;
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+      // the picture
+      const pos = shape.map((s) => {
+        const k = ease(Math.min(1, Math.max(0, (t / FORM_MS - s.d) / (1 - 0.35))));
+        let x = s.sx + (s.tx - s.sx) * k + Math.sin(now / 1400 + s.p) * 1.2 * k;
+        let y = s.sy + (s.ty - s.sy) * k + Math.cos(now / 1700 + s.p) * 1.2 * k;
+        if (mouse && s.kind !== 'topstar') {
+          const dx = x - mouse.x; const dy = y - mouse.y; const dist = Math.hypot(dx, dy);
+          const push = dist < 90 ? (1 - dist / 90) * 10 : 0;
+          s.ox += ((dist ? dx / dist : 0) * push - s.ox) * 0.15;
+          s.oy += ((dist ? dy / dist : 0) * push - s.oy) * 0.15;
+        } else { s.ox *= 0.9; s.oy *= 0.9; }
+        x += s.ox; y += s.oy;
+        return { x, y, k };
+      });
+      lastPos = pos;
+      const lineAlpha = Math.min(1, Math.max(0, (t - FORM_MS * 0.75) / 900));
+      if (lineAlpha > 0) {
+        ctx.lineWidth = 1;
+        const byColor = {};
+        lines.forEach(([a, b, c]) => { (byColor[c] = byColor[c] || []).push([a, b]); });
+        Object.entries(byColor).forEach(([c, segs]) => {
+          ctx.globalAlpha = (c === GOLD ? 0.38 : 0.5) * lineAlpha;
+          ctx.strokeStyle = c;
+          ctx.beginPath();
+          segs.forEach(([a, b]) => { ctx.moveTo(pos[a].x, pos[a].y); ctx.lineTo(pos[b].x, pos[b].y); });
+          ctx.stroke();
+        });
+      }
+      topStar = null;
+      shape.forEach((s, i) => {
+        const { x, y } = pos[i];
+        const tw = 0.6 + 0.4 * Math.sin(now / 700 + s.p);
+        ctx.fillStyle = s.c;
+        if (s.kind === 'topstar') {
+          // lights up last, then glows and slowly turns
+          const lit = lineAlpha;
+          if (lit <= 0) return;
+          const glow = ctx.createRadialGradient(x, y, 0, x, y, 46);
+          glow.addColorStop(0, `rgba(248, 226, 176, ${0.55 * lit})`);
+          glow.addColorStop(1, 'rgba(248, 226, 176, 0)');
+          ctx.globalAlpha = 1; ctx.fillStyle = glow;
+          ctx.beginPath(); ctx.arc(x, y, 46, 0, Math.PI * 2); ctx.fill();
+          ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(now / 1800) * 0.12);
+          ctx.globalAlpha = lit; ctx.fillStyle = '#f8e2b0';
+          starPath(0, 0, 13 + tw * 1.5, 5.5); ctx.fill();
+          ctx.restore();
+          topStar = { x, y };
+          return;
+        }
+        const r = s.kind === 'moon' ? 5 : s.kind === 'ornament' ? 3.6 : (s.big ? 2.4 : 1.5);
+        ctx.globalAlpha = 0.25 * tw;
+        ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 0.75 + 0.25 * tw;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      });
+      // a shooting star every so often
+      if (!shooting && t > FORM_MS && Math.random() < 0.004) {
+        shooting = { x: Math.random() * W * 0.6, y: Math.random() * H * 0.3, born: now };
+      }
+      if (shooting) {
+        const age = (now - shooting.born) / 900;
+        if (age >= 1) shooting = null;
+        else {
+          const x = shooting.x + age * 340; const y = shooting.y + age * 120;
+          const g = ctx.createLinearGradient(x - 90, y - 32, x, y);
+          g.addColorStop(0, 'rgba(232,192,125,0)'); g.addColorStop(1, 'rgba(253,246,233,0.9)');
+          ctx.globalAlpha = 1 - age;
+          ctx.strokeStyle = g; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(x - 90, y - 32); ctx.lineTo(x, y); ctx.stroke();
+        }
+      }
+      // cursor trail (and the top-star burst): sparkles, or snowflakes at Christmas
+      trail = trail.filter((p) => now - p.born < (p.life || 900));
+      trail.forEach((p) => {
+        const life = p.life || 900;
+        const age = (now - p.born) / life;
+        ctx.globalAlpha = (1 - age) * 0.9;
+        const r = p.r * (1 - age * 0.6);
+        const x = p.x + p.vx * age * (p.life ? 90 : 30); const y = p.y + (p.vy !== undefined ? p.vy * age * 90 : age * 26);
+        if (xmas && !p.life) {
+          ctx.strokeStyle = '#fdf6e9'; ctx.lineWidth = 1.2;
+          flakePath(x, y, r * 2.2); ctx.stroke();
+          return;
+        }
+        ctx.fillStyle = p.c;
+        ctx.beginPath();
+        ctx.moveTo(x, y - r * 2.2); ctx.lineTo(x + r * 0.6, y - r * 0.6); ctx.lineTo(x + r * 2.2, y);
+        ctx.lineTo(x + r * 0.6, y + r * 0.6); ctx.lineTo(x, y + r * 2.2); ctx.lineTo(x - r * 0.6, y + r * 0.6);
+        ctx.lineTo(x - r * 2.2, y); ctx.lineTo(x - r * 0.6, y - r * 0.6); ctx.closePath(); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    };
+
+    const loop = (now) => {
+      if (!running) return;
+      draw(now);
+      requestAnimationFrame(loop);
+    };
+    const play = () => { if (!running && !prefersReducedMotion) { running = true; requestAnimationFrame(loop); } };
+    const pause = () => { running = false; };
+
+    resize(true);
+    if (prefersReducedMotion) {
+      start = -FORM_MS * 3;
+      draw(performance.now());
+    } else {
+      // the stars only start gathering once the footer scrolls into view
+      let started = false;
+      new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting && !started) { started = true; resize(true); start = performance.now(); }
+          if (en.isIntersecting && !document.hidden) play(); else pause();
+        });
+      }, { threshold: 0.15 }).observe(skyHost);
+      document.addEventListener('visibilitychange', () => (document.hidden ? pause() : play()));
+      skyHost.addEventListener('pointermove', (e) => {
+        const r = skyHost.getBoundingClientRect();
+        mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+        if (e.pointerType === 'mouse' && trail.length < 60) {
+          trail.push({ x: mouse.x, y: mouse.y, born: performance.now(), r: 1.6 + Math.random() * 2.2, vx: Math.random() - 0.5, c: COLORS[Math.floor(Math.random() * COLORS.length)] });
+        }
+      });
+      skyHost.addEventListener('pointerleave', () => { mouse = null; });
+    }
+
+    // click the star on top of the tree for a burst of sparkles
+    skyHost.addEventListener('click', (e) => {
+      if (!topStar || prefersReducedMotion) return;
+      const r = skyHost.getBoundingClientRect();
+      const x = e.clientX - r.left; const y = e.clientY - r.top;
+      if (Math.hypot(x - topStar.x, y - topStar.y) > 30) return;
+      const now = performance.now();
+      for (let i = 0; i < 26; i += 1) {
+        const a = Math.random() * Math.PI * 2;
+        trail.push({ x: topStar.x, y: topStar.y, born: now, life: 1200, r: 1.5 + Math.random() * 2.5, vx: Math.cos(a) * (0.6 + Math.random()), vy: Math.sin(a) * (0.6 + Math.random()), c: COLORS[i % COLORS.length] });
+      }
     });
-    collage.addEventListener('mouseleave', () => {
-      collageGrid.style.transform = 'rotateX(0) rotateY(0)';
+    skyHost.addEventListener('pointermove', (e) => {
+      if (!topStar) { skyHost.style.cursor = ''; return; }
+      const r = skyHost.getBoundingClientRect();
+      skyHost.style.cursor = Math.hypot(e.clientX - r.left - topStar.x, e.clientY - r.top - topStar.y) < 30 ? 'pointer' : '';
+    });
+
+    // switching Christmas mode on or off re-forms the stars into the new picture
+    document.addEventListener('maya:season', () => {
+      reshape(true);
+      start = performance.now();
+      if (prefersReducedMotion) { start = -FORM_MS * 3; draw(performance.now()); }
+    });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const w = skyHost.getBoundingClientRect().width;
+        if (Math.abs(w - W) < 2 && !prefersReducedMotion) return; // ignore mobile URL-bar height jitter
+        resize(false);
+        if (prefersReducedMotion) draw(performance.now());
+      }, 150);
     });
   }
 
@@ -1213,11 +1557,21 @@ document.addEventListener('DOMContentLoaded', () => {
       'Grateful for a warm laptop to sleep on. Maya calls it "her work".',
       'I will not chase the falling leaves. I will not chase the falling leaves. I will.',
     ];
+    const XMAS_WISP_LINES = [
+      'I asked Santa for faster page speeds. And tuna. Mostly tuna. 🎄',
+      'Do you like my Santa hat? It keeps falling over one eye. I am still festive.',
+      'Psst, click the star on top of the tree down in the footer. ✨',
+      'I have been very good this year. Please do not check the curtains.',
+      'Maya is wrapping up websites. I am wrapping myself in the wrapping paper.',
+      'The string lights are not a toy. I have been told this several times.',
+      'Snow is just the sky sprinkling glitter on the website. ❄️',
+    ];
     // in a holiday season Wisp mostly talks about the holiday, with the odd usual line
     const pickWispLine = () => {
       let pool = WISP_LINES;
       if (isSpooky() && Math.random() < 0.7) pool = SPOOKY_WISP_LINES;
       else if (isThanks() && Math.random() < 0.7) pool = THANKS_WISP_LINES;
+      else if (isXmas() && Math.random() < 0.7) pool = XMAS_WISP_LINES;
       return pool[Math.floor(Math.random() * pool.length)];
     };
 
@@ -2060,6 +2414,384 @@ document.addEventListener('DOMContentLoaded', () => {
       showEggToast(on ? '🍁 <strong>Thanksgiving mode on.</strong> Happy Thanksgiving!' : '✨ <strong>Thanksgiving mode off.</strong> Back to everyday magic.', 2600);
     });
     setThanks(isThanks(), false);
+  }
+
+  // ==========================================================================
+  // Christmas mode: a cozy wish with a countdown, string lights on the menu,
+  // gentle snow, Wisp in a Santa hat, winter potions, and the home page
+  // stars forming a Christmas tree. From Dec 7 through New Year's Day.
+  // ==========================================================================
+  if (xmasAvailable) {
+    const root = document.documentElement;
+
+    // ---- the tree toggle, in the same spot as the other holiday toggles ----
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'spooky-toggle xmas-toggle';
+    toggle.innerHTML = '<span aria-hidden="true">🎄</span>';
+    const syncToggle = () => {
+      const on = isXmas();
+      toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      toggle.setAttribute('aria-label', on ? 'Turn off Christmas mode' : 'Turn on Christmas mode');
+      toggle.title = on ? 'Christmas mode is on. Click to turn it off.' : 'Christmas mode is off. Click to turn it on.';
+    };
+    document.body.appendChild(toggle);
+    root.classList.add('has-spooky-toggle');
+
+    // ---- a warm wish with a countdown to Christmas, then to New Year ----
+    const countdownText = () => {
+      const now = new Date();
+      const y = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const days = (d) => Math.round((d - midnight) / 86400000);
+      const toXmas = days(new Date(y, 11, 25));
+      const toNewYear = days(new Date(y + 1, 0, 1));
+      if (toXmas > 1) return `🎁 ${toXmas} days until Christmas`;
+      if (toXmas === 1) return '🎁 Christmas is tomorrow!';
+      if (toXmas === 0) return '🎄 Merry Christmas!';
+      if (toNewYear > 1) return `🥂 ${toNewYear} days until the new year`;
+      if (toNewYear === 1) return '🥂 New Year is tomorrow!';
+      return '🥂 Happy New Year!';
+    };
+    let banner = null;
+    let bannerClosed = false;
+    try { bannerClosed = localStorage.getItem('mayaXmasBanner') === 'closed'; } catch (e) { /* ignore */ }
+    if (!bannerClosed) {
+      banner = document.createElement('div');
+      banner.className = 'spooky-banner xmas-banner';
+      banner.setAttribute('role', 'note');
+      banner.innerHTML = `<p><span aria-hidden="true">🎄</span> Wishing you a cozy, joyful season<span class="banner-long"> and a bright new year</span>. <strong>${countdownText()}</strong></p>
+        <button type="button" class="spooky-banner-close" aria-label="Close the Christmas banner">×</button>`;
+      document.body.insertBefore(banner, document.body.firstChild);
+      banner.querySelector('.spooky-banner-close').addEventListener('click', () => {
+        banner.remove();
+        banner = null;
+        try { localStorage.setItem('mayaXmasBanner', 'closed'); } catch (e) { /* ignore */ }
+      });
+    }
+
+    // ---- string lights along the top of the menu bar ----
+    let lights = null;
+    const headerInner = document.querySelector('.header-inner');
+    if (headerInner) {
+      lights = document.createElement('div');
+      lights.className = 'xmas-lights';
+      lights.setAttribute('aria-hidden', 'true');
+      const BULBS = ['#cc704b', '#e8c07d', '#9fc088', '#fdf6e9'];
+      const count = window.innerWidth < 640 ? 12 : 26;
+      lights.innerHTML = Array.from({ length: count }, (_, i) => `<i style="--bulb:${BULBS[i % BULBS.length]}; animation-delay:${((i * 0.37) % 2.4).toFixed(2)}s"></i>`).join('');
+      headerInner.appendChild(lights);
+    }
+
+    // ---- gentle snow over every page (decoration only, never in the way) ----
+    let snowSky = null;
+    if (!reduceMagicMotion) {
+      snowSky = document.createElement('div');
+      snowSky.className = 'snow-sky';
+      snowSky.setAttribute('aria-hidden', 'true');
+      snowSky.innerHTML = Array.from({ length: 18 }, () => {
+        const size = (3 + Math.random() * 3.5).toFixed(1);
+        return `<i style="left:${(Math.random() * 100).toFixed(1)}%; --s:${size}px; --dur:${(11 + Math.random() * 10).toFixed(1)}s; --delay:-${(Math.random() * 20).toFixed(1)}s; --drift:${((Math.random() - 0.5) * 80).toFixed(0)}px"></i>`;
+      }).join('');
+      document.body.appendChild(snowSky);
+    }
+
+    // ---- a garland with swinging baubles across the top of the home hero ----
+    let garland = null;
+    const homeHero = document.querySelector('section.hero#home');
+    const garlandHost = homeHero || document.querySelector('main section, body > section');
+    if (garlandHost) {
+      const swags = window.innerWidth < 640 ? 4 : 8;
+      const unit = 1200 / swags;
+      let d = 'M0,8';
+      for (let i = 0; i < swags; i += 1) d += ` Q${(i + 0.5) * unit},70 ${(i + 1) * unit},8`;
+      const BAUBLES = ['#cc704b', '#e8c07d', '#9fc088', '#b5384a'];
+      garland = document.createElement('div');
+      garland.className = 'hero-garland';
+      garland.setAttribute('aria-hidden', 'true');
+      garland.innerHTML = `<svg viewBox="0 0 1200 56" preserveAspectRatio="none">
+          <path d="${d}" fill="none" stroke="#6f8f5c" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+          <path d="${d}" fill="none" stroke="#9fc088" stroke-width="4" stroke-dasharray="2 5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        </svg>${Array.from({ length: swags }, (_, i) => `<span class="bauble" style="--x:${(((i + 0.5) / swags) * 100).toFixed(2)}%; --c:${BAUBLES[i % BAUBLES.length]}; --sz:${i % 2 ? 18 : 23}px; --d:-${(i * 0.45).toFixed(2)}s"></span>`).join('')}`;
+      garlandHost.insertBefore(garland, garlandHost.firstChild);
+      garlandHost.classList.add('has-garland');
+    }
+
+    // ---- a sleigh glides across the home hero now and then ----
+    if (homeHero) {
+      const sleigh = document.createElement('span');
+      sleigh.className = 'xmas-sleigh';
+      sleigh.setAttribute('aria-hidden', 'true');
+      sleigh.innerHTML = '<i>🦌</i><i>🦌</i><i>🛷</i>';
+      homeHero.appendChild(sleigh);
+    }
+
+    // ---- the hero spell cards are wrapped like presents ----
+    const BOW = '<svg viewBox="0 0 44 34"><path d="M22 17C14 4 2 4 3 12s11 7 19 5Z" fill="currentColor"/><path d="M22 17C30 4 42 4 41 12s-11 7-19 5Z" fill="currentColor"/><path d="M22 17C17 22 14 29 11 33M22 17c5 5 8 12 11 16" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M8 10c3-2 7-1 10 4M36 10c-3-2-7-1-10 4" stroke="rgba(255,255,255,.45)" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="22" cy="17" r="4.5" fill="currentColor" stroke="rgba(0,0,0,.18)" stroke-width="1"/></svg>';
+    document.querySelectorAll('.spell-card').forEach((card) => {
+      const bow = document.createElement('span');
+      bow.className = 'xmas-bow';
+      bow.setAttribute('aria-hidden', 'true');
+      bow.innerHTML = BOW;
+      card.appendChild(bow);
+    });
+
+    // ---- a sprig of holly tucked into cards around the site ----
+    const HOLLY = '<svg viewBox="0 0 42 34"><path d="M20 20C14 9 6 13 2 6c4 0 5-3 9-1 0-3 4-3 5 0 2-2 5 0 5 3-2 1-1 4 1 5Z" fill="#6f8f5c"/><path d="M22 20c6-11 14-7 18-14-4 0-5-3-9-1 0-3-4-3-5 0-2-2-5 0-5 3 2 1 1 4-1 5Z" fill="#9fc088"/><path d="M5 7.5C10 11 15 15 20 20M37 7.5C32 11 27 15 22 20" stroke="rgba(0,0,0,.18)" stroke-width="1" fill="none"/><circle cx="17" cy="24" r="4.6" fill="#b5384a"/><circle cx="25" cy="24" r="4.6" fill="#cc704b"/><circle cx="21" cy="29" r="4.6" fill="#b5384a"/><circle cx="15.6" cy="22.6" r="1.3" fill="rgba(255,255,255,.6)"/><circle cx="23.6" cy="22.6" r="1.3" fill="rgba(255,255,255,.6)"/></svg>';
+    document.querySelectorAll('.hub-card, .testimonial-card, .bento-card-front, .spotlight-card, .love-card, .journey-card, .invite-card, .post-card, .cauldron-card').forEach((card) => {
+      if (getComputedStyle(card).position === 'static') card.classList.add('xmas-rel');
+      const sprig = document.createElement('span');
+      sprig.className = 'xmas-deco';
+      sprig.setAttribute('aria-hidden', 'true');
+      sprig.innerHTML = HOLLY;
+      card.appendChild(sprig);
+    });
+
+    // ---- every card gets a cap of snow; the platform cards are wrapped
+    // like presents with a ribbon across the corner and a bow ----
+    document.querySelectorAll('.hub-card, .testimonial-card, .bento-card-front, .love-card, .journey-card, .invite-card, .post-card, .cauldron-card').forEach((card) => {
+      const cap = document.createElement('span');
+      cap.className = 'xmas-snowcap';
+      cap.setAttribute('aria-hidden', 'true');
+      card.appendChild(cap);
+    });
+    const RIBBONS = ['#b5384a', '#cc704b', '#6f8f5c', '#c99b52'];
+    document.querySelectorAll('.bento-card-front').forEach((face, i) => {
+      face.querySelector('.xmas-deco')?.remove();
+      const corner = document.createElement('span');
+      corner.className = 'xmas-ribbon-corner';
+      corner.setAttribute('aria-hidden', 'true');
+      corner.style.setProperty('--ribbon', RIBBONS[i % RIBBONS.length]);
+      corner.innerHTML = `<span class="xmas-bow">${BOW}</span>`;
+      face.appendChild(corner);
+    });
+
+    // ---- Santa pops up above the Email Me button with an offer ----
+    const santa = document.createElement('div');
+    santa.className = 'xmas-santa';
+    santa.innerHTML = `<div class="santa-msg"><a class="santa-bubble" href="mailto:kalen.mayaa@gmail.com?subject=Free%20website%20audit&amp;body=Hi%20Maya%2C%20I%27d%20love%20a%20free%20website%20audit.%20My%20site%3A%20">
+        <strong>Ho Ho Ho!</strong> Email for a free website audit <span aria-hidden="true">🎁</span></a>
+      <button type="button" class="santa-close" aria-label="Hide Santa's message">×</button></div>
+      <a class="santa-figure" href="mailto:kalen.mayaa@gmail.com?subject=Free%20website%20audit" aria-label="Email Maya for a free website audit">
+        <svg viewBox="0 0 100 104" aria-hidden="true">
+          <g class="santa-wave"><circle cx="90" cy="64" r="8" fill="#b5384a"/><rect x="82" y="69" width="15" height="6" rx="3" fill="#fdf6e9"/></g>
+          <path d="M27 33Q33 7 57 6Q80 7 87 30L79 34Q75 21 65 18Q72 26 73 33Z" fill="#b5384a"/>
+          <circle cx="50" cy="52" r="21" fill="#f3c9a0"/>
+          <path d="M23 52Q21 92 50 101Q79 92 77 52Q66 68 50 66Q34 68 23 52Z" fill="#fdf6e9"/>
+          <path d="M28 54q-1 20 8 30M72 54q1 20-8 30M50 74v18" stroke="rgba(97,65,36,0.12)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M41 49q2.5-3 5 0M54 49q2.5-3 5 0" stroke="#3b2613" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <circle cx="37" cy="56" r="4" fill="#e8998a" opacity="0.7"/><circle cx="63" cy="56" r="4" fill="#e8998a" opacity="0.7"/>
+          <ellipse cx="43" cy="63" rx="8" ry="4.5" fill="#fdf6e9" transform="rotate(-10 43 63)"/>
+          <ellipse cx="57" cy="63" rx="8" ry="4.5" fill="#fdf6e9" transform="rotate(10 57 63)"/>
+          <circle cx="50" cy="59" r="4" fill="#e0866f"/>
+          <path d="M45 72q5 4 10 0" stroke="#b5384a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <rect x="24" y="29" width="53" height="12" rx="6" fill="#fdf6e9"/>
+          <circle cx="86" cy="34" r="6.5" fill="#fdf6e9"/>
+        </svg>
+      </a>`;
+    document.body.appendChild(santa);
+    let santaQuiet = false;
+    try { santaQuiet = sessionStorage.getItem('mayaSanta') === 'quiet'; } catch (e) { /* ignore */ }
+    if (santaQuiet) santa.classList.add('is-quiet');
+    santa.querySelector('.santa-close').addEventListener('click', () => {
+      santa.classList.add('is-quiet');
+      try { sessionStorage.setItem('mayaSanta', 'quiet'); } catch (e) { /* ignore */ }
+    });
+    // tapping Santa after hiding the message brings it back
+    santa.querySelector('.santa-figure').addEventListener('click', (e) => {
+      if (santa.classList.contains('is-quiet')) {
+        e.preventDefault();
+        santa.classList.remove('is-quiet');
+        try { sessionStorage.removeItem('mayaSanta'); } catch (err) { /* ignore */ }
+      }
+    });
+    setTimeout(() => santa.classList.add('is-up'), reduceMagicMotion ? 0 : 2500);
+
+    // ---- the floating props turn festive ----
+    const FESTIVE = { '🌳': '🎄', '🔮': '🎁', '🌙': '⭐', '🪶': '❄️', '💻': '🍪', '🦊': '🦌' };
+    const festiveProps = [...document.querySelectorAll('.floaty.prop')].filter((el) => FESTIVE[el.textContent.trim()]);
+    festiveProps.forEach((el) => { el.dataset.everyday = el.textContent.trim(); });
+    const collageCore = document.querySelector('.collage-core');
+    const applyFestive = (on) => {
+      festiveProps.forEach((el) => { el.textContent = on ? FESTIVE[el.dataset.everyday] : el.dataset.everyday; });
+      if (collageCore) collageCore.textContent = on ? '🌟' : '🪄';
+    };
+
+    // ---- the potions become Christmas treats: each tap takes a bite, and
+    // once one is gone a fresh one comes out of the oven ----
+    const ICING = '#fdf6e9';
+    const TREATS = [
+      {
+        name: 'Gingerbread', color: '#b0703a', crumb: ['#b0703a', '#8a5329', '#fdf6e9'],
+        body: `<g fill="#b0703a">
+            <circle cx="60" cy="38" r="19"/><rect x="41" y="52" width="38" height="46" rx="15"/>
+            <rect x="20" y="57" width="80" height="18" rx="9"/>
+            <rect x="40" y="84" width="17" height="42" rx="8.5" transform="rotate(14 48 88)"/>
+            <rect x="63" y="84" width="17" height="42" rx="8.5" transform="rotate(-14 72 88)"/>
+          </g>
+          <g fill="none" stroke="${ICING}" stroke-width="2.6" stroke-linecap="round">
+            <path d="M52 45q8 7 16 0"/><path d="M27 59l3 4-3 4 3 4"/><path d="M93 59l-3 4 3 4-3 4"/>
+            <path d="M33 118l5 3 4-3 5 3"/><path d="M73 121l5-3 4 3 5-3"/>
+          </g>
+          <circle cx="53" cy="35" r="2.6" fill="${ICING}"/><circle cx="67" cy="35" r="2.6" fill="${ICING}"/>
+          <circle cx="60" cy="64" r="4" fill="#b5384a"/><circle cx="60" cy="78" r="4" fill="#6f8f5c"/><circle cx="60" cy="91" r="3.4" fill="${ICING}"/>`,
+        bites: [[[99, 61, 9], [101, 71, 9], [93, 66, 7]], [[45, 24, 10], [52, 20, 8], [41, 32, 8]], [[34, 124, 10], [42, 130, 9], [30, 116, 8]], [[86, 122, 10], [80, 129, 9], [90, 114, 8]]],
+      },
+      {
+        name: 'Christmas Pudding', color: '#7a4526', crumb: ['#7a4526', '#4d2a16', '#fdf6e9'],
+        plate: '<ellipse cx="60" cy="116" rx="52" ry="9" fill="#fdf6e9" opacity="0.9"/>',
+        body: `<path d="M16 112Q16 52 60 50Q104 52 104 112Z" fill="#7a4526"/>
+          <g fill="#3f2212"><circle cx="34" cy="98" r="2.6"/><circle cx="50" cy="104" r="2.2"/><circle cx="72" cy="100" r="2.8"/><circle cx="90" cy="96" r="2.2"/><circle cx="42" cy="86" r="2"/><circle cx="82" cy="84" r="2.4"/><circle cx="62" cy="90" r="2"/></g>
+          <path d="M24 80Q28 56 60 54Q92 56 96 80q-5 7-9 0q-4 11-9 1q-5 8-10-1q-5 12-10 0q-5 9-10 0q-5 10-9-1q-5 7-9 1Z" fill="${ICING}"/>
+          <ellipse cx="52" cy="50" rx="11" ry="5" fill="#6f8f5c" transform="rotate(-24 52 50)"/>
+          <ellipse cx="69" cy="50" rx="11" ry="5" fill="#9fc088" transform="rotate(24 69 50)"/>
+          <circle cx="58" cy="46" r="4" fill="#b5384a"/><circle cx="64" cy="43" r="4" fill="#cc704b"/><circle cx="62" cy="50" r="3.6" fill="#b5384a"/>`,
+        bites: [[[103, 92, 11], [100, 104, 10], [104, 80, 8]], [[17, 98, 11], [20, 110, 10], [17, 86, 8]], [[86, 60, 10], [94, 68, 9], [78, 56, 7]], [[36, 60, 10], [28, 68, 9], [44, 56, 7]]],
+      },
+      {
+        name: 'Iced Star Cookie', color: '#e8c07d', crumb: ['#e8c07d', '#c99b52', '#fdf6e9'],
+        body: `<path d="M60 30L73 59L105 63L81 85L87 117L60 101L33 117L39 85L15 63L47 59Z" fill="#e8c07d" stroke="#e8c07d" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M60 30L73 59L105 63L81 85L87 117L60 101L33 117L39 85L15 63L47 59Z" fill="none" stroke="${ICING}" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="7 4" transform="translate(60 77) scale(0.74) translate(-60 -77)"/>
+          <g><rect x="55" y="66" width="7" height="2.6" rx="1.3" fill="#cc704b" transform="rotate(30 58 67)"/><rect x="66" y="80" width="7" height="2.6" rx="1.3" fill="#6f8f5c" transform="rotate(-40 69 81)"/>
+          <rect x="47" y="84" width="7" height="2.6" rx="1.3" fill="#b5384a" transform="rotate(70 50 85)"/><rect x="58" y="92" width="7" height="2.6" rx="1.3" fill="#9fc088" transform="rotate(-10 61 93)"/>
+          <circle cx="60" cy="78" r="3" fill="#cc704b"/></g>`,
+        bites: [[[106, 64, 11], [98, 56, 8], [100, 72, 8]], [[60, 28, 10], [52, 34, 8], [68, 34, 8]], [[33, 119, 11], [26, 112, 8], [41, 116, 8]], [[13, 64, 11], [20, 56, 8], [20, 72, 8]]],
+      },
+    ];
+    const potions = [...document.querySelectorAll('.potion')];
+    const treats = [];
+    potions.forEach((p, i) => {
+      const treat = TREATS[i % TREATS.length];
+      p.dataset.everydayLiquid = p.style.getPropertyValue('--liquid');
+      p.dataset.everydayLabel = p.getAttribute('aria-label') || '';
+      p.dataset.flavor = treat.color;
+      const tag = document.createElement('span');
+      tag.className = 'potion-flavor';
+      tag.textContent = treat.name;
+      p.appendChild(tag);
+
+      const wrap = document.createElement('span');
+      wrap.className = 'treat';
+      wrap.setAttribute('aria-hidden', 'true');
+      wrap.innerHTML = `<svg class="treat-svg" viewBox="0 0 120 160">
+          <defs><mask id="treat-mask-${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="160"><rect width="120" height="160" fill="#fff"/><g class="treat-bites"></g></mask></defs>
+          ${treat.plate || ''}<g class="treat-body" mask="url(#treat-mask-${i})">${treat.body}</g></svg>`;
+      p.insertBefore(wrap, p.querySelector('.potion-label'));
+      const bitesLayer = wrap.querySelector('.treat-bites');
+      let bitten = 0;
+      let busy = false;
+
+      const crumbs = (x, y, n, spread) => {
+        const layer = document.createElement('span');
+        layer.className = 'potion-fx';
+        layer.setAttribute('aria-hidden', 'true');
+        p.appendChild(layer);
+        const scale = wrap.offsetWidth / 120;
+        const ox = wrap.offsetLeft + x * scale; const oy = wrap.offsetTop + y * scale;
+        for (let k = 0; k < n; k += 1) {
+          const el = document.createElement('span');
+          el.className = 'fx-crumb';
+          const s = 3 + Math.random() * 5;
+          el.style.cssText = `left:${ox}px; top:${oy}px; --s:${s.toFixed(1)}px; --c:${treat.crumb[k % treat.crumb.length]}; --dx:${((Math.random() - 0.5) * spread).toFixed(0)}px; --dy:${(40 + Math.random() * 70).toFixed(0)}px; --r:${(Math.random() * 360).toFixed(0)}deg; --d:${(Math.random() * 0.12).toFixed(2)}s`;
+          layer.appendChild(el);
+        }
+        setTimeout(() => layer.remove(), 1400);
+      };
+      const say = (text) => {
+        const el = document.createElement('span');
+        el.className = 'fx-nom';
+        el.textContent = text;
+        el.style.top = `${wrap.offsetTop + 10}px`;
+        p.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+      };
+      const NOMS = ['Nom!', 'Crunch!', 'Mmm!', 'So good!'];
+      p.biteTreat = () => {
+        if (busy) return;
+        if (bitten < treat.bites.length) {
+          const bite = treat.bites[bitten];
+          bitesLayer.insertAdjacentHTML('beforeend', bite.map(([cx, cy, r]) => `<circle cx="${cx}" cy="${cy}" r="${(r * 1.45).toFixed(1)}" fill="#000"/>`).join(''));
+          bitten += 1;
+          wrap.classList.remove('is-nom');
+          void wrap.offsetWidth;
+          wrap.classList.add('is-nom');
+          crumbs(bite[0][0], bite[0][1], 9, 70);
+          say(NOMS[(bitten - 1) % NOMS.length]);
+          return;
+        }
+        // the last bite: it's gone, then a fresh one comes out of the oven
+        busy = true;
+        wrap.classList.add('is-gone');
+        crumbs(60, 80, 16, 130);
+        say('All gone! 😋');
+        setTimeout(() => {
+          bitesLayer.innerHTML = '';
+          bitten = 0;
+          wrap.classList.remove('is-gone', 'is-nom');
+          wrap.classList.add('is-fresh');
+          say('Fresh from the oven!');
+          setTimeout(() => { wrap.classList.remove('is-fresh'); busy = false; }, 700);
+        }, 1500);
+      };
+      treats.push({ p, treat });
+    });
+    const treatHint = document.createElement('p');
+    treatHint.className = 'treat-hint';
+    treatHint.innerHTML = 'Fresh out of the oven. Go on, take a bite <span aria-hidden="true">🍪</span>';
+    if (potions.length) potions[0].closest('.potion-row').insertAdjacentElement('afterend', treatHint);
+    const applyPotions = (on) => treats.forEach(({ p, treat }) => {
+      p.style.setProperty('--liquid', on ? treat.color : p.dataset.everydayLiquid);
+      const label = p.querySelector('.const-label')?.textContent || '';
+      p.setAttribute('aria-label', on ? `${label}. A ${treat.name.toLowerCase()} you can take a bite of.` : p.dataset.everydayLabel);
+      treatHint.hidden = !on;
+    });
+
+    // ---- a few festive headlines (restored when the mode is off) ----
+    const pageFile = (window.location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
+    const pageName = window.location.pathname.startsWith('/blog/') ? `blog-${pageFile}` : pageFile;
+    const SIGNOFF = ['.footer-script', 'Merry everything <span aria-hidden="true">✦</span>'];
+    const XMAS_COPY = {
+      index: [
+        ['.hero .eyebrow', 'Web Developer &amp; Designer · Holiday Edition'],
+        ['.hero .hero-tagline', 'Wrapping up websites with a bow on top 🎁'],
+        ['.potion-eyebrow', 'Baked Over the Years'],
+      ],
+      about: [['#about-top .hero-tagline', 'Powered by cocoa, code and fairy lights 🎄']],
+      contact: [['.invite-card .eyebrow', 'Happy Holidays']],
+      services: [['.page-hero .eyebrow', 'What I Wrap Up for You']],
+      toolkit: [['.page-hero .eyebrow', 'The Holiday Pantry']],
+      process: [['.page-hero .eyebrow', 'The Process, Gift Wrapped']],
+      portfolio: [['.page-hero .eyebrow', "Gifts I've Wrapped"]],
+      'blog-index': [['.page-hero .eyebrow', 'Cozy Reads by the Fire']],
+      'thank-you': [['.eyebrow', 'Wish Sent to the North Pole']],
+    };
+    const copySwaps = (XMAS_COPY[pageName] || []).concat([SIGNOFF])
+      .map(([sel, html]) => ({ el: document.querySelector(sel), html }))
+      .filter((s) => s.el);
+    copySwaps.forEach((s) => { s.everyday = s.el.innerHTML; });
+
+    const setXmas = (on, remember) => {
+      root.classList.toggle('xmas', on);
+      copySwaps.forEach((s) => { s.el.innerHTML = on ? s.html : s.everyday; });
+      applyPotions(on);
+      if (banner) banner.hidden = !on;
+      if (lights) lights.hidden = !on;
+      if (garland) garland.hidden = !on;
+      applyFestive(on);
+      if (snowSky) snowSky.hidden = !on;
+      santa.hidden = !on;
+      syncToggle();
+      if (remember) {
+        try { localStorage.setItem('mayaXmas', on ? 'on' : 'off'); } catch (e) { /* ignore */ }
+      }
+    };
+    toggle.addEventListener('click', () => {
+      const on = !isXmas();
+      setXmas(on, true);
+      document.dispatchEvent(new CustomEvent('maya:season'));
+      showEggToast(on ? '🎄 <strong>Christmas mode on.</strong> Happy holidays!' : '✨ <strong>Christmas mode off.</strong> Back to everyday magic.', 2600);
+    });
+    setXmas(isXmas(), false);
   }
 
 });
