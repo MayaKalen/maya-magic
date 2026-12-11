@@ -622,55 +622,137 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ---- Toolkit accordion ----
-  const accordionItems = document.querySelectorAll('.accordion-item');
-  accordionItems.forEach((item) => {
-    const head = item.querySelector('.accordion-head');
-    if (!head) return;
-    head.addEventListener('click', () => {
-      const willOpen = !item.classList.contains('open');
-      accordionItems.forEach((other) => {
-        other.classList.remove('open');
-        other.querySelector('.accordion-head')?.setAttribute('aria-expanded', 'false');
-      });
-      if (willOpen) {
-        item.classList.add('open');
-        head.setAttribute('aria-expanded', 'true');
-      }
-    });
-  });
-
-  // ---- Toolkit cauldron: tap ingredients to drop them in, then email the recipe ----
+  // ---- Toolkit: shelves of jars. Tabs switch shelves, hovering a jar shows
+  // what it is for, and jars can be tapped or dragged into the cauldron ----
   const cauldron = document.getElementById('cauldron');
-  const toolChips = document.querySelectorAll('.accordion button.chip');
+  const jarCabinet = document.getElementById('jar-cabinet');
+  const jars = [...document.querySelectorAll('.jar')];
 
-  if (cauldron && toolChips.length) {
+  if (cauldron && jarCabinet && jars.length) {
     const pot = document.getElementById('cauldron-pot');
     const picksList = document.getElementById('cauldron-picks');
     const sendLink = document.getElementById('cauldron-send');
     const clearBtn = document.getElementById('cauldron-clear');
     const hint = document.getElementById('cauldron-hint');
+    const result = document.getElementById('potion-result');
+    const tip = document.getElementById('jar-tip');
+    const tabs = [...jarCabinet.querySelectorAll('.jar-tab')];
+    const shelves = [...jarCabinet.querySelectorAll('.jar-shelf')];
     const defaultHint = hint ? hint.textContent : '';
     const picks = new Set();
     const MAX_PICKS = 12;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const CATS = {
+      ai: { color: [159, 192, 136], name: 'AI & Automation', word: 'Clockwork', does: 'runs itself' },
+      seo: { color: [232, 192, 125], name: 'SEO & AEO', word: 'Starlight', does: 'gets found on Google and in AI answers' },
+      platforms: { color: [204, 112, 75], name: 'Platforms', word: "Builder's", does: '' },
+      code: { color: [167, 138, 90], name: 'Code', word: "Alchemist's", does: 'is custom-coded where it counts' },
+      design: { color: [232, 191, 174], name: 'Design', word: 'Velvet', does: 'has a look all its own' },
+      hosting: { color: [111, 143, 92], name: 'Hosting', word: 'Steadfast', does: 'stays fast and safe' },
+    };
+    const byName = new Map(jars.map((jar) => [jar.textContent.trim(), jar]));
+
+    // dress each button as a little glass jar
+    jars.forEach((jar, i) => {
+      const name = jar.textContent.trim();
+      jar.dataset.tool = name;
+      const c = CATS[jar.dataset.cat]?.color || [159, 192, 136];
+      jar.style.setProperty('--jar', `rgb(${c.join(',')})`);
+      jar.style.setProperty('--fill', `${48 + ((i * 37) % 30)}%`);
+      jar.style.setProperty('--tilt', `${((i * 53) % 7) - 3}deg`);
+      jar.innerHTML = `<span class="jar-lid" aria-hidden="true"></span><span class="jar-glass" aria-hidden="true"><span class="jar-liquid"></span></span><span class="jar-label">${name.replace(/\./g, '.<wbr>')}</span>`;
+      jar.setAttribute('aria-pressed', 'false');
+      jar.setAttribute('draggable', 'true');
+      if (name.split(' ').some((w) => w.length > 10)) jar.classList.add('jar--long');
+    });
 
     const ingredientCount = document.getElementById('ingredient-count');
     const shelfCount = document.getElementById('shelf-count');
-    if (ingredientCount) ingredientCount.textContent = toolChips.length;
-    if (shelfCount) shelfCount.textContent = document.querySelectorAll('.accordion-item').length;
+    if (ingredientCount) ingredientCount.textContent = jars.length;
+    if (shelfCount) shelfCount.textContent = shelves.length;
 
-    toolChips.forEach((chip) => chip.setAttribute('aria-pressed', 'false'));
+    // ---- shelf tabs ----
+    const showShelf = (cat, focus) => {
+      tabs.forEach((tab) => {
+        const on = tab.dataset.cat === cat;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+        if (on && focus) tab.focus();
+      });
+      shelves.forEach((shelf) => { shelf.hidden = shelf.dataset.cat !== cat; });
+      hideTip();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => showShelf(tab.dataset.cat));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        showShelf(next.dataset.cat, true);
+      });
+    });
 
-    const cauldronToast = (text) => {
-      if (!toast) return;
-      const rect = cauldron.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) return;
-      toast.textContent = text;
-      toast.classList.add('show');
-      clearTimeout(cauldronToast.timer);
-      cauldronToast.timer = setTimeout(() => toast.classList.remove('show'), 1600);
+    // ---- the label that flips out of a jar ----
+    let tipTimer = null;
+    function hideTip() { if (tip) tip.hidden = true; }
+    const showTip = (jar) => {
+      if (!tip) return;
+      clearTimeout(tipTimer);
+      const inPot = picks.has(jar.dataset.tool);
+      tip.innerHTML = `<p class="jar-tip-shelf">${CATS[jar.dataset.cat]?.name || ''}</p>
+        <p class="jar-tip-name">${jar.dataset.tool}</p>
+        <p class="jar-tip-use">${jar.dataset.use || ''}</p>
+        <p class="jar-tip-do">${inPot ? '✦ In your cauldron. Tap to take it out.' : 'Tap or drag it into the cauldron'}</p>`;
+      tip.style.setProperty('--tip-c', jar.style.getPropertyValue('--jar'));
+      tip.hidden = false;
+      const box = jarCabinet.getBoundingClientRect();
+      const r = jar.getBoundingClientRect();
+      const tw = tip.offsetWidth;
+      let left = r.left - box.left + r.width / 2 - tw / 2;
+      left = Math.max(8, Math.min(left, box.width - tw - 8));
+      let top = r.top - box.top - tip.offsetHeight - 10;
+      tip.classList.toggle('below', top < 6);
+      if (top < 6) top = r.bottom - box.top + 10;
+      tip.style.left = `${left}px`;
+      tip.style.top = `${top}px`;
+      tip.style.setProperty('--arrow', `${r.left - box.left + r.width / 2 - left}px`);
+    };
+    jars.forEach((jar) => {
+      jar.addEventListener('mouseenter', () => showTip(jar));
+      jar.addEventListener('focus', () => showTip(jar));
+      jar.addEventListener('mouseleave', () => { tipTimer = setTimeout(hideTip, 80); });
+      jar.addEventListener('blur', hideTip);
+    });
+
+    // ---- the brew: its colour is a mix of everything in the pot ----
+    const brewColor = () => {
+      if (!picks.size) return null;
+      const sum = [0, 0, 0];
+      picks.forEach((name) => {
+        const c = CATS[byName.get(name)?.dataset.cat]?.color || [159, 192, 136];
+        c.forEach((v, k) => { sum[k] += v; });
+      });
+      return `rgb(${sum.map((v) => Math.round(v / picks.size)).join(',')})`;
     };
 
+    // a potion name and a one-line description from what is in the pot
+    let recipeResult = null;
+    const namePotion = () => {
+      if (recipeResult) return recipeResult;
+      const counts = {};
+      picks.forEach((name) => { const cat = byName.get(name)?.dataset.cat; counts[cat] = (counts[cat] || 0) + 1; });
+      const order = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+      const NOUNS = ['Elixir', 'Tonic', 'Draught', 'Brew'];
+      const title = `The ${CATS[order[0]].word} ${NOUNS[picks.size % NOUNS.length]}`;
+      const platform = [...picks].find((name) => byName.get(name)?.dataset.cat === 'platforms');
+      const traits = order.map((cat) => CATS[cat].does).filter(Boolean).slice(0, 2);
+      const base = platform ? `a ${platform} site` : 'a website';
+      const desc = traits.length ? `${base} that ${traits.join(' and ')}` : `${base} built just for you`;
+      return { title, desc: desc.charAt(0).toUpperCase() + desc.slice(1) + '.' };
+    };
+
+    let brewed = false;
     const render = () => {
       picksList.innerHTML = '';
       picks.forEach((name) => {
@@ -687,47 +769,240 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const count = picks.size;
       cauldron.classList.toggle('has-picks', count > 0);
+      const color = brewColor();
+      if (color) pot?.style.setProperty('--brew', color); else pot?.style.removeProperty('--brew');
       pot?.style.setProperty('--fill', Math.min(count, 8));
       clearBtn.hidden = count === 0;
       sendLink.setAttribute('aria-disabled', count === 0 ? 'true' : 'false');
-      if (hint) {
+
+      const ready = count >= 3;
+      let potion = null;
+      if (ready) {
+        potion = namePotion();
+        result.querySelector('.potion-result-name').textContent = `✨ ${potion.title}`;
+        result.querySelector('.potion-result-desc').textContent = potion.desc;
+      }
+      result.hidden = !ready;
+      if (ready && !brewed) {
+        brewed = true;
+        cauldron.classList.remove('brew-over');
+        void cauldron.offsetWidth;
+        cauldron.classList.add('brew-over');
+        if (!calm && pot) {
+          const r = pot.getBoundingClientRect();
+          for (let i = 0; i < 12; i += 1) {
+            setTimeout(() => spawnViewportStar(r.left + r.width / 2 + (Math.random() - 0.5) * r.width, r.top + 20 + (Math.random() - 0.5) * 30), i * 40);
+          }
+        }
+      }
+      if (!ready) brewed = false;
+
+      if (hint && !recipeResult) {
         hint.textContent = count === 0
           ? defaultHint
-          : `${count} ingredient${count === 1 ? '' : 's'} bubbling. Add more, or send the recipe my way.`;
+          : count < 3
+            ? `${count} ingredient${count === 1 ? '' : 's'} bubbling. Add ${3 - count} more to see what you've brewed.`
+            : 'Your potion is ready. Add more, or send the recipe my way.';
       }
 
       const list = [...picks].map((name) => `- ${name}`).join('\n');
-      const subject = 'A project brewed on your Toolkit page';
-      const body = `Hi Maya,\n\nI would love to brew a project with these ingredients:\n${list}\n\nHere is a little about what I have in mind:\n\n`;
+      const subject = potion ? `${potion.title}: a project brewed on your Toolkit page` : 'A project brewed on your Toolkit page';
+      const brewLine = potion ? `I brewed "${potion.title}": ${potion.desc}\n\n` : '';
+      const body = `Hi Maya,\n\n${brewLine}I would love to build something with these ingredients:\n${list}\n\nHere is a little about what I have in mind:\n\n`;
       sendLink.href = `mailto:kalen.mayaa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-      toolChips.forEach((chip) => chip.setAttribute('aria-pressed', picks.has(chip.textContent.trim()) ? 'true' : 'false'));
+      jars.forEach((jar) => jar.setAttribute('aria-pressed', picks.has(jar.dataset.tool) ? 'true' : 'false'));
     };
 
-    const toggle = (name, sourceEl) => {
-      if (picks.has(name)) {
-        picks.delete(name);
-      } else {
-        if (picks.size >= MAX_PICKS) {
-          cauldronToast('The cauldron is full! Send this brew first.');
-          return;
-        }
-        picks.add(name);
-        if (pot && !prefersReducedMotion) {
-          pot.classList.remove('splash');
-          void pot.offsetWidth;
-          pot.classList.add('splash');
-        }
-        if (sourceEl) spawnCardSparkle(sourceEl.closest('.accordion-body') || cauldron, 3);
-        cauldronToast(`🧪 ${name} added to your cauldron`);
+    // a little jar flies along an arc from the shelf into the pot
+    const fly = (jar) => new Promise((resolve) => {
+      if (calm || !pot || !jar.offsetParent) { resolve(); return; }
+      const from = jar.getBoundingClientRect();
+      const to = pot.getBoundingClientRect();
+      const ghost = document.createElement('span');
+      ghost.className = 'jar-ghost';
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.style.setProperty('--jar', jar.style.getPropertyValue('--jar'));
+      ghost.style.left = `${from.left + from.width / 2 - 18}px`;
+      ghost.style.top = `${from.top + 10}px`;
+      document.body.appendChild(ghost);
+      const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+      const dy = to.top + 28 - (from.top + 10);
+      const lift = Math.min(160, Math.abs(dx) * 0.35 + 70);
+      const anim = ghost.animate([
+        { transform: 'translate(0, 0) rotate(0) scale(1)', opacity: 1 },
+        { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - lift}px) rotate(${dx > 0 ? 200 : -200}deg) scale(0.9)`, opacity: 1, offset: 0.5 },
+        { transform: `translate(${dx}px, ${dy}px) rotate(${dx > 0 ? 400 : -400}deg) scale(0.35)`, opacity: 0.2 },
+      ], { duration: 540, easing: 'cubic-bezier(.4,.1,.5,1)' });
+      let done = false;
+      const finish = () => { if (done) return; done = true; ghost.remove(); resolve(); };
+      anim.onfinish = finish;
+      setTimeout(finish, 700);
+    });
+
+    const splash = () => {
+      if (!pot || calm) return;
+      pot.classList.remove('splash');
+      void pot.offsetWidth;
+      pot.classList.add('splash');
+    };
+
+    const add = async (name, animate = true) => {
+      if (picks.has(name)) return;
+      if (picks.size >= MAX_PICKS) { cauldronToast('The cauldron is full! Send this brew first.'); return; }
+      const jar = byName.get(name);
+      if (jar && animate) {
+        jar.classList.add('is-flying');
+        await fly(jar);
+        jar.classList.remove('is-flying');
       }
+      picks.add(name);
+      splash();
       render();
     };
+    const toggle = (name) => {
+      recipeResult = null;
+      recipeButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      if (picks.has(name)) { picks.delete(name); render(); return; }
+      add(name);
+      cauldronToast(`🧪 ${name} added to your cauldron`);
+    };
 
-    toolChips.forEach((chip) => {
-      chip.addEventListener('click', () => toggle(chip.textContent.trim(), chip));
+    const cauldronToast = (text) => {
+      if (!toast) return;
+      const rect = cauldron.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) return;
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(cauldronToast.timer);
+      cauldronToast.timer = setTimeout(() => toast.classList.remove('show'), 1600);
+    };
+
+    jars.forEach((jar) => {
+      jar.addEventListener('click', () => {
+        toggle(jar.dataset.tool);
+        if (window.matchMedia('(hover: none)').matches) {
+          showTip(jar);
+          clearTimeout(tipTimer);
+          tipTimer = setTimeout(hideTip, 2600);
+        } else if (!tip.hidden) {
+          setTimeout(() => showTip(jar), 700);
+        }
+      });
+      // drag a jar into the cauldron
+      jar.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', jar.dataset.tool);
+        e.dataTransfer.effectAllowed = 'copy';
+        jar.classList.add('is-dragging');
+        cauldron.classList.add('drop-ready');
+        hideTip();
+      });
+      jar.addEventListener('dragend', () => {
+        jar.classList.remove('is-dragging');
+        cauldron.classList.remove('drop-ready', 'drop-over');
+      });
     });
-    clearBtn.addEventListener('click', () => { picks.clear(); render(); });
+    cauldron.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'copy';
+      cauldron.classList.add('drop-over');
+    });
+    cauldron.addEventListener('dragleave', (e) => {
+      if (!cauldron.contains(e.relatedTarget)) cauldron.classList.remove('drop-over');
+    });
+    cauldron.addEventListener('drop', (e) => {
+      e.preventDefault();
+      cauldron.classList.remove('drop-ready', 'drop-over');
+      const name = e.dataTransfer.getData('text/plain');
+      if (!byName.has(name) || picks.has(name)) return;
+      recipeResult = null;
+      recipeButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      add(name, false);
+    });
+    clearBtn.addEventListener('click', () => {
+      picks.clear();
+      recipeResult = null;
+      recipeButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      render();
+    });
+
+    // ---- "What are you building?" recipes: Maya pulls the jars herself ----
+    const RECIPES = {
+      store: {
+        tools: ['Shopify', 'Figma', 'Schema Markup', 'Google Analytics', 'Mailchimp', 'Zapier'],
+        title: "The Shopkeeper's Elixir",
+        desc: 'A Shopify store that looks like you, shows up in search, and brings buyers back.',
+        line: "For an online store I'd brew Shopify for the shop, Figma for the look, Schema Markup so products show up in search, and Mailchimp to bring buyers back.",
+      },
+      bookings: {
+        tools: ['WordPress', 'Go High Level', 'AI Chatbots', 'Zapier', 'Google Search Console'],
+        title: 'The Busy Calendar Brew',
+        desc: 'A site that answers questions day and night and fills your calendar for you.',
+        line: "For more bookings I'd brew a WordPress site, Go High Level calendars, an AI chatbot that answers at 2am, and Zapier to send every lead where it belongs.",
+      },
+      found: {
+        tools: ['Answer Engine Optimization', 'Google AI Overviews', 'Schema Markup', 'Core Web Vitals', 'Google Search Console', 'Ahrefs'],
+        title: 'The Findability Tonic',
+        desc: 'A site that ranks on Google and gets quoted by ChatGPT and AI search.',
+        line: "To get found I'd brew AEO so AI search quotes you, Schema Markup so Google understands you, and Core Web Vitals so every page loads fast.",
+      },
+      automate: {
+        tools: ['Make.com', 'n8n', 'Zapier', 'AI Agents', 'Claude API'],
+        title: 'The Time-Saver Draught',
+        desc: 'Automations and AI helpers that do the busywork while you do the real work.',
+        line: "To automate your admin I'd brew Make.com and n8n for the workflows, AI agents to sort and follow up, and the Claude API to write the boring bits.",
+      },
+      course: {
+        tools: ['Kajabi', 'Canva', 'ClickFunnels', 'Mailchimp', 'Zapier'],
+        title: "The Teacher's Potion",
+        desc: 'A course home, a funnel that fills it, and emails that keep students coming back.',
+        line: "To launch a course I'd brew Kajabi for the lessons, a ClickFunnels page to sell it, Canva for the visuals, and Mailchimp to keep students engaged.",
+      },
+      app: {
+        tools: ['Figma', 'React JS', 'Node JS', 'PostgreSQL', 'AWS', 'GitHub'],
+        title: "The Builder's Brew",
+        desc: 'A custom web app, designed first, built to scale, and hosted to last.',
+        line: "For a custom app I'd brew Figma to design it, React and Node to build it, PostgreSQL for the data, and AWS to keep it running.",
+      },
+    };
+    const recipeButtons = [...document.querySelectorAll('.recipe-pick')];
+    let brewing = false;
+    const openCabinet = () => {
+      if (cabinet && !cabinet.classList.contains('open')) cabinetDoors?.click();
+    };
+    recipeButtons.forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const recipe = RECIPES[btn.dataset.recipe];
+        if (!recipe || brewing) return;
+        brewing = true;
+        recipeButtons.forEach((b) => { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); b.disabled = true; });
+        const wasClosed = cabinet && !cabinet.classList.contains('open');
+        openCabinet();
+        picks.clear();
+        recipeResult = { title: recipe.title, desc: recipe.desc };
+        if (hint) hint.textContent = 'Let me grab a few things from the shelves…';
+        render();
+        if (!calm && wasClosed) await new Promise((r) => setTimeout(r, 900));
+        if (!calm && window.innerWidth > 800) jarCabinet.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        for (const name of recipe.tools) {
+          const jar = byName.get(name);
+          if (!jar) continue;
+          if (calm) { picks.add(name); continue; }
+          showShelf(jar.dataset.cat);
+          jar.classList.add('is-chosen');
+          await new Promise((r) => setTimeout(r, 260));
+          jar.classList.remove('is-chosen');
+          await add(name);
+          await new Promise((r) => setTimeout(r, 60));
+        }
+        if (hint) hint.textContent = recipe.line;
+        render();
+        recipeButtons.forEach((b) => { b.disabled = false; });
+        brewing = false;
+        if (window.innerWidth <= 800) cauldron.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+      });
+    });
+
     render();
   }
 
@@ -1888,7 +2163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (t.closest('#maya-avatar')) findEgg('avatar', ...at);
     else if (t.closest('.flip-card')) findEgg('flip', ...at);
     else if (t.closest('#cabinet-doors')) findEgg('cabinet', ...at);
-    else if (t.closest('.accordion button.chip')) findEgg('cauldron', ...at);
+    else if (t.closest('.jar')) findEgg('cauldron', ...at);
     else if (t.closest('#gate-yes')) findEgg('gate', ...at);
   });
   document.addEventListener('magic:book', () => findEgg('book'));

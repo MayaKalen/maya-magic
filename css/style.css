@@ -4478,3 +4478,267 @@ html.spooky {
 .santa-msg .santa-close { right: -10px; top: -10px; bottom: auto; }
 @media (min-width: 641px) { .santa-msg { right: 92px; bottom: 62px; } }
 @media (max-width: 640px) { .santa-msg { right: 56px; bottom: 40px; } }
+
+/* ==========================================================================
+   Toolkit, interactive: "What are you building?" recipes, a cabinet of glass
+   jars on wooden shelves, labels that flip out, and a cauldron that brews
+   ========================================================================== */
+.recipe-bar { text-align: center; margin: 0 auto 40px; max-width: 860px; }
+.recipe-question { margin: 0; font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 700; color: var(--ink); }
+.recipe-sub { margin: 4px 0 18px; font-size: 0.95rem; }
+.recipe-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.recipe-pick {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 18px;
+  border: 2px solid rgba(97, 65, 36, 0.14);
+  border-radius: 999px;
+  background: var(--cream-soft);
+  color: var(--ink);
+  font: 700 0.92rem var(--font-body);
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(97, 65, 36, 0.08);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.recipe-pick:hover { transform: translateY(-3px) rotate(-1deg); border-color: var(--gold); box-shadow: 0 8px 16px rgba(97, 65, 36, 0.12); }
+.recipe-pick:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.recipe-pick[aria-pressed="true"] { background: var(--night); color: var(--on-night); border-color: var(--night); }
+.recipe-pick:disabled { cursor: progress; }
+.recipe-pick:disabled:not([aria-pressed="true"]) { opacity: 0.55; }
+
+/* the inside of the cabinet: a wooden frame with shelf tabs */
+.jar-cabinet {
+  position: relative;
+  min-height: 430px;
+  padding: 16px 16px 6px;
+  border: 10px solid #8a6440;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(420px 200px at 50% 0, rgba(255, 255, 255, 0.55), transparent 70%),
+    linear-gradient(180deg, #f6e6c8, #ecd3a8);
+  box-shadow: inset 0 0 0 2px rgba(97, 65, 36, 0.12), inset 0 10px 24px rgba(97, 65, 36, 0.12), var(--shadow-sm);
+}
+.jar-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.jar-tab {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--ink);
+  font: 700 0.84rem var(--font-body);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.jar-tab:hover { background: #fff; transform: translateY(-1px); }
+.jar-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.jar-tab[aria-selected="true"] { background: var(--night); color: var(--on-night); }
+.jar-tab.is-fresh::after {
+  content: ""; position: absolute; top: 3px; right: 5px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8);
+}
+.jar-shelf { animation: shelfIn 0.35s ease; }
+@keyframes shelfIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.jar-shelf-title {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  margin: 0 4px 10px;
+  font-family: var(--font-display); font-weight: 700; font-size: 1rem;
+  color: var(--ink) !important;
+}
+.jar-shelf-title .icon { width: 20px; height: 20px; color: var(--gold-dark); }
+
+/* each row of jars stands on its own plank */
+.jar-row {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 14px 6px;
+  padding-bottom: 14px;
+  background: repeating-linear-gradient(180deg, transparent 0 108px, #a67a4e 108px 117px, #7d5835 117px 122px);
+}
+
+.jar {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  width: 84px; height: 108px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), opacity 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.jar:active { cursor: grabbing; }
+.jar:hover, .jar:focus-visible { transform: translateY(-7px) rotate(calc(var(--tilt, 0deg) * -1.5)); }
+.jar:focus-visible { outline: none; }
+.jar:focus-visible .jar-glass { box-shadow: 0 0 0 3px var(--gold); }
+.jar-lid {
+  position: relative; z-index: 1;
+  width: 48px; height: 13px;
+  margin-bottom: -3px;
+  border-radius: 5px 5px 3px 3px;
+  background: linear-gradient(180deg, #b89463, #7f6140);
+  box-shadow: 0 2px 2px rgba(97, 65, 36, 0.25);
+}
+.jar-lid::after { content: ""; position: absolute; left: -3px; right: -3px; bottom: -3px; height: 4px; border-radius: 3px; background: #6b5033; }
+.jar-glass {
+  position: relative;
+  width: 66px; height: 88px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  border-radius: 12px 12px 20px 20px;
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: inset 0 -6px 10px rgba(97, 65, 36, 0.08), 0 5px 8px rgba(97, 65, 36, 0.2);
+  transition: box-shadow 0.25s ease;
+}
+.jar-glass::after {
+  content: ""; position: absolute; z-index: 2; top: 10px; left: 7px;
+  width: 6px; height: 42px; border-radius: 4px;
+  background: rgba(255, 255, 255, 0.65);
+}
+.jar-liquid {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: var(--fill, 55%);
+  background: var(--jar);
+  opacity: 0.9;
+  transition: height 0.45s cubic-bezier(.22,1,.36,1);
+}
+.jar-liquid::before {
+  content: ""; position: absolute; left: -10%; right: -10%; top: -5px; height: 10px;
+  background: radial-gradient(circle at 50% 100%, var(--jar) 6px, transparent 6.5px) 0 0 / 14px 10px repeat-x;
+}
+.jar:hover .jar-glass { box-shadow: 0 0 0 3px rgba(var(--sand-rgb), 0.7), 0 10px 16px rgba(97, 65, 36, 0.22); }
+.jar-label {
+  position: absolute; z-index: 3;
+  top: 44px; left: 50%;
+  width: 64px;
+  padding: 3px 3px 4px;
+  transform: translateX(-50%) rotate(-2deg);
+  border: 1px solid rgba(97, 65, 36, 0.22);
+  border-radius: 4px;
+  background: #fdf6e9;
+  box-shadow: 0 2px 3px rgba(97, 65, 36, 0.15);
+  color: var(--ink);
+  font: 800 0.6rem/1.12 var(--font-body);
+  text-align: center;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  pointer-events: none;
+}
+/* jars already in the cauldron stand nearly empty */
+.jar[aria-pressed="true"] .jar-liquid, .jar.is-flying .jar-liquid { height: 7%; }
+.jar[aria-pressed="true"] .jar-label::before { content: "✦ "; color: var(--gold); }
+.jar[aria-pressed="true"] .jar-glass { background: rgba(255, 255, 255, 0.25); }
+.jar.is-dragging { opacity: 0.45; }
+.jar.is-chosen { animation: jarChosen 0.38s ease forwards; }
+.jar.is-chosen .jar-glass { box-shadow: 0 0 0 4px var(--gold), 0 0 22px rgba(var(--sand-rgb), 0.9); }
+@keyframes jarChosen { 40% { transform: translateY(-14px) rotate(-6deg) scale(1.08); } 100% { transform: translateY(-10px) scale(1.06); } }
+
+/* the label that flips out of a jar */
+.jar-tip {
+  position: absolute; z-index: 8;
+  width: 236px;
+  padding: 12px 14px 12px;
+  border-top: 4px solid var(--tip-c, var(--green));
+  border-radius: 14px;
+  background: var(--night);
+  box-shadow: 0 14px 30px rgba(61, 40, 22, 0.35);
+  pointer-events: none;
+  animation: tipFlip 0.25s cubic-bezier(.34,1.56,.64,1);
+  transform-origin: var(--arrow, 50%) 100%;
+}
+.jar-tip.below { transform-origin: var(--arrow, 50%) 0; }
+.jar-tip[hidden] { display: none; }
+@keyframes tipFlip { from { opacity: 0; transform: rotateX(70deg) scale(0.9); } to { opacity: 1; transform: none; } }
+.jar-tip::after {
+  content: ""; position: absolute; bottom: -7px; left: var(--arrow, 50%);
+  width: 14px; height: 14px; margin-left: -7px;
+  background: var(--night);
+  transform: rotate(45deg);
+}
+.jar-tip.below::after { bottom: auto; top: -9px; background: var(--tip-c, var(--night)); }
+.jar-tip p { margin: 0; }
+.jar-tip .jar-tip-shelf { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tip-c, var(--sand)) !important; }
+.jar-tip .jar-tip-name { margin: 2px 0 4px; font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: var(--on-night) !important; }
+.jar-tip .jar-tip-use { font-size: 0.86rem; line-height: 1.45; color: rgba(255, 248, 234, 0.85) !important; }
+.jar-tip .jar-tip-do { margin-top: 8px; padding-top: 7px; border-top: 1px dashed rgba(var(--sand-rgb), 0.35); font-size: 0.74rem; font-weight: 700; color: var(--sand) !important; }
+
+/* a jar flying into the pot */
+.jar-ghost {
+  position: fixed; z-index: 300;
+  width: 36px; height: 46px;
+  border: 2px solid #fff;
+  border-radius: 7px 7px 12px 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 40%, var(--jar) 40%);
+  box-shadow: 0 6px 14px rgba(97, 65, 36, 0.3);
+  pointer-events: none;
+}
+.jar-ghost::before { content: ""; position: absolute; top: -8px; left: 6px; right: 6px; height: 7px; border-radius: 3px; background: #8a6a45; }
+
+/* the cauldron brews the colour of what is inside */
+.cauldron-card.has-picks .pot-brew {
+  background: radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.45), transparent 55%), var(--brew, var(--green));
+  box-shadow: 0 0 calc(6px + var(--fill, 0) * 3px) var(--brew, var(--green));
+}
+.cauldron-card.has-picks .pot-bubbles i { background: var(--brew, var(--green)); }
+.cauldron-card { transition: transform 0.25s ease, box-shadow 0.25s ease, outline-color 0.25s ease; outline: 3px dashed transparent; outline-offset: -10px; }
+.cauldron-card.drop-ready { outline-color: rgba(97, 65, 36, 0.3); }
+.cauldron-card.drop-over { outline-color: var(--gold); transform: scale(1.02); box-shadow: 0 0 0 6px rgba(var(--sand-rgb), 0.45), var(--shadow-md); }
+.cauldron-card.drop-over .cauldron-pot { animation: potWobble 0.6s ease infinite; }
+
+/* at three ingredients the pot bubbles over and names the potion */
+.cauldron-pot::before {
+  content: ""; position: absolute; z-index: 4; left: 8px; right: 8px; top: 16px; height: 26px;
+  background:
+    radial-gradient(circle at 18% 70%, var(--brew, var(--green)) 11px, transparent 11.5px),
+    radial-gradient(circle at 42% 45%, var(--brew, var(--green)) 14px, transparent 14.5px),
+    radial-gradient(circle at 66% 62%, var(--brew, var(--green)) 12px, transparent 12.5px),
+    radial-gradient(circle at 86% 72%, var(--brew, var(--green)) 9px, transparent 9.5px);
+  opacity: 0;
+  transform: scale(0.4) translateY(14px);
+  pointer-events: none;
+}
+.cauldron-card.brew-over .cauldron-pot::before { animation: brewOver 1.6s cubic-bezier(.34,1.56,.64,1) forwards; }
+@keyframes brewOver {
+  0% { opacity: 0; transform: scale(0.4) translateY(14px); }
+  35% { opacity: 1; transform: scale(1.15) translateY(-10px); }
+  100% { opacity: 0; transform: scale(0.9) translateY(6px); }
+}
+.potion-result {
+  margin: 2px 0 14px;
+  padding: 12px 14px;
+  border: 2px dashed var(--gold);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  animation: pickPop 0.45s cubic-bezier(.34,1.56,.64,1);
+}
+.potion-result[hidden] { display: none; }
+.potion-result p { margin: 0; }
+.potion-result .potion-result-name { font-family: var(--font-script); font-size: 1.5rem; font-weight: 700; line-height: 1.15; color: var(--gold-dark) !important; }
+.potion-result .potion-result-desc { margin-top: 4px; font-size: 0.88rem; }
+
+@media (max-width: 640px) {
+  .jar-cabinet { padding: 12px 8px 4px; border-width: 8px; min-height: 0; }
+  .jar-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .jar-tabs::-webkit-scrollbar { display: none; }
+  .jar-tab { flex-shrink: 0; }
+  .jar-row { gap: 12px 2px; background: repeating-linear-gradient(180deg, transparent 0 96px, #a67a4e 96px 104px, #7d5835 104px 108px); }
+  .jar { width: 72px; height: 96px; }
+  .jar-lid { width: 42px; height: 11px; }
+  .jar-glass { width: 58px; height: 78px; }
+  .jar-label { top: 38px; width: 58px; font-size: 0.56rem; }
+  .jar-tip { width: 210px; }
+  .recipe-pick { padding: 9px 14px; font-size: 0.86rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jar, .jar-liquid { transition: none; }
+  .jar-shelf, .jar-tip, .potion-result { animation: none; }
+  .cauldron-card.brew-over .cauldron-pot::before { animation: none; }
+}
+.jar-tabs { gap: 5px; }
+.jar-tab { padding: 7px 11px; font-size: 0.8rem; }
+.jar-label { overflow-wrap: break-word; word-break: normal; hyphens: manual; letter-spacing: -0.01em; }
+.jar--long .jar-label { width: 72px; font-size: 0.53rem; }
+@media (max-width: 640px) { .jar--long .jar-label { width: 64px; font-size: 0.5rem; } }
+.ingredients-wrap > * { min-width: 0; }

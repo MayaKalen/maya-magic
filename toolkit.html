@@ -74,6 +74,19 @@
 
 <section class="tools">
   <div class="container">
+    <div class="recipe-bar" data-animate>
+      <p class="recipe-question">What are you building?</p>
+      <p class="recipe-sub">Pick one and watch me pull the right ingredients off the shelves.</p>
+      <div class="recipe-picks" role="group" aria-label="Choose what you are building">
+        <button type="button" class="recipe-pick" data-recipe="store"><span aria-hidden="true">🛍️</span> Sell online</button>
+        <button type="button" class="recipe-pick" data-recipe="bookings"><span aria-hidden="true">📅</span> Get more bookings</button>
+        <button type="button" class="recipe-pick" data-recipe="found"><span aria-hidden="true">🔎</span> Rank on Google &amp; AI</button>
+        <button type="button" class="recipe-pick" data-recipe="automate"><span aria-hidden="true">⚙️</span> Automate my admin</button>
+        <button type="button" class="recipe-pick" data-recipe="course"><span aria-hidden="true">🎓</span> Launch a course</button>
+        <button type="button" class="recipe-pick" data-recipe="app"><span aria-hidden="true">🧩</span> Build a custom app</button>
+      </div>
+    </div>
+
     <div class="ingredients-wrap">
       <aside class="cauldron-card" id="cauldron" data-animate>
         <p class="eyebrow">Brew a Project</p>
@@ -85,7 +98,11 @@
           <span class="pot-legs"></span>
         </div>
         <h3>Your Cauldron</h3>
-        <p class="cauldron-hint" id="cauldron-hint">Open the cabinet and tap any ingredient to drop it in. Then send the recipe my way.</p>
+        <p class="cauldron-hint" id="cauldron-hint">Open the cabinet and drag or tap any ingredient to drop it in. Then send the recipe my way.</p>
+        <div class="potion-result" id="potion-result" aria-live="polite" hidden>
+          <p class="potion-result-name"></p>
+          <p class="potion-result-desc"></p>
+        </div>
         <ul class="cauldron-picks" id="cauldron-picks" aria-live="polite"></ul>
         <div class="cauldron-actions">
           <a class="btn btn-primary btn-small cauldron-send" id="cauldron-send" href="mailto:kalen.mayaa@gmail.com" aria-disabled="true">Brew it with Maya <span aria-hidden="true">✨</span></a>
@@ -103,142 +120,110 @@
             <span>Click to open the cabinet</span>
           </div>
         </div>
-      <div class="accordion">
-        <div class="accordion-item accordion-item--fresh open">
-          <button class="accordion-head" aria-expanded="true">
-            <svg class="icon"><use href="#icon-spark-gear"/></svg>
-            <h3>AI Tools &amp; Automation</h3>
-            <span class="shelf-badge">✦ Fresh</span>
-            <span class="accordion-chevron"><svg class="icon"><use href="#icon-chevron"/></svg></span>
-          </button>
-          <div class="accordion-panel"><div class="accordion-panel-inner"><div class="accordion-body">
-            <div class="chips">
-              <button type="button" class="chip">ChatGPT</button>
-              <button type="button" class="chip">Claude</button>
-              <button type="button" class="chip">Perplexity.ai</button>
-              <button type="button" class="chip">Custom GPTs</button>
-              <button type="button" class="chip">AI Chatbots</button>
-              <button type="button" class="chip">AI Agents</button>
-              <button type="button" class="chip">Prompt Engineering</button>
-              <button type="button" class="chip">OpenAI API</button>
-              <button type="button" class="chip">Claude API</button>
-              <button type="button" class="chip">Zapier</button>
-              <button type="button" class="chip">Make.com</button>
-              <button type="button" class="chip">n8n</button>
-              <button type="button" class="chip">Zoho</button>
-            </div>
-          </div></div></div>
+      <div class="jar-cabinet" id="jar-cabinet">
+        <div class="jar-tabs" role="tablist" aria-label="Shelves in the cabinet">
+          <button type="button" class="jar-tab is-fresh" role="tab" id="tab-ai" aria-controls="shelf-ai" aria-selected="true" tabindex="0" data-cat="ai"><span aria-hidden="true">🤖</span> AI Tools</button>
+          <button type="button" class="jar-tab is-fresh" role="tab" id="tab-seo" aria-controls="shelf-seo" aria-selected="false" tabindex="-1" data-cat="seo"><span aria-hidden="true">🔎</span> SEO &amp; AEO</button>
+          <button type="button" class="jar-tab" role="tab" id="tab-platforms" aria-controls="shelf-platforms" aria-selected="false" tabindex="-1" data-cat="platforms"><span aria-hidden="true">🏛️</span> Platforms</button>
+          <button type="button" class="jar-tab" role="tab" id="tab-code" aria-controls="shelf-code" aria-selected="false" tabindex="-1" data-cat="code"><span aria-hidden="true">💻</span> Code</button>
+          <button type="button" class="jar-tab" role="tab" id="tab-design" aria-controls="shelf-design" aria-selected="false" tabindex="-1" data-cat="design"><span aria-hidden="true">🎨</span> Design</button>
+          <button type="button" class="jar-tab" role="tab" id="tab-hosting" aria-controls="shelf-hosting" aria-selected="false" tabindex="-1" data-cat="hosting"><span aria-hidden="true">☁️</span> Hosting</button>
         </div>
-
-        <div class="accordion-item accordion-item--fresh">
-          <button class="accordion-head" aria-expanded="false">
-            <svg class="icon"><use href="#icon-telescope"/></svg>
-            <h3>SEO, AEO &amp; Analytics</h3>
-            <span class="shelf-badge">✦ Fresh</span>
-            <span class="accordion-chevron"><svg class="icon"><use href="#icon-chevron"/></svg></span>
-          </button>
-          <div class="accordion-panel"><div class="accordion-panel-inner"><div class="accordion-body">
-            <div class="chips">
-              <button type="button" class="chip">Answer Engine Optimization</button>
-              <button type="button" class="chip">Google AI Overviews</button>
-              <button type="button" class="chip">Schema Markup</button>
-              <button type="button" class="chip">Structured Data</button>
-              <button type="button" class="chip">Keyword Research</button>
-              <button type="button" class="chip">Core Web Vitals</button>
-              <button type="button" class="chip">Google Search Console</button>
-              <button type="button" class="chip">Google Analytics</button>
-              <button type="button" class="chip">Yoast SEO</button>
-              <button type="button" class="chip">Rank Math</button>
-              <button type="button" class="chip">SEMrush</button>
-              <button type="button" class="chip">Ahrefs</button>
-              <button type="button" class="chip">Screaming Frog</button>
+        <div class="jar-shelves">
+          <div class="jar-shelf" role="tabpanel" id="shelf-ai" aria-labelledby="tab-ai" data-cat="ai">
+            <p class="jar-shelf-title"><svg class="icon" aria-hidden="true"><use href="#icon-spark-gear"/></svg> AI Tools &amp; Automation <span class="shelf-badge">✦ Fresh</span></p>
+            <div class="jar-row">
+              <button type="button" class="jar" data-cat="ai" data-use="Drafting copy, ideas and quick prototypes alongside my own work.">ChatGPT</button>
+              <button type="button" class="jar" data-cat="ai" data-use="Long-form writing, code reviews and thinking through tricky builds.">Claude</button>
+              <button type="button" class="jar" data-cat="ai" data-use="Fast research with sources, so decisions rest on real facts.">Perplexity.ai</button>
+              <button type="button" class="jar" data-cat="ai" data-use="Assistants trained on a business&#39;s own docs and tone of voice.">Custom GPTs</button>
+              <button type="button" class="jar" data-cat="ai" data-use="Website helpers that answer visitors and capture leads around the clock.">AI Chatbots</button>
+              <button type="button" class="jar" data-cat="ai" data-use="Little digital workers that research, sort and follow up on their own.">AI Agents</button>
+              <button type="button" class="jar" data-cat="ai" data-use="Getting reliable, on-brand results out of AI instead of generic ones.">Prompt Engineering</button>
+              <button type="button" class="jar" data-cat="ai" data-use="Plugging GPT models straight into websites and custom tools.">OpenAI API</button>
+              <button type="button" class="jar" data-cat="ai" data-use="Building Claude into apps for writing, sorting and support tasks.">Claude API</button>
+              <button type="button" class="jar" data-cat="ai" data-use="Connecting apps so forms, emails and CRMs talk to each other.">Zapier</button>
+              <button type="button" class="jar" data-cat="ai" data-use="Visual automations for multi-step workflows with lots of branches.">Make.com</button>
+              <button type="button" class="jar" data-cat="ai" data-use="Self-hosted automations for heavier workflows without per-task fees.">n8n</button>
+              <button type="button" class="jar" data-cat="ai" data-use="CRM and business apps set up to match how a team really works.">Zoho</button>
             </div>
-          </div></div></div>
-        </div>
-
-        <div class="accordion-item">
-          <button class="accordion-head" aria-expanded="false">
-            <svg class="icon"><use href="#icon-tower"/></svg>
-            <h3>Development Platforms</h3>
-            <span class="accordion-chevron"><svg class="icon"><use href="#icon-chevron"/></svg></span>
-          </button>
-          <div class="accordion-panel"><div class="accordion-panel-inner"><div class="accordion-body">
-            <div class="chips">
-              <button type="button" class="chip">WordPress</button>
-              <button type="button" class="chip">Shopify</button>
-              <button type="button" class="chip">Webflow</button>
-              <button type="button" class="chip">Squarespace</button>
-              <button type="button" class="chip">HubSpot</button>
-              <button type="button" class="chip">Wix</button>
-              <button type="button" class="chip">Go High Level</button>
-              <button type="button" class="chip">Kajabi</button>
-              <button type="button" class="chip">Kartra</button>
-              <button type="button" class="chip">ClickFunnels</button>
-              <button type="button" class="chip">Mailchimp</button>
+          </div>
+          <div class="jar-shelf" role="tabpanel" id="shelf-seo" aria-labelledby="tab-seo" data-cat="seo" hidden>
+            <p class="jar-shelf-title"><svg class="icon" aria-hidden="true"><use href="#icon-telescope"/></svg> SEO, AEO &amp; Analytics <span class="shelf-badge">✦ Fresh</span></p>
+            <div class="jar-row">
+              <button type="button" class="jar" data-cat="seo" data-use="Shaping content so ChatGPT, Perplexity and AI search quote your business.">Answer Engine Optimization</button>
+              <button type="button" class="jar" data-cat="seo" data-use="Earning a spot in the AI summary at the top of Google.">Google AI Overviews</button>
+              <button type="button" class="jar" data-cat="seo" data-use="Code that tells search engines exactly what a page is about.">Schema Markup</button>
+              <button type="button" class="jar" data-cat="seo" data-use="Rich results like stars, FAQs and prices right in search.">Structured Data</button>
+              <button type="button" class="jar" data-cat="seo" data-use="Finding the words your customers actually type.">Keyword Research</button>
+              <button type="button" class="jar" data-cat="seo" data-use="Making pages load fast and feel smooth, which Google rewards.">Core Web Vitals</button>
+              <button type="button" class="jar" data-cat="seo" data-use="Watching how a site shows up in search and fixing what&#39;s broken.">Google Search Console</button>
+              <button type="button" class="jar" data-cat="seo" data-use="Seeing where visitors come from and what makes them buy.">Google Analytics</button>
+              <button type="button" class="jar" data-cat="seo" data-use="On-page SEO for WordPress, done right from day one.">Yoast SEO</button>
+              <button type="button" class="jar" data-cat="seo" data-use="A lighter SEO toolkit for WordPress with built-in schema.">Rank Math</button>
+              <button type="button" class="jar" data-cat="seo" data-use="Competitor research, rankings and site audits.">SEMrush</button>
+              <button type="button" class="jar" data-cat="seo" data-use="Backlinks, keyword gaps and content ideas.">Ahrefs</button>
+              <button type="button" class="jar" data-cat="seo" data-use="Crawling a whole site to catch broken links and SEO slip-ups.">Screaming Frog</button>
             </div>
-          </div></div></div>
-        </div>
-
-        <div class="accordion-item">
-          <button class="accordion-head" aria-expanded="false">
-            <svg class="icon"><use href="#icon-rune"/></svg>
-            <h3>Programming Languages</h3>
-            <span class="accordion-chevron"><svg class="icon"><use href="#icon-chevron"/></svg></span>
-          </button>
-          <div class="accordion-panel"><div class="accordion-panel-inner"><div class="accordion-body">
-            <div class="chips">
-              <button type="button" class="chip">PHP</button>
-              <button type="button" class="chip">Laravel</button>
-              <button type="button" class="chip">HTML</button>
-              <button type="button" class="chip">CSS</button>
-              <button type="button" class="chip">JavaScript</button>
-              <button type="button" class="chip">React JS</button>
-              <button type="button" class="chip">Node JS</button>
+          </div>
+          <div class="jar-shelf" role="tabpanel" id="shelf-platforms" aria-labelledby="tab-platforms" data-cat="platforms" hidden>
+            <p class="jar-shelf-title"><svg class="icon" aria-hidden="true"><use href="#icon-tower"/></svg> Development Platforms</p>
+            <div class="jar-row">
+              <button type="button" class="jar" data-cat="platforms" data-use="Flexible sites of every size, from blogs to custom builds.">WordPress</button>
+              <button type="button" class="jar" data-cat="platforms" data-use="Online stores that look great and check out fast.">Shopify</button>
+              <button type="button" class="jar" data-cat="platforms" data-use="Design-led sites with smooth animations and easy editing.">Webflow</button>
+              <button type="button" class="jar" data-cat="platforms" data-use="Simple, polished sites clients can update themselves.">Squarespace</button>
+              <button type="button" class="jar" data-cat="platforms" data-use="Websites tied right into a sales and marketing CRM.">HubSpot</button>
+              <button type="button" class="jar" data-cat="platforms" data-use="Quick, good-looking sites for small businesses.">Wix</button>
+              <button type="button" class="jar" data-cat="platforms" data-use="Funnels, booking calendars and CRM automations in one place.">Go High Level</button>
+              <button type="button" class="jar" data-cat="platforms" data-use="Courses, memberships and coaching programs.">Kajabi</button>
+              <button type="button" class="jar" data-cat="platforms" data-use="Sales funnels, checkouts and email in one platform.">Kartra</button>
+              <button type="button" class="jar" data-cat="platforms" data-use="High-converting landing pages and sales funnels.">ClickFunnels</button>
+              <button type="button" class="jar" data-cat="platforms" data-use="Email newsletters and automations that bring people back.">Mailchimp</button>
             </div>
-          </div></div></div>
-        </div>
-
-        <div class="accordion-item">
-          <button class="accordion-head" aria-expanded="false">
-            <svg class="icon"><use href="#icon-quill"/></svg>
-            <h3>Design Tools</h3>
-            <span class="accordion-chevron"><svg class="icon"><use href="#icon-chevron"/></svg></span>
-          </button>
-          <div class="accordion-panel"><div class="accordion-panel-inner"><div class="accordion-body">
-            <div class="chips">
-              <button type="button" class="chip">Figma</button>
-              <button type="button" class="chip">Adobe Photoshop</button>
-              <button type="button" class="chip">Illustrator</button>
-              <button type="button" class="chip">InDesign</button>
-              <button type="button" class="chip">Canva</button>
+          </div>
+          <div class="jar-shelf" role="tabpanel" id="shelf-code" aria-labelledby="tab-code" data-cat="code" hidden>
+            <p class="jar-shelf-title"><svg class="icon" aria-hidden="true"><use href="#icon-rune"/></svg> Programming Languages</p>
+            <div class="jar-row">
+              <button type="button" class="jar" data-cat="code" data-use="Custom WordPress plugins, themes and server-side logic.">PHP</button>
+              <button type="button" class="jar" data-cat="code" data-use="Full custom web apps with logins, dashboards and databases.">Laravel</button>
+              <button type="button" class="jar" data-cat="code" data-use="Clean, accessible structure under every page.">HTML</button>
+              <button type="button" class="jar" data-cat="code" data-use="Layouts, animations and the little details that make a site feel crafted.">CSS</button>
+              <button type="button" class="jar" data-cat="code" data-use="Interactive touches, like the cauldron you&#39;re playing with.">JavaScript</button>
+              <button type="button" class="jar" data-cat="code" data-use="Fast, app-like interfaces and dashboards.">React JS</button>
+              <button type="button" class="jar" data-cat="code" data-use="APIs, integrations and the server side of custom tools.">Node JS</button>
             </div>
-          </div></div></div>
-        </div>
-
-        <div class="accordion-item">
-          <button class="accordion-head" aria-expanded="false">
-            <svg class="icon"><use href="#icon-crystal"/></svg>
-            <h3>Hosting &amp; Databases</h3>
-            <span class="accordion-chevron"><svg class="icon"><use href="#icon-chevron"/></svg></span>
-          </button>
-          <div class="accordion-panel"><div class="accordion-panel-inner"><div class="accordion-body">
-            <div class="chips">
-              <button type="button" class="chip">AWS</button>
-              <button type="button" class="chip">Firebase</button>
-              <button type="button" class="chip">Digital Ocean</button>
-              <button type="button" class="chip">SQL</button>
-              <button type="button" class="chip">MySQL</button>
-              <button type="button" class="chip">MongoDB</button>
-              <button type="button" class="chip">PostgreSQL</button>
-              <button type="button" class="chip">Hostinger</button>
-              <button type="button" class="chip">GoDaddy</button>
-              <button type="button" class="chip">Cloudflare</button>
-              <button type="button" class="chip">GitHub</button>
-              <button type="button" class="chip">GitLab</button>
-              <button type="button" class="chip">Bitbucket</button>
+          </div>
+          <div class="jar-shelf" role="tabpanel" id="shelf-design" aria-labelledby="tab-design" data-cat="design" hidden>
+            <p class="jar-shelf-title"><svg class="icon" aria-hidden="true"><use href="#icon-quill"/></svg> Design Tools</p>
+            <div class="jar-row">
+              <button type="button" class="jar" data-cat="design" data-use="Designing and prototyping every page before it&#39;s built.">Figma</button>
+              <button type="button" class="jar" data-cat="design" data-use="Photo editing, mockups and web-ready images.">Adobe Photoshop</button>
+              <button type="button" class="jar" data-cat="design" data-use="Logos, icons and illustrations that scale to any size.">Illustrator</button>
+              <button type="button" class="jar" data-cat="design" data-use="Brochures, flyers and print layouts.">InDesign</button>
+              <button type="button" class="jar" data-cat="design" data-use="Quick social graphics and templates clients can edit themselves.">Canva</button>
             </div>
-          </div></div></div>
+          </div>
+          <div class="jar-shelf" role="tabpanel" id="shelf-hosting" aria-labelledby="tab-hosting" data-cat="hosting" hidden>
+            <p class="jar-shelf-title"><svg class="icon" aria-hidden="true"><use href="#icon-crystal"/></svg> Hosting &amp; Databases</p>
+            <div class="jar-row">
+              <button type="button" class="jar" data-cat="hosting" data-use="Scalable hosting and cloud services for bigger apps.">AWS</button>
+              <button type="button" class="jar" data-cat="hosting" data-use="Real-time databases and logins for web apps.">Firebase</button>
+              <button type="button" class="jar" data-cat="hosting" data-use="Fast, affordable servers for custom projects.">Digital Ocean</button>
+              <button type="button" class="jar" data-cat="hosting" data-use="Querying data to power reports and features.">SQL</button>
+              <button type="button" class="jar" data-cat="hosting" data-use="The database behind most WordPress and PHP sites.">MySQL</button>
+              <button type="button" class="jar" data-cat="hosting" data-use="Flexible databases for apps with changing data.">MongoDB</button>
+              <button type="button" class="jar" data-cat="hosting" data-use="Rock-solid databases for serious apps.">PostgreSQL</button>
+              <button type="button" class="jar" data-cat="hosting" data-use="Reliable, budget-friendly hosting for small business sites.">Hostinger</button>
+              <button type="button" class="jar" data-cat="hosting" data-use="Domains, DNS and hosting setups.">GoDaddy</button>
+              <button type="button" class="jar" data-cat="hosting" data-use="Speed, security and DNS for any site.">Cloudflare</button>
+              <button type="button" class="jar" data-cat="hosting" data-use="Version control, so every change is tracked and safe.">GitHub</button>
+              <button type="button" class="jar" data-cat="hosting" data-use="Version control and deploy pipelines for team projects.">GitLab</button>
+              <button type="button" class="jar" data-cat="hosting" data-use="Version control for teams on the Atlassian stack.">Bitbucket</button>
+            </div>
+          </div>
         </div>
+        <div class="jar-tip" id="jar-tip" role="tooltip" hidden></div>
       </div>
       </div>
     </div>
