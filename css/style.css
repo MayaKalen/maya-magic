@@ -235,6 +235,7 @@ section { padding: 88px 0; position: relative; overflow: hidden; }
   z-index: 9999;
   font-size: 26px;
   line-height: 1;
+  transform-origin: 22.5px 7.5px;
   pointer-events: none;
   will-change: transform;
   filter: drop-shadow(0 0 6px rgba(231, 143, 46, 0.5));

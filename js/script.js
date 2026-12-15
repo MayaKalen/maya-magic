@@ -1753,8 +1753,12 @@ document.addEventListener('DOMContentLoaded', () => {
     let lastSpawn = 0;
     const SPAWN_INTERVAL = 45;
 
+    const TIP_X = 22.5;
+    const TIP_Y = 7.5;
     const positionCursor = (x, y) => {
-      cursor.style.transform = `translate(${x - 4}px, ${y - 26}px) rotate(-40deg)`;
+      // the wand pivots on its tip (TIP_X, TIP_Y inside the emoji), which is
+      // pinned to the real click point, then leans left like a pointer
+      cursor.style.transform = `translate(${x - TIP_X}px, ${y - TIP_Y}px) rotate(-68deg)`;
     };
     positionCursor(lastX, lastY);
 
