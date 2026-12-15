@@ -69,6 +69,30 @@ document.addEventListener('DOMContentLoaded', () => {
       navToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
+    // dropdowns: mark the current page, and open sub menus with the arrow on phones
+    const here = (window.location.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1')) || '/';
+    const norm = (h) => (h.replace(/\.html$/, '').replace(/(.)\/$/, '$1')) || '/';
+    siteNav.querySelectorAll('a[href]').forEach((a) => {
+      if (norm(a.getAttribute('href')) !== here) return;
+      a.classList.add('active');
+      const parent = a.closest('.nav-item');
+      if (parent) parent.querySelector('.nav-link').classList.add('active');
+    });
+    siteNav.querySelectorAll('.sub-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.nav-item');
+        const open = !item.classList.contains('sub-open');
+        siteNav.querySelectorAll('.nav-item.sub-open').forEach((i) => { i.classList.remove('sub-open'); i.querySelector('.sub-toggle').setAttribute('aria-expanded', 'false'); });
+        item.classList.toggle('sub-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    });
+    siteNav.querySelectorAll('.sub-link').forEach((link) => link.addEventListener('click', () => {
+      siteNav.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }));
+
     siteNav.querySelectorAll('.nav-link').forEach((link) => {
       link.addEventListener('click', () => {
         siteNav.classList.remove('open');
@@ -1066,10 +1090,11 @@ document.addEventListener('DOMContentLoaded', () => {
     updateParallax();
   }
 
-  // ---- Floating "Email Me" button: hide once the real Contact card, or the
-  // footer (which has its own email link), is on screen ----
+  // ---- Floating "Email Me" button: always on, except while the big Contact
+  // card on the Contact page is on screen ----
   const emailFab = document.getElementById('email-fab');
-  const fabTargets = [document.getElementById('contact'), document.getElementById('site-footer')].filter(Boolean);
+  const fabTargets = [document.getElementById('contact')].filter(Boolean);
+  if (emailFab && !fabTargets.length) emailFab.classList.remove('is-hidden');
 
   if (emailFab && fabTargets.length && 'IntersectionObserver' in window) {
     const visibleTargets = new Set();
@@ -2872,15 +2897,16 @@ document.addEventListener('DOMContentLoaded', () => {
       santa.classList.add('is-quiet');
       try { sessionStorage.setItem('mayaSanta', 'quiet'); } catch (e) { /* ignore */ }
     });
-    // tapping Santa after hiding the message brings it back
-    santa.querySelector('.santa-figure').addEventListener('click', (e) => {
-      if (santa.classList.contains('is-quiet')) {
-        e.preventDefault();
-        santa.classList.remove('is-quiet');
-        try { sessionStorage.removeItem('mayaSanta'); } catch (err) { /* ignore */ }
-      }
-    });
-    setTimeout(() => santa.classList.add('is-up'), reduceMagicMotion ? 0 : 2500);
+    // the "Ho Ho Ho" bubble shows once per visit for a couple of seconds, then
+    // tucks itself away; Santa stays and keeps waving (tapping him emails Maya)
+    setTimeout(() => {
+      santa.classList.add('is-up');
+      if (santaQuiet) return;
+      setTimeout(() => {
+        santa.classList.add('is-quiet');
+        try { sessionStorage.setItem('mayaSanta', 'quiet'); } catch (e) { /* ignore */ }
+      }, 2600);
+    }, reduceMagicMotion ? 0 : 1500);
 
     // ---- the floating props turn festive ----
     const FESTIVE = { '🌳': '🎄', '🔮': '🎁', '🌙': '⭐', '🪶': '❄️', '💻': '🍪', '🦊': '🦌' };
@@ -3069,4 +3095,166 @@ document.addEventListener('DOMContentLoaded', () => {
     setXmas(isXmas(), false);
   }
 
+});
+
+// ==========================================================================
+// New pages: Case Studies filters and stamps, Free Audit form, the FAQ
+// oracle search, and the 404 signpost
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- Case Studies: filter chips, and a "spell cast" stamp as each file scrolls in ----
+  const caseList = document.getElementById('case-list');
+  if (caseList) {
+    const files = [...caseList.querySelectorAll('.case-file')];
+    const chips = document.querySelectorAll('.case-chip');
+    const countEl = document.getElementById('case-count');
+    const LABELS = { websites: 'websites & SEO', automation: 'automations & CRM', apps: 'custom apps & tools', funnels: 'funnels' };
+    const applyFilter = (key) => {
+      let shown = 0;
+      files.forEach((f) => {
+        const match = key === 'all' || f.dataset.cats.split(' ').includes(key);
+        f.classList.toggle('is-filtered', !match);
+        if (match) shown += 1;
+      });
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === key)));
+      if (countEl) countEl.textContent = key === 'all' ? '' : `${shown} case file${shown === 1 ? '' : 's'} about ${LABELS[key]}`;
+    };
+    chips.forEach((c) => c.addEventListener('click', () => applyFilter(c.dataset.filter)));
+
+    if ('IntersectionObserver' in window && !calmMotion) {
+      const stampObs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          setTimeout(() => e.target.classList.add('is-stamped'), 350);
+          stampObs.unobserve(e.target);
+        });
+      }, { threshold: 0.45 });
+      files.forEach((f) => stampObs.observe(f));
+    } else {
+      files.forEach((f) => f.classList.add('is-stamped'));
+    }
+  }
+
+  // ---- Free Audit: tappable check cards, and the form ----
+  document.querySelectorAll('.audit-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const on = card.getAttribute('aria-pressed') !== 'true';
+      document.querySelectorAll('.audit-card').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+      card.setAttribute('aria-pressed', String(on));
+    });
+  });
+
+  const auditForm = document.getElementById('audit-form-el');
+  if (auditForm) {
+    const urlIn = document.getElementById('audit-url');
+    const emailIn = document.getElementById('audit-email');
+    const errEl = document.getElementById('audit-error');
+    const done = document.getElementById('audit-done');
+    const submitBtn = auditForm.querySelector('button[type="submit"]');
+    const looksLikeSite = (v) => /^(https?:\/\/)?[^\s/]+\.[^\s]{2,}/i.test(v);
+    const looksLikeEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    [urlIn, emailIn].forEach((el) => el.addEventListener('input', () => el.classList.remove('is-invalid')));
+
+    auditForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const site = urlIn.value.trim();
+      const email = emailIn.value.trim();
+      urlIn.classList.toggle('is-invalid', !looksLikeSite(site));
+      emailIn.classList.toggle('is-invalid', !looksLikeEmail(email));
+      if (!looksLikeSite(site)) { errEl.textContent = 'Pop in your website address, like yourbusiness.com'; urlIn.focus(); return; }
+      if (!looksLikeEmail(email)) { errEl.textContent = 'I need an email address to send your quick wins to.'; emailIn.focus(); return; }
+      errEl.textContent = '';
+      submitBtn.disabled = true;
+      submitBtn.firstChild.textContent = 'Sending… ';
+
+      fetch(auditForm.action, { method: 'POST', body: new FormData(auditForm), headers: { Accept: 'application/json' } })
+        .then((res) => { if (!res.ok) throw new Error('Form submission failed'); })
+        .then(() => {
+          document.getElementById('audit-done-email').textContent = email;
+          auditForm.hidden = true;
+          done.hidden = false;
+          done.focus();
+          if (!calmMotion && typeof window.mayaSparkle === 'function') window.mayaSparkle(done);
+        })
+        .catch(() => {
+          errEl.innerHTML = 'That one got lost in the ether. Try again, or email <a href="mailto:kalen.mayaa@gmail.com?subject=Free%20website%20audit">kalen.mayaa@gmail.com</a> with your link.';
+          submitBtn.disabled = false;
+          submitBtn.firstChild.textContent = 'Send It Over ';
+        });
+    });
+  }
+
+  // ---- FAQ: the oracle filters questions as you type ----
+  const oracleIn = document.getElementById('oracle-search');
+  if (oracleIn) {
+    const wrap = oracleIn.closest('.oracle-ball-wrap');
+    const groups = [...document.querySelectorAll('.oracle-group')];
+    const qs = [...document.querySelectorAll('.oracle-q')];
+    const status = document.getElementById('oracle-status');
+    const empty = document.getElementById('oracle-empty');
+    const ask = document.getElementById('oracle-ask');
+    const SYNONYMS = { price: 'cost', pricing: 'cost', budget: 'cost', quote: 'cost', time: 'long', timeline: 'long', fast: 'long', google: 'seo', mobile: 'phones', ai: 'ai', chatgpt: 'ai', edit: 'update', maintenance: 'support', help: 'support' };
+    let thinkTimer;
+    const run = () => {
+      const raw = oracleIn.value.trim().toLowerCase();
+      const words = raw.split(/\s+/).filter((w) => w.length > 1).map((w) => SYNONYMS[w] || w);
+      let shown = 0;
+      qs.forEach((q) => {
+        const hay = q.textContent.toLowerCase();
+        const match = !words.length || words.some((w) => hay.includes(w));
+        q.hidden = !match;
+        if (match) shown += 1;
+        if (words.length && match) q.open = shown <= 2;
+        if (!words.length) q.open = false;
+      });
+      groups.forEach((g) => { g.hidden = !g.querySelector('.oracle-q:not([hidden])'); });
+      empty.hidden = shown > 0;
+      if (!shown && ask) ask.href = `mailto:kalen.mayaa@gmail.com?subject=${encodeURIComponent('A question for the oracle')}&body=${encodeURIComponent(`Hi Maya, I couldn't find this in your FAQ: ${oracleIn.value.trim()}`)}`;
+      status.textContent = !words.length ? '' : shown ? `The mist clears… ${shown} answer${shown === 1 ? '' : 's'} found ✦` : '';
+      wrap.classList.add('is-thinking');
+      clearTimeout(thinkTimer);
+      thinkTimer = setTimeout(() => wrap.classList.remove('is-thinking'), 600);
+    };
+    oracleIn.addEventListener('input', run);
+  }
+
+  // ---- 404: show the lost path, and let Wisp point the way ----
+  const lostPath = document.getElementById('lost-path');
+  if (lostPath) {
+    lostPath.textContent = decodeURIComponent(window.location.pathname);
+    const signs = [...document.querySelectorAll('.signpost .sign')];
+    const LINES = [
+      'Psst… the Portfolio shelves are this way. 📚',
+      'Home is always a good idea. 🏡',
+      'The Case Files have the best stories. 📜',
+      'Lost? Maya answers every message. 💌',
+      'Try Services, that is where the spells are. 🪄',
+    ];
+    const ORDER = [1, 0, 3, 4, 2];
+    let turn = 0;
+    const btn = document.getElementById('ask-wisp');
+    const says = document.getElementById('wisp-says');
+    btn.addEventListener('click', () => {
+      const i = turn % LINES.length;
+      signs.forEach((s) => s.classList.remove('is-pointed'));
+      signs[ORDER[i]].classList.add('is-pointed');
+      says.textContent = LINES[i];
+      turn += 1;
+    });
+  }
+});
+
+// Testimonial videos load the (heavy) Google Drive player only when tapped
+document.addEventListener('click', (e) => {
+  const facade = e.target.closest('.video-facade');
+  if (!facade) return;
+  const frame = document.createElement('iframe');
+  frame.src = facade.dataset.src;
+  frame.title = facade.dataset.title || 'Video';
+  frame.allow = 'autoplay; fullscreen';
+  frame.allowFullscreen = true;
+  facade.replaceWith(frame);
+  frame.focus();
 });

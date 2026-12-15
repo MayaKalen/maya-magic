@@ -8,8 +8,11 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 
@@ -23,15 +26,53 @@
         <span class="brand-role">Web Developer &amp; Designer</span>
       </span>
     </a>
-    <nav class="site-nav" id="site-nav">
-      <a href="/" class="nav-link">Home</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="/" class="nav-link">Home</a>
+    <div class="nav-item has-sub">
+      <a href="/about" class="nav-link">About</a>
+      <button type="button" class="sub-toggle" aria-expanded="false" aria-label="Show About pages"><span aria-hidden="true"></span></button>
+      <div class="sub-menu">
+        <a href="/about" class="sub-link"><span class="sub-icon" aria-hidden="true">👋</span><span class="sub-text"><strong>About Me</strong><em>My story, my values, a few fun facts</em></span></a>
+        <a href="/process" class="sub-link"><span class="sub-icon" aria-hidden="true">🧭</span><span class="sub-text"><strong>My Process</strong><em>How a project goes, step by step</em></span></a>
+        <a href="/faq" class="sub-link"><span class="sub-icon" aria-hidden="true">🔮</span><span class="sub-text"><strong>FAQ</strong><em>Ask the Oracle your questions</em></span></a>
+      </div>
+    </div>
+    <div class="nav-item has-sub">
       <a href="/services" class="nav-link">Services</a>
-      <a href="/toolkit" class="nav-link">Toolkit</a>
-      <a href="/process" class="nav-link">Process</a>
+      <button type="button" class="sub-toggle" aria-expanded="false" aria-label="Show Services pages"><span aria-hidden="true"></span></button>
+      <div class="sub-menu">
+        <a href="/services" class="sub-link"><span class="sub-icon" aria-hidden="true">🪄</span><span class="sub-text"><strong>Services</strong><em>Websites, SEO, design and automations</em></span></a>
+        <a href="/toolkit" class="sub-link"><span class="sub-icon" aria-hidden="true">🧪</span><span class="sub-text"><strong>Toolkit</strong><em>The tools and platforms I brew with</em></span></a>
+        <a href="/free-audit" class="sub-link"><span class="sub-icon" aria-hidden="true">🔍</span><span class="sub-text"><strong>Free Website Audit</strong><em>Quick wins for your site, on me</em></span></a>
+      </div>
+    </div>
+    <div class="nav-item has-sub">
+      <a href="/websites-for/" class="nav-link">Industries</a>
+      <button type="button" class="sub-toggle" aria-expanded="false" aria-label="Show Industries pages"><span aria-hidden="true"></span></button>
+      <div class="sub-menu sub-menu--wide">
+        <a href="/websites-for/" class="sub-link"><span class="sub-icon" aria-hidden="true">🧭</span><span class="sub-text"><strong>All Industries</strong><em>Find the websites I build for you</em></span></a>
+        <a href="/websites-for/restaurants" class="sub-link"><span class="sub-icon" aria-hidden="true">🍷</span><span class="sub-text"><strong>Restaurants, Cafés &amp; Wine Bars</strong><em>12 live sites</em></span></a>
+        <a href="/websites-for/health-wellness" class="sub-link"><span class="sub-icon" aria-hidden="true">🌿</span><span class="sub-text"><strong>Health &amp; Wellness</strong><em>10 live sites</em></span></a>
+        <a href="/websites-for/shops" class="sub-link"><span class="sub-icon" aria-hidden="true">🛍️</span><span class="sub-text"><strong>Shops, Fashion &amp; Beauty</strong><em>9 live sites</em></span></a>
+        <a href="/websites-for/creative" class="sub-link"><span class="sub-icon" aria-hidden="true">🎨</span><span class="sub-text"><strong>Agencies, Studios &amp; Creatives</strong><em>11 live sites</em></span></a>
+        <a href="/websites-for/hotels-travel" class="sub-link"><span class="sub-icon" aria-hidden="true">🧳</span><span class="sub-text"><strong>Hotels, B&amp;Bs &amp; Travel</strong><em>6 live sites</em></span></a>
+        <a href="/websites-for/trades-services" class="sub-link"><span class="sub-icon" aria-hidden="true">💼</span><span class="sub-text"><strong>Trades, Services &amp; Professional Firms</strong><em>7 live sites</em></span></a>
+        <a href="/websites-for/real-estate" class="sub-link"><span class="sub-icon" aria-hidden="true">🔑</span><span class="sub-text"><strong>Real Estate &amp; Property</strong><em>5 live sites</em></span></a>
+        <a href="/websites-for/home-interiors" class="sub-link"><span class="sub-icon" aria-hidden="true">🛋️</span><span class="sub-text"><strong>Interiors, Makers &amp; Home Brands</strong><em>5 live sites</em></span></a>
+        <a href="/websites-for/coaches-nonprofits" class="sub-link"><span class="sub-icon" aria-hidden="true">🕊️</span><span class="sub-text"><strong>Coaches, Courses &amp; Causes</strong><em>4 live sites</em></span></a>
+      </div>
+    </div>
+    <div class="nav-item has-sub">
       <a href="/portfolio" class="nav-link">Portfolio</a>
-      <a href="/blog/" class="nav-link">Blog</a>
-      <a href="/contact" class="nav-link">Contact</a>
-    </nav>
+      <button type="button" class="sub-toggle" aria-expanded="false" aria-label="Show Portfolio pages"><span aria-hidden="true"></span></button>
+      <div class="sub-menu">
+        <a href="/portfolio" class="sub-link"><span class="sub-icon" aria-hidden="true">📚</span><span class="sub-text"><strong>Portfolio</strong><em>70+ live sites on the spellbook shelves</em></span></a>
+        <a href="/case-studies" class="sub-link"><span class="sub-icon" aria-hidden="true">📜</span><span class="sub-text"><strong>Case Studies</strong><em>The stories behind private builds</em></span></a>
+      </div>
+    </div>
+    <a href="/blog/" class="nav-link">Blog</a>
+    <a href="/contact" class="nav-link">Contact</a>
+  </nav>
     <a href="/contact" class="btn btn-primary btn-small header-cta magnetic">Let's Talk</a>
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -102,7 +143,11 @@
         <li><a href="/toolkit">Toolkit</a></li>
         <li><a href="/process">Process</a></li>
         <li><a href="/portfolio">Portfolio</a></li>
+        <li><a href="/case-studies">Case Studies</a></li>
+        <li><a href="/websites-for/">Industries</a></li>
         <li><a href="/blog/">Blog</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/free-audit">Free Audit</a></li>
         <li><a href="/contact">Contact</a></li>
       </ul>
     </nav>

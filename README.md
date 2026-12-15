@@ -8,7 +8,7 @@ A bright, magic-themed multi-page portfolio site for Maya Kalen, Web Developer &
 - `services.html` — My Craft (bento grid of services)
 - `toolkit.html` — Ingredients of My Magic (accordion tech stack)
 - `process.html` — How the Magic Happens (4-step process path)
-- `portfolio.html` — Spellbook of Projects (filterable, all 38 projects link to the live site)
+- `portfolio.html` — Spellbook of Projects (filterable, all 72 projects link to the live site)
 - `contact.html` — Contact (invitation card + a "Make a Wish" interactive toy)
 - `about.html` — About page
 - `blog/index.html` — The Maya Magic Journal (blog list, served at /blog/)

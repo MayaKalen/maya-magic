@@ -46,7 +46,14 @@ while ($listener.IsListening) {
         $response.OutputStream.Write($bytes, 0, $bytes.Length)
     } else {
         $response.StatusCode = 404
-        $notFound = [System.Text.Encoding]::UTF8.GetBytes("404 Not Found: $localPath")
+        # like GitHub Pages: serve the custom 404 page when there is one
+        $page404 = Join-Path $root "404.html"
+        if (Test-Path $page404 -PathType Leaf) {
+            $notFound = [System.IO.File]::ReadAllBytes($page404)
+            $response.ContentType = "text/html"
+        } else {
+            $notFound = [System.Text.Encoding]::UTF8.GetBytes("404 Not Found: $localPath")
+        }
         $response.OutputStream.Write($notFound, 0, $notFound.Length)
     }
     $response.OutputStream.Close()

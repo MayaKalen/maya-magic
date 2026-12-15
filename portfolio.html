@@ -4,12 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfolio · Maya Kalen</title>
-<meta name="description" content="38 live client projects by Maya Kalen across WordPress, WooCommerce, Shopify, Wix, Webflow, Go High Level and custom PHP/JS builds, every one linked to the real site.">
+<meta name="description" content="72 live client projects by Maya Kalen across 12 platforms, including WordPress, Shopify, Webflow, Wix, Squarespace, HubSpot, Kajabi, Go High Level and custom code, every one linked to the real site.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 
@@ -24,15 +27,53 @@
         <span class="brand-role">Web Developer &amp; Designer</span>
       </span>
     </a>
-    <nav class="site-nav" id="site-nav">
-      <a href="/" class="nav-link">Home</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="/" class="nav-link">Home</a>
+    <div class="nav-item has-sub">
+      <a href="/about" class="nav-link">About</a>
+      <button type="button" class="sub-toggle" aria-expanded="false" aria-label="Show About pages"><span aria-hidden="true"></span></button>
+      <div class="sub-menu">
+        <a href="/about" class="sub-link"><span class="sub-icon" aria-hidden="true">👋</span><span class="sub-text"><strong>About Me</strong><em>My story, my values, a few fun facts</em></span></a>
+        <a href="/process" class="sub-link"><span class="sub-icon" aria-hidden="true">🧭</span><span class="sub-text"><strong>My Process</strong><em>How a project goes, step by step</em></span></a>
+        <a href="/faq" class="sub-link"><span class="sub-icon" aria-hidden="true">🔮</span><span class="sub-text"><strong>FAQ</strong><em>Ask the Oracle your questions</em></span></a>
+      </div>
+    </div>
+    <div class="nav-item has-sub">
       <a href="/services" class="nav-link">Services</a>
-      <a href="/toolkit" class="nav-link">Toolkit</a>
-      <a href="/process" class="nav-link">Process</a>
-      <a href="/portfolio" class="nav-link active">Portfolio</a>
-      <a href="/blog/" class="nav-link">Blog</a>
-      <a href="/contact" class="nav-link">Contact</a>
-    </nav>
+      <button type="button" class="sub-toggle" aria-expanded="false" aria-label="Show Services pages"><span aria-hidden="true"></span></button>
+      <div class="sub-menu">
+        <a href="/services" class="sub-link"><span class="sub-icon" aria-hidden="true">🪄</span><span class="sub-text"><strong>Services</strong><em>Websites, SEO, design and automations</em></span></a>
+        <a href="/toolkit" class="sub-link"><span class="sub-icon" aria-hidden="true">🧪</span><span class="sub-text"><strong>Toolkit</strong><em>The tools and platforms I brew with</em></span></a>
+        <a href="/free-audit" class="sub-link"><span class="sub-icon" aria-hidden="true">🔍</span><span class="sub-text"><strong>Free Website Audit</strong><em>Quick wins for your site, on me</em></span></a>
+      </div>
+    </div>
+    <div class="nav-item has-sub">
+      <a href="/websites-for/" class="nav-link">Industries</a>
+      <button type="button" class="sub-toggle" aria-expanded="false" aria-label="Show Industries pages"><span aria-hidden="true"></span></button>
+      <div class="sub-menu sub-menu--wide">
+        <a href="/websites-for/" class="sub-link"><span class="sub-icon" aria-hidden="true">🧭</span><span class="sub-text"><strong>All Industries</strong><em>Find the websites I build for you</em></span></a>
+        <a href="/websites-for/restaurants" class="sub-link"><span class="sub-icon" aria-hidden="true">🍷</span><span class="sub-text"><strong>Restaurants, Cafés &amp; Wine Bars</strong><em>12 live sites</em></span></a>
+        <a href="/websites-for/health-wellness" class="sub-link"><span class="sub-icon" aria-hidden="true">🌿</span><span class="sub-text"><strong>Health &amp; Wellness</strong><em>10 live sites</em></span></a>
+        <a href="/websites-for/shops" class="sub-link"><span class="sub-icon" aria-hidden="true">🛍️</span><span class="sub-text"><strong>Shops, Fashion &amp; Beauty</strong><em>9 live sites</em></span></a>
+        <a href="/websites-for/creative" class="sub-link"><span class="sub-icon" aria-hidden="true">🎨</span><span class="sub-text"><strong>Agencies, Studios &amp; Creatives</strong><em>11 live sites</em></span></a>
+        <a href="/websites-for/hotels-travel" class="sub-link"><span class="sub-icon" aria-hidden="true">🧳</span><span class="sub-text"><strong>Hotels, B&amp;Bs &amp; Travel</strong><em>6 live sites</em></span></a>
+        <a href="/websites-for/trades-services" class="sub-link"><span class="sub-icon" aria-hidden="true">💼</span><span class="sub-text"><strong>Trades, Services &amp; Professional Firms</strong><em>7 live sites</em></span></a>
+        <a href="/websites-for/real-estate" class="sub-link"><span class="sub-icon" aria-hidden="true">🔑</span><span class="sub-text"><strong>Real Estate &amp; Property</strong><em>5 live sites</em></span></a>
+        <a href="/websites-for/home-interiors" class="sub-link"><span class="sub-icon" aria-hidden="true">🛋️</span><span class="sub-text"><strong>Interiors, Makers &amp; Home Brands</strong><em>5 live sites</em></span></a>
+        <a href="/websites-for/coaches-nonprofits" class="sub-link"><span class="sub-icon" aria-hidden="true">🕊️</span><span class="sub-text"><strong>Coaches, Courses &amp; Causes</strong><em>4 live sites</em></span></a>
+      </div>
+    </div>
+    <div class="nav-item has-sub">
+      <a href="/portfolio" class="nav-link">Portfolio</a>
+      <button type="button" class="sub-toggle" aria-expanded="false" aria-label="Show Portfolio pages"><span aria-hidden="true"></span></button>
+      <div class="sub-menu">
+        <a href="/portfolio" class="sub-link"><span class="sub-icon" aria-hidden="true">📚</span><span class="sub-text"><strong>Portfolio</strong><em>70+ live sites on the spellbook shelves</em></span></a>
+        <a href="/case-studies" class="sub-link"><span class="sub-icon" aria-hidden="true">📜</span><span class="sub-text"><strong>Case Studies</strong><em>The stories behind private builds</em></span></a>
+      </div>
+    </div>
+    <a href="/blog/" class="nav-link">Blog</a>
+    <a href="/contact" class="nav-link">Contact</a>
+  </nav>
     <a href="/contact" class="btn btn-primary btn-small header-cta magnetic">Let's Talk</a>
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -527,6 +568,7 @@
         <p class="eyebrow">The Private Collection</p>
         <h2>The Restricted Section</h2>
         <p class="section-lede">Some of my favourite builds live behind logins, NDAs and client dashboards, so I can't link them here. The clients stay private, but the stories are yours for the asking.</p>
+        <a class="vault-read-all" href="/case-studies">Read every case file in full <span aria-hidden="true">→</span></a>
       </div>
       <div class="vault-cabinet" data-animate>
         <p class="vault-sign"><span aria-hidden="true">🗝️</span> Restricted Section <span class="vault-sign-sub">Break a seal to read the case file</span></p>
@@ -564,8 +606,8 @@
                 <li>Results that unlock at the right stage, plus a booking popup that turns finished assessments into sales calls</li>
               </ul>
               <div class="vault-ask">
-                <p>Want more details on this project, or have a similar one in mind?</p>
-                <a class="btn btn-gold" href="mailto:kalen.mayaa@gmail.com?subject=Private%20project%3A%20Risk%20Assessment%20Tool&amp;body=Hi%20Maya%2C%20I%27d%20love%20to%20hear%20more%20about%20the%20Risk%20Assessment%20Tool%20project.%20I%20have%20something%20similar%20in%20mind%3A">Email Me About It <span aria-hidden="true">→</span></a>
+                <p>Want the full story behind this build?</p>
+                <a class="btn btn-gold" href="/case-studies#risk-assessment">Read the Full Case File <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
@@ -602,8 +644,8 @@
                 <li>A plan to automate the firm's legal CRM, so new leads are routed to the right person and alerts go out right away</li>
               </ul>
               <div class="vault-ask">
-                <p>Want more details on this project, or have a similar one in mind?</p>
-                <a class="btn btn-gold" href="mailto:kalen.mayaa@gmail.com?subject=Private%20project%3A%20Law%20Firm%20Platform%20and%20SEO&amp;body=Hi%20Maya%2C%20I%27d%20love%20to%20hear%20more%20about%20the%20Law%20Firm%20Platform%20and%20SEO%20project.%20I%20have%20something%20similar%20in%20mind%3A">Email Me About It <span aria-hidden="true">→</span></a>
+                <p>Want the full story behind this build?</p>
+                <a class="btn btn-gold" href="/case-studies#law-firm">Read the Full Case File <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
@@ -634,8 +676,8 @@
               <p class="vault-label">What I built</p>
               <p>I built a custom tool that pulls local businesses from Google Maps by niche and city. It then visits each business website and finds its email address on its own.</p>
               <div class="vault-ask">
-                <p>Want more details on this project, or have a similar one in mind?</p>
-                <a class="btn btn-gold" href="mailto:kalen.mayaa@gmail.com?subject=Private%20project%3A%20Local%20Business%20Lead%20Finder&amp;body=Hi%20Maya%2C%20I%27d%20love%20to%20hear%20more%20about%20the%20Local%20Business%20Lead%20Finder%20project.%20I%20have%20something%20similar%20in%20mind%3A">Email Me About It <span aria-hidden="true">→</span></a>
+                <p>Want the full story behind this build?</p>
+                <a class="btn btn-gold" href="/case-studies#lead-finder">Read the Full Case File <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
@@ -670,8 +712,8 @@
                 <li>Hosting on a private Ubuntu server with secure access controls</li>
               </ul>
               <div class="vault-ask">
-                <p>Want more details on this project, or have a similar one in mind?</p>
-                <a class="btn btn-gold" href="mailto:kalen.mayaa@gmail.com?subject=Private%20project%3A%20AI%20Lead%20Generation%20System&amp;body=Hi%20Maya%2C%20I%27d%20love%20to%20hear%20more%20about%20the%20AI%20Lead%20Generation%20System%20project.%20I%20have%20something%20similar%20in%20mind%3A">Email Me About It <span aria-hidden="true">→</span></a>
+                <p>Want the full story behind this build?</p>
+                <a class="btn btn-gold" href="/case-studies#ai-lead-gen">Read the Full Case File <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
@@ -707,8 +749,8 @@
                 <li>One board that covers every home in the group</li>
               </ul>
               <div class="vault-ask">
-                <p>Want more details on this project, or have a similar one in mind?</p>
-                <a class="btn btn-gold" href="mailto:kalen.mayaa@gmail.com?subject=Private%20project%3A%20Care%20Home%20Enquiry%20Tracker&amp;body=Hi%20Maya%2C%20I%27d%20love%20to%20hear%20more%20about%20the%20Care%20Home%20Enquiry%20Tracker%20project.%20I%20have%20something%20similar%20in%20mind%3A">Email Me About It <span aria-hidden="true">→</span></a>
+                <p>Want the full story behind this build?</p>
+                <a class="btn btn-gold" href="/case-studies#care-home">Read the Full Case File <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
@@ -743,8 +785,8 @@
                 <li>Development of the platform's core features alongside the founding team</li>
               </ul>
               <div class="vault-ask">
-                <p>Want more details on this project, or have a similar one in mind?</p>
-                <a class="btn btn-gold" href="mailto:kalen.mayaa@gmail.com?subject=Private%20project%3A%20Creator%20and%20Brand%20Platform&amp;body=Hi%20Maya%2C%20I%27d%20love%20to%20hear%20more%20about%20the%20Creator%20and%20Brand%20Platform%20project.%20I%20have%20something%20similar%20in%20mind%3A">Email Me About It <span aria-hidden="true">→</span></a>
+                <p>Want the full story behind this build?</p>
+                <a class="btn btn-gold" href="/case-studies#creator-platform">Read the Full Case File <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
@@ -780,8 +822,8 @@
                 <li>Welcome emails that change based on how each person joined</li>
               </ul>
               <div class="vault-ask">
-                <p>Want more details on this project, or have a similar one in mind?</p>
-                <a class="btn btn-gold" href="mailto:kalen.mayaa@gmail.com?subject=Private%20project%3A%20Community%20App%20and%20Email%20System&amp;body=Hi%20Maya%2C%20I%27d%20love%20to%20hear%20more%20about%20the%20Community%20App%20and%20Email%20System%20project.%20I%20have%20something%20similar%20in%20mind%3A">Email Me About It <span aria-hidden="true">→</span></a>
+                <p>Want the full story behind this build?</p>
+                <a class="btn btn-gold" href="/case-studies#community-app">Read the Full Case File <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
@@ -817,8 +859,8 @@
                 <li>Tiered service packages that fit different budgets</li>
               </ul>
               <div class="vault-ask">
-                <p>Want more details on this project, or have a similar one in mind?</p>
-                <a class="btn btn-gold" href="mailto:kalen.mayaa@gmail.com?subject=Private%20project%3A%20Agency%20CRM%20and%20Funnel%20System&amp;body=Hi%20Maya%2C%20I%27d%20love%20to%20hear%20more%20about%20the%20Agency%20CRM%20and%20Funnel%20System%20project.%20I%20have%20something%20similar%20in%20mind%3A">Email Me About It <span aria-hidden="true">→</span></a>
+                <p>Want the full story behind this build?</p>
+                <a class="btn btn-gold" href="/case-studies#agency-crm">Read the Full Case File <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
@@ -849,8 +891,8 @@
               <p class="vault-label">What I built</p>
               <p>I built a custom bouquet builder on the florist's website. Customers choose the parts of their arrangement step by step before they order.</p>
               <div class="vault-ask">
-                <p>Want more details on this project, or have a similar one in mind?</p>
-                <a class="btn btn-gold" href="mailto:kalen.mayaa@gmail.com?subject=Private%20project%3A%20Custom%20Bouquet%20Builder&amp;body=Hi%20Maya%2C%20I%27d%20love%20to%20hear%20more%20about%20the%20Custom%20Bouquet%20Builder%20project.%20I%20have%20something%20similar%20in%20mind%3A">Email Me About It <span aria-hidden="true">→</span></a>
+                <p>Want the full story behind this build?</p>
+                <a class="btn btn-gold" href="/case-studies#bouquet-builder">Read the Full Case File <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
@@ -885,8 +927,8 @@
                 <li>Pages built and deployed with the help of AI tools, which made turnaround much faster</li>
               </ul>
               <div class="vault-ask">
-                <p>Want more details on this project, or have a similar one in mind?</p>
-                <a class="btn btn-gold" href="mailto:kalen.mayaa@gmail.com?subject=Private%20project%3A%20Quiz%20and%20Advertorial%20Funnels&amp;body=Hi%20Maya%2C%20I%27d%20love%20to%20hear%20more%20about%20the%20Quiz%20and%20Advertorial%20Funnels%20project.%20I%20have%20something%20similar%20in%20mind%3A">Email Me About It <span aria-hidden="true">→</span></a>
+                <p>Want the full story behind this build?</p>
+                <a class="btn btn-gold" href="/case-studies#quiz-funnels">Read the Full Case File <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
@@ -951,7 +993,11 @@
         <li><a href="/toolkit">Toolkit</a></li>
         <li><a href="/process">Process</a></li>
         <li><a href="/portfolio">Portfolio</a></li>
+        <li><a href="/case-studies">Case Studies</a></li>
+        <li><a href="/websites-for/">Industries</a></li>
         <li><a href="/blog/">Blog</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/free-audit">Free Audit</a></li>
         <li><a href="/contact">Contact</a></li>
       </ul>
     </nav>
