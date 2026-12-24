@@ -5102,3 +5102,24 @@ mark.oracle-hit { background: rgba(var(--sand-rgb), .6); color: inherit; border-
 .video-facade:hover img { opacity: 1; transform: scale(1.04); }
 .video-facade:hover .video-play, .video-facade:focus-visible .video-play { transform: scale(1.1); background: var(--gold); color: var(--white); }
 .video-facade:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+
+/* ---- Christmas: snow yard at the top of the footer (snow piles up, roll it
+   into snowballs and stack them into snowmen) ---- */
+.snow-yard { position: relative; z-index: 3; height: 170px; margin-top: -150px; margin-bottom: 18px; }
+.snow-yard-canvas {
+  display: block; width: 100%; height: 170px;
+  touch-action: pan-y; cursor: pointer;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.snow-yard-hint {
+  position: absolute; right: 24px; top: 34px; margin: 0; max-width: 300px; text-align: right;
+  font-family: 'Caveat', cursive; font-size: 1.25rem; line-height: 1.2; color: #fdf6e9 !important;
+  opacity: 0.9; pointer-events: none; transition: opacity 0.6s ease;
+}
+.snow-yard-hint.is-done { opacity: 0; }
+html:not(.xmas) .snow-yard { display: none; }
+@media (max-width: 560px) {
+  .snow-yard { margin-top: -120px; }
+  .snow-yard-hint { left: 20px; right: 20px; top: 8px; max-width: none; text-align: center; font-size: 1.15rem; color: #8a6a4b !important; }
+}
