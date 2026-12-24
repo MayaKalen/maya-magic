@@ -3354,19 +3354,48 @@ document.addEventListener('DOMContentLoaded', () => {
       balls.push(b);
       snow[i] = Math.max(0, snow[i] - 1.5);
     }
-    held = b; lastX = b.x; tx = b.x; ty = p.y; carried = false;
+    held = b; offX = p.x - b.x; offY = p.y - b.y; lastX = b.x; tx = b.x; ty = b.y; carried = false;
     try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
     yard.classList.add('is-playing');
     e.preventDefault();
   });
 
-  let tx = 0, ty = 0;
+  let tx = 0, ty = 0, offX = 0, offY = 0;
+  // move the held ball straight to the pointer (called on every pointer move
+  // and every frame, so it never trails behind)
+  const moveHeld = () => {
+    const nx = tx;
+    if (carried) {
+      held.y = Math.min(ty, restY(nx, held.r));
+      held.resting = false; held.vy = 0;
+    } else {
+      // roll along the ground, scooping up snow as it goes
+      const dx = nx - held.x;
+      held.spin += dx / held.r;
+      // scoop from every column rolled over since the last frame, so a
+      // slow frame never skips any snow
+      const lo = Math.min(held.x, nx), hi = Math.max(held.x, nx);
+      const i0 = Math.max(0, Math.floor((lo - held.r * 0.5) / BIN)), i1 = Math.min(cols - 1, Math.floor((hi + held.r * 0.5) / BIN));
+      const amt = dx ? Math.min(0.6, 0.04 + Math.abs(dx) * 0.05) : 0;
+      for (let i = i0; i <= i1; i++) {
+        const take = Math.min(snow[i], amt);
+        snow[i] -= take;
+        if (held.r < 34) held.r = Math.sqrt(held.r * held.r + take * 2.2);
+      }
+      held.y = restY(nx, held.r);
+      held.resting = true;
+    }
+    held.x = nx;
+  };
+
   canvas.addEventListener('pointermove', (e) => {
     if (!held) { canvas.style.cursor = ballAt(local(e)) ? 'grab' : ''; return; }
     const p = local(e);
-    tx = Math.max(held.r, Math.min(W - held.r, p.x));
-    ty = p.y;
+    // the ball stays exactly under the pointer, keeping the spot you grabbed it by
+    tx = Math.max(held.r, Math.min(W - held.r, p.x - offX));
+    ty = p.y - offY;
     carried = ty < restY(tx, held.r) - held.r - 14;
+    moveHeld();
   });
 
   const release = () => {
@@ -3489,30 +3518,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const ease = 1 - Math.exp(-dt * 20);
-    if (held) {
-      const nx = held.x + (tx - held.x) * ease;
-      if (carried) {
-        held.y += (Math.min(ty, restY(nx, held.r)) - held.y) * ease;
-        held.resting = false; held.vy = 0;
-      } else {
-        // roll along the ground, scooping up snow as it goes
-        const dx = nx - held.x;
-        held.spin += dx / held.r;
-        // scoop from every column rolled over since the last frame, so a
-        // slow frame never skips any snow
-        const lo = Math.min(held.x, nx), hi = Math.max(held.x, nx);
-        const i0 = Math.max(0, Math.floor((lo - held.r * 0.5) / BIN)), i1 = Math.min(cols - 1, Math.floor((hi + held.r * 0.5) / BIN));
-        const amt = Math.min(0.6, 0.04 + Math.abs(dx) * 0.05);
-        for (let i = i0; i <= i1; i++) {
-          const take = Math.min(snow[i], amt);
-          snow[i] -= take;
-          if (held.r < 34) held.r = Math.sqrt(held.r * held.r + take * 2.2);
-        }
-        held.y += (restY(nx, held.r) - held.y) * ease;
-        held.resting = true;
-      }
-      held.x = nx;
-    }
+    if (held) moveHeld();
     // loose balls settle onto the snow (or drop to it)
     balls.forEach((b) => {
       if (b.parent || b === held) return;
