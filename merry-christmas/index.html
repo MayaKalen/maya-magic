@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maya's Christmas House ✦</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A little Christmas journey from Maya Kalen: six gifts for your website hidden in the windows of her house, and a wish list for 2027.">
+<meta name="theme-color" content="#0d2219">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Santa left you something special ✦">
+<meta property="og:description" content="A little Christmas journey from Maya. Follow Santa to the house with six glowing windows.">
+<meta property="og:image" content="https://mayakalen.com/assets/merry-christmas-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&family=Caveat:wght@600;700&display=swap">
+<link rel="preload" as="image" href="/merry-christmas/scenes/branch.webp">
+<link rel="preload" as="image" href="/merry-christmas/scenes/forest.webp">
+<link rel="stylesheet" href="/merry-christmas/card.css">
+</head>
+<body class="is-locked">
+
+<!-- ============ the entrance ============ -->
+<div class="loader" id="loader">
+  <svg class="loader-mark" viewBox="0 0 120 120" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path class="draw" d="M60 10 L60 110 M17 35 L103 85 M17 85 L103 35"/>
+      <path class="draw" d="M50 18 L60 28 L70 18 M50 102 L60 92 L70 102 M19 48 L32 44 L29 31 M101 72 L88 76 L91 89 M19 72 L32 76 L29 89 M101 48 L88 44 L91 31"/>
+      <circle class="draw" cx="60" cy="60" r="9"/>
+    </g>
+  </svg>
+  <p class="loader-pre">Step into</p>
+  <h1 class="loader-title">Maya's<br><em>Christmas House</em></h1>
+  <p class="loader-for" id="loader-for" hidden>made for <span id="loader-name"></span></p>
+  <div class="loader-actions" id="loader-actions">
+    <button type="button" class="btn-enter" id="enter-music">Enter with music <span aria-hidden="true">♪</span></button>
+    <button type="button" class="btn-quiet" id="enter-quiet">Enter quietly</button>
+  </div>
+  <p class="loader-pct" id="loader-pct" aria-live="polite">0%</p>
+</div>
+
+<!-- ============ the cinematic stage ============ -->
+<div class="stage" id="stage" aria-hidden="true">
+  <div class="shot" data-shot="branch"><div class="frame"><img src="/merry-christmas/scenes/branch.webp" alt="" width="1536" height="864" decoding="async"></div></div>
+  <div class="shot" data-shot="forest"><div class="frame"><img src="/merry-christmas/scenes/forest.webp" alt="" width="1536" height="864" decoding="async"></div></div>
+  <div class="shot" data-shot="village"><div class="frame"><img src="/merry-christmas/scenes/village.webp" alt="" width="1536" height="864" decoding="async"></div></div>
+  <div class="shot shot-house" data-shot="house"><div class="frame"><img src="/merry-christmas/scenes/house.webp" alt="" width="1536" height="864" decoding="async"></div></div>
+  <div class="shot" data-shot="room"><div class="frame"><img src="/merry-christmas/scenes/room.webp" alt="" width="1536" height="864" decoding="async"></div></div>
+  <div class="vignette"></div>
+</div>
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+<!-- the house's six windows, on their own layer so they can be clicked -->
+<div class="hotspots" id="hotspots"></div>
+
+<!-- Santa, who flies with you the whole way -->
+<div class="santa-float" id="santa-float" aria-hidden="true">
+  <p class="santa-says" id="santa-says"></p>
+  <div class="santa-turn"><div class="sleigh-art"></div></div>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Maya Kalen home"><span class="brand-mark" aria-hidden="true">✦</span> Maya Kalen</a>
+  <span class="topbar-chapter" id="chapter-label" aria-hidden="true">Christmas Eve</span>
+  <div class="toggles">
+    <button type="button" class="tog" id="tog-music" aria-pressed="false"><span class="tog-icon" aria-hidden="true">♪</span><span class="tog-text">Music</span></button>
+    <button type="button" class="tog is-on" id="tog-snow" aria-pressed="true"><span class="tog-icon" aria-hidden="true">❄</span><span class="tog-text">Snow</span></button>
+  </div>
+</header>
+
+<div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
+
+<main>
+  <!-- 1. close among the branches -->
+  <section class="hero" id="hero" data-label="Christmas Eve">
+    <div class="hero-inner" id="hero-inner">
+      <p class="hero-pre">Maya wishes you a</p>
+      <h2 class="hero-title">Merry<br>Christmas</h2>
+      <p class="hero-for">and a happy new year<span id="hero-name"></span></p>
+      <p class="hero-hint">Scroll to see the magic <span class="mouse" aria-hidden="true"><span></span></span></p>
+    </div>
+  </section>
+
+  <!-- 2. over the valley -->
+  <section class="statement" id="greeting" data-label="A note from Maya">
+    <h2 class="big" data-reveal>Merry Christmas<span id="greet-name"></span>. This little journey is my way of saying thank you.</h2>
+  </section>
+
+  <section class="note" id="note" data-label="A note from Maya">
+    <div class="note-card">
+      <p class="note-dear" data-fade>Dear <span id="dear-name">friend</span>,</p>
+      <p data-fade>Whether we built something together this year or we're only just saying hello, thank you for being part of my little corner of the internet.</p>
+      <p data-fade>I hope your holidays are full of warm drinks, good people and a proper break. You've earned it.</p>
+      <p data-fade>And when you're back, I'd love to help 2027 be the year your website finally pulls its weight.</p>
+      <p class="note-sign" data-fade>With love and a sprinkle of stardust,<span>Maya</span></p>
+    </div>
+  </section>
+
+  <!-- 3. down the village street -->
+  <section class="statement statement-village" id="village" data-label="The village">
+    <div>
+      <p class="kicker" data-fade>Follow Santa down the street</p>
+      <h2 class="big" data-reveal>Six gifts for your website are waiting in the house at the end of the road.</h2>
+    </div>
+  </section>
+
+  <!-- 4. the house with six windows -->
+  <section class="house" id="house" data-label="Maya's house">
+    <div class="house-hud" id="house-hud">
+      <p class="kicker">Maya's house</p>
+      <h2 class="hud-title">Six windows, six gifts.<br><em>Tap a glowing window to open it.</em></h2>
+      <div class="hud-count"><span class="dots" id="dots"></span><span id="count-text">0 of 6 opened</span></div>
+    </div>
+  </section>
+
+  <!-- 5. the bonus -->
+  <section class="statement statement-bonus" id="bonus" data-label="One more gift">
+    <div>
+      <p class="kicker" data-fade>And one more, just for you</p>
+      <h2 class="big" data-reveal>A free website check-up. Send me your wish list and I'll reply with three quick wins for your site.</h2>
+    </div>
+  </section>
+
+  <!-- 6. by the fire: the wish list -->
+  <section class="wishes" id="wishes" data-label="Your wish list">
+    <div class="wishes-copy">
+      <p class="kicker" data-fade>Dear Maya…</p>
+      <h2 class="big big-sm" data-reveal>Write your 2027 website wish list.</h2>
+      <p class="wishes-lede" data-fade>Tick what you'd love for your website next year. I read every single one and write back with ideas. No strings attached.</p>
+      <p class="reply-nudge" data-fade>Got this from me by email or message? <strong>Just hit reply and tell me your #1 wish.</strong> That works too.</p>
+    </div>
+
+    <div class="letter-wrap">
+      <form class="letter" id="wish-form" action="https://formspree.io/f/xoevwvza" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="A 2027 website wish list 🎄">
+        <input type="hidden" name="request" value="Christmas wish list">
+        <p class="letter-open">Dear Maya, in 2027 I wish my website would…</p>
+        <div class="wish-list">
+          <label class="wish"><input type="checkbox" name="wish" value="Bring in more leads and enquiries"><span>bring in more leads and enquiries</span></label>
+          <label class="wish"><input type="checkbox" name="wish" value="Show up on Google and in AI answers"><span>show up on Google and in AI answers</span></label>
+          <label class="wish"><input type="checkbox" name="wish" value="Get a fresh new look"><span>get a fresh new look</span></label>
+          <label class="wish"><input type="checkbox" name="wish" value="Sell more online"><span>sell more online</span></label>
+          <label class="wish"><input type="checkbox" name="wish" value="Save me time on admin"><span>save me time on admin</span></label>
+          <label class="wish"><input type="checkbox" name="wish" value="Answer customers while I sleep"><span>answer customers while I sleep</span></label>
+          <label class="wish wish-other"><input type="checkbox" name="wish" value="Something else" id="wish-other-box"><span>something else:</span><input type="text" name="other_wish" id="wish-other" placeholder="tell me!" aria-label="Your other wish"></label>
+        </div>
+        <div class="letter-fields">
+          <label>My name <input type="text" name="name" id="wish-name" autocomplete="given-name" placeholder="First name is fine"></label>
+          <label>My email <input type="email" name="email" id="wish-email" autocomplete="email" placeholder="So I can write back" required></label>
+          <label>My website <input type="text" name="website" inputmode="url" placeholder="If you have one"></label>
+        </div>
+        <p class="letter-sign">Love, <span id="sign-name">me</span> ✦</p>
+        <button type="submit" class="btn-send" id="wish-send">Send my wish list <span class="btn-circle" aria-hidden="true">→</span></button>
+        <p class="form-error" id="wish-error" role="alert" hidden></p>
+      </form>
+
+      <div class="sent" id="wish-sent" hidden>
+        <div class="envelope" aria-hidden="true"><span class="env-flap"></span><span class="env-heart">♥</span></div>
+        <p class="sent-title">Your wish is on its way! ✦</p>
+        <p>I'll write back personally in the new year. Until then, enjoy every cosy minute.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="card-footer">
+    <p class="merry">Merry everything ✦</p>
+    <p>From <a href="/">Maya Kalen</a>, web developer &amp; designer</p>
+  </footer>
+</main>
+
+<!-- ============ a window, opened ============ -->
+<div class="gift" id="gift" role="dialog" aria-modal="true" aria-labelledby="gift-title" hidden>
+  <div class="gift-card" id="gift-card">
+    <button type="button" class="gift-close" id="gift-close" aria-label="Back to the house">×</button>
+    <div class="gift-stage">
+      <div class="present3d" id="present"><span class="p-glow"></span><span class="p-item" id="gift-item"></span><span class="p-box"><span class="p-rib"></span></span><span class="p-lid"></span><span class="p-bow"></span></div>
+    </div>
+    <div class="gift-text">
+      <p class="gift-num" id="gift-num"></p>
+      <p class="gift-label" id="gift-label"></p>
+      <h3 class="gift-title" id="gift-title"></h3>
+      <p class="gift-desc" id="gift-desc"></p>
+      <div class="gift-nav">
+        <button type="button" class="gift-btn" id="gift-prev">← Previous</button>
+        <button type="button" class="gift-btn gift-btn-main" id="gift-next">Next window →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/merry-christmas/card.js"></script>
+</body>
+</html>
