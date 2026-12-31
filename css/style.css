@@ -1,7 +1,7 @@
 /* ==========================================================================
    Maya Kalen — Maya Magic Portfolio
    Bright, cream + forest green + gold, built entirely from scratch: a
-   floating pill header, a tilting spell-card hero, a constellation stat
+   floating pill header, an illustrated hero, a constellation stat
    trio, a bento service grid with hand-drawn charm icons, an accordion
    ingredients list, a spellcasting path, a bookcase portfolio, and
    a single invitation-card contact block. Icons are custom line-art, not
@@ -406,7 +406,7 @@ section { padding: 88px 0; position: relative; overflow: hidden; }
 .container { position: relative; z-index: 1; }
 
 /* ==========================================================================
-   Hero — a scattered "spell card" collage that tilts toward the cursor
+   Hero: intro copy beside the magical desk illustration
    ========================================================================== */
 .hero { padding-top: 56px; padding-bottom: 70px; }
 
@@ -459,91 +459,111 @@ section { padding: 88px 0; position: relative; overflow: hidden; }
 
 .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
 
-/* ---- card collage: four skill cards orbiting a glowing, pulsing magic
-   core inside two slowly-spinning halo rings, each card gently bobbing
-   on its own rhythm and the whole scene tilting toward the cursor ---- */
-.collage { position: relative; width: 100%; max-width: 420px; margin: 0 auto; perspective: 1000px; }
+/* ---- hero illustration: Maya at her magical desk. Browser windows float
+   around her, and every object casts its own little spell when tapped.
+   --p1 to --p4 are the brand colours the design spell swaps ---- */
+.magic-desk { min-width: 0; width: 100%; max-width: 560px; margin: 0 auto; }
+.magic-desk-svg { --p1: #cc704b; --p2: #e8c07d; --p3: #6f8f5c; --p4: #f9e6d4; display: block; width: 100%; height: auto; overflow: visible; touch-action: manipulation; }
+.magic-desk[data-look="1"] .magic-desk-svg { --p1: #6f8f5c; --p2: #e8c07d; --p3: #cc704b; --p4: #e3ecd9; }
+.magic-desk[data-look="2"] .magic-desk-svg { --p1: #a78a5a; --p2: #e8bfae; --p3: #935136; --p4: #f7ead0; }
+.magic-desk[data-look="3"] .magic-desk-svg { --p1: #935136; --p2: #9fc088; --p3: #a78a5a; --p4: #f6e0d5; }
+.magic-desk-svg .p1 { fill: var(--p1); } .magic-desk-svg .p2 { fill: var(--p2); } .magic-desk-svg .p3 { fill: var(--p3); } .magic-desk-svg .p4 { fill: var(--p4); }
+.magic-desk-svg .s1 { stroke: var(--p1); }
+.magic-desk-svg .robe-arm { stroke: color-mix(in srgb, var(--p1) 88%, #3b1c0c); }
+.magic-desk-svg .ln { stroke: #614124; stroke-width: 4; stroke-linecap: round; }
+.magic-desk-svg .ln.big { stroke-width: 6; }
+.magic-desk-svg .ln.soft { stroke: #d9c4a0; stroke-width: 3.5; }
+.magic-desk-svg .p1, .magic-desk-svg .p2, .magic-desk-svg .p3, .magic-desk-svg .p4, .magic-desk-svg .s1, .magic-desk-svg .robe-arm, .sky-1, .sky-2, .moon-1, .moon-2, .hill-1, .hill-2, .hill-3 { transition: fill 0.7s ease, stroke 0.7s ease; }
+/* day, and the night the moon switches on */
+.sky-1 { fill: #d4e2c9; } .sky-2 { fill: #c4d8b6; } .moon-1 { fill: #f1d9b1; } .moon-2 { fill: #f9e8c8; } .moon-spots { fill: transparent; transition: fill 0.7s ease; }
+.hill-1 { fill: #b0cc9b; } .hill-2 { fill: #9fc088; } .hill-3 { fill: #86a970; }
+.is-night .sky-1 { fill: #7a5a3a; } .is-night .sky-2 { fill: #4a3019; } .is-night .moon-1 { fill: #8f673f; } .is-night .moon-2 { fill: #f1d9b1; } .is-night .moon-spots { fill: #dcb98a; }
+.is-night .hill-1 { fill: #6f8f5c; } .is-night .hill-2 { fill: #5c794b; } .is-night .hill-3 { fill: #465e39; }
+.md-layer { transition: transform 0.35s ease-out; }
+.md-look { transition: transform 0.18s ease-out; }
+.md-hot { cursor: pointer; outline: none; }
+.md-hot:focus-visible { filter: drop-shadow(0 0 5px var(--gold)); }
+@media (hover: hover) { .md-hot:not(.md-moon):hover { filter: drop-shadow(0 6px 9px rgba(97, 65, 36, 0.35)) brightness(1.04); } }
+.md-float { animation: mdFloat 6s ease-in-out infinite; }
+.md-f2 { animation-duration: 7.4s; animation-delay: -2s; }
+.md-f3 { animation-duration: 6.8s; animation-delay: -4s; }
+@keyframes mdFloat { 50% { transform: translateY(-9px); } }
+.md-scroll { animation: mdScroll var(--t) ease-in-out infinite alternate; }
+@keyframes mdScroll { 0%, 8% { transform: none; } 92%, 100% { transform: translateY(var(--by)); } }
+.md-layer:hover .md-float { animation-play-state: paused; }
+/* the spells: a class on .magic-desk plays each one */
+.md-page > g, .md-peak { transform-box: fill-box; transform-origin: center; }
+.cast-web .md-scroll { animation: none; }
+.cast-web .md-page > g { animation: mdBuild 0.55s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes mdBuild { from { opacity: 0; transform: translateY(14px) scale(0.7); } }
+.cast-design .md-pen { stroke-dasharray: 100; animation: mdDraw 1.6s ease-in-out both; }
+.cast-design .md-cursor { animation: mdCursor 1.6s ease-in-out both; }
+@keyframes mdCursor { 0% { transform: translate(-62px, 2px); } 50% { transform: translate(-30px, -42px); } 100% { transform: none; } }
+.cast-seo .md-line { stroke-dasharray: 100; animation: mdDraw 1.7s ease-in-out both; }
+.cast-seo .md-typing { stroke-dasharray: 100; animation: mdDraw 0.9s steps(9) both; }
+.cast-seo .md-area { animation: mdFade 0.8s ease 1.2s both; }
+.cast-seo .md-peak { animation: mdPop 0.6s cubic-bezier(.34,1.8,.64,1) 1.5s both; }
+@keyframes mdDraw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes mdFade { from { opacity: 0; } }
+@keyframes mdPop { from { transform: scale(0); } }
+.md-node > circle:first-child { transition: fill 0.25s ease, stroke 0.25s ease; }
+.md-node.is-lit > circle:first-child { fill: #fff0c4; stroke: #cc704b; stroke-width: 3.5; }
+.is-casting .md-wand-arm { animation: mdFlick 0.6s ease-in-out; }
+@keyframes mdFlick { 0%, 100% { transform: none; } 35% { transform: rotate(-12deg); } 65% { transform: rotate(9deg); } }
+.md-wisp { transform-box: fill-box; transform-origin: 50% 100%; }
+.md-wisp.is-happy { animation: mdHop 0.7s ease; }
+@keyframes mdHop { 0%, 100% { transform: none; } 20% { transform: scale(1.08, 0.86); } 50% { transform: translateY(-16px) scale(0.96, 1.06); } 80% { transform: scale(1.06, 0.92); } }
+.md-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: mdFlame 1.3s ease-in-out infinite; }
+@keyframes mdFlame { 50% { transform: scale(0.86, 1.14) skewX(4deg); } }
+.md-flow { animation: mdFlow 1.6s linear infinite; }
+@keyframes mdFlow { to { stroke-dashoffset: -22; } }
+.md-maya { animation: mdBreathe 5s ease-in-out infinite; }
+@keyframes mdBreathe { 50% { transform: translateY(-2.5px); } }
+.md-wand-arm { transform-origin: 346px 326px; animation: mdWand 4.2s ease-in-out infinite; }
+@keyframes mdWand { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(3deg); } }
+.md-gear, .md-pulse, .md-eyes, .md-tail { transform-box: fill-box; transform-origin: center; }
+.md-gear { animation: mdSpin 12s linear infinite; }
+@keyframes mdSpin { to { transform: rotate(360deg); } }
+.md-pulse { animation: mdPulse 2.6s ease-in-out infinite; }
+@keyframes mdPulse { 50% { transform: scale(1.18); } }
+.md-eyes { animation: mdBlink 5.2s infinite; }
+@keyframes mdBlink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.1); } }
+.md-tail { transform-origin: 0 100%; animation: mdTail 3.4s ease-in-out infinite; }
+@keyframes mdTail { 50% { transform: rotate(10deg); } }
+.md-stars > * { animation: mdTwinkle 3.2s ease-in-out infinite; }
+.md-stars > :nth-child(even) { animation-delay: -1.6s; }
+@keyframes mdTwinkle { 50% { opacity: 0.35; } }
+.md-bubble { animation: mdBubble 2.8s ease-in infinite; }
+.md-b2 { animation-delay: -1.4s; }
+@keyframes mdBubble { 0% { transform: none; opacity: 1; } 100% { transform: translateY(-30px); opacity: 0; } }
+.md-spells { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.md-spells button { padding: 8px 15px; border: 2px solid var(--parchment); border-radius: 999px; background: var(--cream-soft); color: var(--ink); font: 700 0.84rem/1.2 var(--font-body, inherit); cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+.md-spells button:hover { border-color: var(--gold); transform: translateY(-2px); }
+.md-spells button[aria-pressed="true"] { background: var(--night); border-color: var(--night); color: var(--on-night); }
+.md-spells button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.md-caption { margin: 10px 0 0; min-height: 1.5em; text-align: center; font-family: var(--font-script); font-size: 1.35rem; line-height: 1.2; color: var(--gold-dark); }
+/* the drawer, and Webster who lives in it */
+.md-front { transform-box: fill-box; transform-origin: 50% 0; transition: transform 0.35s cubic-bezier(.34,1.4,.64,1); }
+.md-drawer.is-open .md-front { transform: translateY(20px) scale(1.07); }
+.md-peek { opacity: 0; }
+.md-drawer.is-open .md-peek { animation: mdPeek 0.75s ease 0.3s both; }
+@keyframes mdPeek { 0%, 40%, 52% { opacity: 0; } 20%, 46%, 60%, 100% { opacity: 1; } }
+.md-drawer--rattle:not(.is-open) .md-front { animation: mdRattle 9s linear 3s infinite; }
+@keyframes mdRattle { 0%, 93%, 100% { transform: none; } 94%, 96%, 98% { transform: translate(-2px, 1px) rotate(-0.6deg); } 95%, 97%, 99% { transform: translate(2px, 0) rotate(0.6deg); } }
+.webster { position: fixed; left: 50%; top: 46%; z-index: 1300; width: min(88vw, 88vh, 760px); aspect-ratio: 1; margin: 0; translate: -50% -50%; pointer-events: none; filter: drop-shadow(0 26px 30px rgba(20, 10, 4, 0.5)); }
+.webster svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.webster-legs path { fill: none; stroke: #20130a; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.webster-legs g { transform-origin: 200px 205px; animation: websterLegs 0.16s ease-in-out infinite alternate; }
+.webster-legs g:nth-child(2) { animation-direction: alternate-reverse; }
+@keyframes websterLegs { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 
-.collage-halo {
-  position: absolute;
-  inset: -9%;
-  border-radius: 50%;
-  border: 2px dashed var(--gold-soft);
-  z-index: 0;
-  pointer-events: none;
-  animation: haloSpin 28s linear infinite;
-}
-.collage-halo.inner { inset: -3%; border-color: var(--green-soft); animation-duration: 20s; animation-direction: reverse; }
-@keyframes haloSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .collage-halo { animation: none; } }
-
-.collage-lines { position: absolute; inset: 6%; z-index: 0; pointer-events: none; }
-.collage-lines svg { width: 100%; height: 100%; }
-
-.collage-core {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 78px; height: 78px;
-  border-radius: 50%;
-  background: var(--night);
-  color: var(--sand);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.9rem;
-  border: 4px solid var(--cream-soft);
-  box-shadow: var(--shadow-md);
-  z-index: 5;
-  animation: coreGlowPulse 3s ease-in-out infinite;
-}
-@keyframes coreGlowPulse {
-  0%, 100% { box-shadow: var(--shadow-md), 0 0 0 0 rgba(var(--gold-rgb), 0.4); }
-  50% { box-shadow: var(--shadow-md), 0 0 0 14px rgba(var(--gold-rgb), 0); }
-}
-@media (prefers-reduced-motion: reduce) { .collage-core { animation: none; } }
-
-.collage-grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-  transition: transform 0.2s ease-out;
-  transform-style: preserve-3d;
-}
-
-.spell-card-float { animation: cardFloat 4.6s ease-in-out infinite; }
-.collage-grid > .spell-card-float:nth-child(1) { animation-delay: 0s; }
-.collage-grid > .spell-card-float:nth-child(2) { animation-delay: 0.35s; }
-.collage-grid > .spell-card-float:nth-child(3) { animation-delay: 0.7s; }
-.collage-grid > .spell-card-float:nth-child(4) { animation-delay: 1.05s; }
-@keyframes cardFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
-@media (prefers-reduced-motion: reduce) { .spell-card-float { animation: none; } }
-
-.spell-card {
-  background: var(--white);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  padding: 20px;
-  transition: transform 0.25s cubic-bezier(.22,1,.36,1), box-shadow 0.25s ease;
-}
-.spell-card:hover { transform: translateY(-6px) scale(1.06) rotate(-2deg); box-shadow: var(--shadow-md); }
-.spell-card-float:nth-child(1) .spell-card { background: var(--green-soft); }
-.spell-card-float:nth-child(3) .spell-card { background: var(--gold-soft); }
-
-.spell-card .card-icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.65); margin-bottom: 10px; color: var(--ink); }
-.spell-card h3 { font-size: 0.98rem; margin-bottom: 2px; }
-.spell-card p { font-size: 0.78rem; margin: 0; color: var(--ink-soft); }
+.magic-desk-svg.is-asleep * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .magic-desk-svg, .magic-desk-svg * { animation: none !important; } }
 
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .collage { max-width: 380px; }
 }
 @media (max-width: 480px) {
-  .collage-grid { gap: 14px; }
-  .spell-card { padding: 14px; }
-  .collage-core { width: 60px; height: 60px; font-size: 1.5rem; }
   .charm-row { gap: 16px; }
 }
 
@@ -3958,29 +3978,6 @@ html.spooky {
 }
 @keyframes baubleSwing { from { rotate: -7deg; } to { rotate: 7deg; } }
 
-/* the spell cards wear little caps of snow */
-.xmas .spell-card::before {
-  content: "";
-  position: absolute;
-  top: -6px;
-  left: 6px;
-  right: 6px;
-  height: 18px;
-  background:
-    linear-gradient(#fff, #fff) 0 0 / 100% 9px no-repeat,
-    radial-gradient(circle at 9% 9px, #fff 5px, transparent 5.5px),
-    radial-gradient(circle at 24% 9px, #fff 7px, transparent 7.5px),
-    radial-gradient(circle at 37% 9px, #fff 3.5px, transparent 4px),
-    radial-gradient(circle at 55% 9px, #fff 6px, transparent 6.5px),
-    radial-gradient(circle at 72% 9px, #fff 4px, transparent 4.5px),
-    radial-gradient(circle at 88% 9px, #fff 6.5px, transparent 7px);
-  border-radius: 10px 10px 0 0;
-  filter: drop-shadow(0 2px 2px rgba(97, 65, 36, 0.12));
-  pointer-events: none;
-}
-/* the halo rings around the collage become strings of fairy lights */
-.xmas .collage-halo { border: 4px dotted #cc704b; }
-.xmas .collage-halo.inner { border-color: #9fc088; }
 @media (max-width: 640px) {
   .hero-garland { height: 64px; }
   .hero-garland svg { height: 40px; }
@@ -4108,22 +4105,6 @@ html.spooky {
    ========================================================================== */
 .xmas-deco, .xmas-bow, .xmas-sleigh { display: none; }
 
-/* hero spell cards are wrapped like presents: a ribbon, a bow, stitched edges */
-.xmas .spell-card {
-  position: relative;
-  outline: 2px dashed rgba(255, 255, 255, 0.85);
-  outline-offset: -8px;
-  background-image:
-    linear-gradient(90deg, transparent calc(100% - 40px), var(--ribbon, #b5384a) calc(100% - 40px), var(--ribbon, #b5384a) calc(100% - 28px), transparent calc(100% - 28px)),
-    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.55) 1.5px, transparent 2px),
-    radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.45) 1.5px, transparent 2px);
-  background-size: 100% 100%, 22px 22px, 22px 22px;
-  padding-right: 48px;
-}
-.spell-card-float:nth-child(1) .spell-card { --ribbon: #cc704b; }
-.spell-card-float:nth-child(2) .spell-card { --ribbon: #b5384a; }
-.spell-card-float:nth-child(3) .spell-card { --ribbon: #6f8f5c; }
-.spell-card-float:nth-child(4) .spell-card { --ribbon: #c99b52; }
 .xmas .xmas-bow {
   display: block;
   position: absolute;
@@ -4138,7 +4119,6 @@ html.spooky {
   transform-origin: 50% 70%;
   transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
 }
-.xmas .spell-card:hover .xmas-bow { transform: rotate(-10deg) scale(1.15); }
 .xmas-bow svg { width: 100%; height: 100%; overflow: visible; }
 
 /* a sprig of holly tucked into the corner of cards around the site */
@@ -5123,3 +5103,56 @@ html:not(.xmas) .snow-yard { display: none; }
   .snow-yard { margin-top: -120px; }
   .snow-yard-hint { left: 20px; right: 20px; top: 8px; max-width: none; text-align: center; font-size: 1.15rem; color: #8a6a4b !important; }
 }
+
+/* ==========================================================================
+   New Year mode: the .nye class sits on top of .xmas (snow, fairy lights and
+   the snow yard stay), from Dec 26 through Jan 15
+   ========================================================================== */
+.nye-fireworks { position: fixed; inset: 0; z-index: 139; width: 100%; height: 100%; pointer-events: none; }
+html:not(.xmas) .nye-fireworks { display: none; }
+.nye .xmas-toggle { border-color: var(--gold); }
+.nye .xmas-banner { background: linear-gradient(90deg, #2a1a0d, #5c3b20 50%, #2a1a0d); }
+.nye .xmas-banner strong { font-variant-numeric: tabular-nums; }
+.nye .hero-garland .bauble { border-radius: 0; box-shadow: none; clip-path: polygon(50% 0, 62% 34%, 98% 35%, 69% 57%, 79% 91%, 50% 71%, 21% 91%, 31% 57%, 2% 35%, 38% 34%); scale: 1.15; top: 36px; background: var(--c); }
+@media (max-width: 640px) { .nye .hero-garland .bauble { top: 24px; } }
+.xmas.nye h1 .accent, .xmas.nye h2 .accent {
+  background: linear-gradient(90deg, #c99b52, #f3d79c 25%, #cc704b 50%, #f3d79c 75%, #c99b52) left 92% / 200% 5px no-repeat;
+  animation: nyeShimmer 5s ease-in-out infinite alternate;
+}
+@keyframes nyeShimmer { to { background-position: right 92%; } }
+.xmas.nye .eyebrow::before { content: "✦ "; color: var(--gold); }
+.xmas.nye .shelf::after { content: "🎊"; }
+.xmas.nye .shelf:nth-child(3n+2)::after { content: "🥂"; }
+.xmas.nye .shelf:nth-child(3n)::after { content: "🎉"; }
+/* party hats for Wisp and Maya */
+.xmas.nye .wisp::before {
+  top: -27px; width: 34px; height: 38px; translate: -46% 0; rotate: 8deg;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 42'%3E%3Cpath d='M18 7L31 37H5z' fill='%23b5384a' stroke='%23b5384a' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M14 19l9 3M10 28l16 5' stroke='%23e8c07d' stroke-width='3.4' stroke-linecap='round'/%3E%3Cellipse cx='18' cy='37' rx='15' ry='3.6' fill='%23fdf6e9'/%3E%3Ccircle cx='18' cy='6' r='5' fill='%23e8c07d'/%3E%3C/svg%3E");
+}
+.maya-party-hat { display: none; }
+.xmas.nye .maya-party-hat { display: inline; }
+.xmas.nye .maya-santa-hat { display: none; }
+/* the first gift of the year, bouncing its lid */
+.gift-lid { transform-origin: 85px 58px; animation: giftLid 3.4s ease-in-out infinite; }
+.gift-sparks { animation: giftSparks 3.4s ease-in-out infinite; }
+@keyframes giftLid { 0%, 62%, 100% { transform: none; } 72% { transform: translateY(-7px) rotate(9deg); } 82% { transform: translateY(1px); } 88% { transform: translateY(-2px) rotate(2deg); } }
+@keyframes giftSparks { 0%, 64%, 96%, 100% { opacity: 0; } 74%, 86% { opacity: 1; } }
+.nye-gift .santa-bubble { border-color: var(--gold); }
+@media (prefers-reduced-motion: reduce) {
+  .gift-lid, .gift-sparks, .xmas.nye h1 .accent, .xmas.nye h2 .accent { animation: none; }
+}
+
+/* one floating thing at a time: the present already invites an email, so the
+   Email Me button waits until New Year mode is over or switched off */
+.xmas.nye .email-fab { display: none; }
+.nye .xmas-santa { bottom: 24px; }
+@media (max-width: 640px) { .nye .xmas-santa { bottom: 16px; } }
+/* room for Wisp and the present beside the last footer line */
+@media (max-width: 1320px) { .xmas .site-footer .footer-bottom { padding-bottom: 116px; } }
+/* the season switch lives in the footer, not over the page */
+.footer-signoff .xmas-toggle { position: static; display: inline-flex; align-items: center; gap: 8px; width: auto; height: auto; margin: 0; padding: 7px 14px; border: 1.5px solid rgba(255, 248, 234, 0.3); border-radius: 999px; background: transparent; box-shadow: none; animation: none; color: var(--on-night); font: 700 0.82rem/1.2 var(--font-body); }
+.footer-signoff .xmas-toggle:hover { transform: none; border-color: var(--sand); color: var(--sand); }
+.footer-signoff .xmas-toggle[aria-pressed="false"] { filter: none; opacity: 0.85; }
+.footer-signoff { position: relative; }
+@media (min-width: 861px) { .footer-signoff .xmas-toggle { position: absolute; left: auto; right: 24px; bottom: 22px; } }
+@media (max-width: 860px) { .footer-signoff .xmas-toggle { display: flex; margin: 4px auto 18px; } }

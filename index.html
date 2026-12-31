@@ -161,46 +161,142 @@
       </div>
     </div>
 
-    <div class="collage" id="collage" data-animate>
-      <div class="collage-halo" aria-hidden="true"></div>
-      <div class="collage-halo inner" aria-hidden="true"></div>
-      <div class="collage-lines" aria-hidden="true">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path d="M8,8 L92,92 M92,8 L8,92" stroke="var(--gold-soft)" stroke-width="0.6" stroke-dasharray="1.5 4"/>
-        </svg>
-      </div>
-      <span class="collage-core" aria-hidden="true">🪄</span>
+    <div class="magic-desk" data-animate>
+      <svg class="magic-desk-svg" viewBox="0 0 560 520" role="group" aria-label="An illustration of Maya at her magical desk, casting spells that build websites, logos, search rankings and automations">
+        <defs>
+          <clipPath id="md-w1"><path d="M0 22h170v162a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12Z"/></clipPath>
+          <clipPath id="md-w2"><path d="M0 20h160v112a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12Z"/></clipPath>
+          <clipPath id="md-w3"><rect x="5" y="5" width="64" height="124" rx="8"/></clipPath>
+          <radialGradient id="md-glow"><stop offset="0" stop-color="#fff3d2" stop-opacity=".95"/><stop offset="1" stop-color="#fff3d2" stop-opacity="0"/></radialGradient>
+        </defs>
 
-      <div class="collage-grid" id="collage-grid">
-        <div class="spell-card-float">
-          <div class="spell-card sparkle-host">
-            <span class="card-icon" aria-hidden="true"><svg class="icon"><use href="#icon-compass"/></svg></span>
-            <h3>Web Development</h3>
-            <p>WordPress, Shopify &amp; more</p>
-          </div>
-        </div>
-        <div class="spell-card-float">
-          <div class="spell-card sparkle-host">
-            <span class="card-icon" aria-hidden="true"><svg class="icon"><use href="#icon-brush"/></svg></span>
-            <h3>Graphic Design</h3>
-            <p>Logos, banners &amp; brand kits</p>
-          </div>
-        </div>
-        <div class="spell-card-float">
-          <div class="spell-card sparkle-host">
-            <span class="card-icon" aria-hidden="true"><svg class="icon"><use href="#icon-telescope"/></svg></span>
-            <h3>SEO</h3>
-            <p>Ranking that actually shows</p>
-          </div>
-        </div>
-        <div class="spell-card-float">
-          <div class="spell-card sparkle-host">
-            <span class="card-icon" aria-hidden="true"><svg class="icon"><use href="#icon-spark-gear"/></svg></span>
-            <h3>Automations</h3>
-            <p>Zapier, Make.com &amp; n8n</p>
-          </div>
-        </div>
+        <!-- arched window with a big moon and stars -->
+        <path d="M78 446V212C78 96 168 14 280 14s202 82 202 198v234Z" class="sky-1"/>
+        <path d="M94 446V212C94 105 177 30 280 30s186 75 186 182v234Z" class="sky-2"/>
+        <g class="md-layer" data-depth="-6"><g class="md-hot md-moon" data-play="moon" role="button" tabindex="0" aria-label="Switch the scene between day and night"><circle cx="280" cy="196" r="128" class="moon-1"/><circle cx="280" cy="196" r="106" class="moon-2"/><g class="moon-spots" opacity=".5"><circle cx="196" cy="160" r="9"/><circle cx="368" cy="240" r="13"/><circle cx="356" cy="130" r="7"/><circle cx="206" cy="246" r="6"/></g></g></g>
+        <path d="M94 384c52-44 96-20 130-26s88-40 128-14 74 6 114-4v106H94Z" class="hill-1"/>
+        <g class="hill-3"><path d="M132 392l14-34 14 34ZM158 396l11-27 11 27ZM398 390l14-36 14 36ZM380 394l10-24 10 24Z"/></g>
+        <path d="M94 446v-64c40-26 80-20 112 4 50-34 96-30 134-2 40-26 84-24 126 0v62Z" class="hill-2"/>
+        <g class="md-stars" fill="#fff"><path d="M128 330l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.500Z"/><path d="M196 72l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><path d="M372 330l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.500Z"/><circle cx="238" cy="50" r="2.5"/><circle cx="330" cy="46" r="2.5"/><circle cx="440" cy="222" r="2.5"/><circle cx="196" cy="318" r="2.5"/></g>
+
+        <!-- the automation spell: from the wand, over Maya, into the big window -->
+        <path class="md-flow" id="md-flow" d="M424 226C366 214 392 96 346 62S240 14 196 44s-30 44-60 62" fill="none" stroke="#cc704b" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/>
+
+        <!-- Maya -->
+        <g class="md-maya">
+          <path d="M194 440c-6-70 14-142 58-154h56c44 12 64 84 58 154Z" class="p1"/><path d="M226 440c-4-60 2-104 22-130M334 440c4-60-2-104-22-130" stroke="#000" stroke-opacity=".1" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M252 286l28 44 28-44-28-12Z" fill="#fdf6e9"/>
+          <g transform="translate(198 118) scale(.82)">
+            <path class="maya-hair" d="M100 34c-40 0-62 30-62 68 0 34 6 62 16 82h20c-10-24-14-46-11-70 4 8 10 14 18 17-4-16-2-32 6-42 6 12 18 20 31 22-6-14-4-30 6-40 8 12 22 19 36 20-4 16-2 34 6 50h20c10-20 16-48 16-82 0-38-22-68-62-68Z" fill="#614124"/>
+            <rect x="86" y="160" width="28" height="34" rx="12" fill="#dcae67"/>
+            <circle cx="100" cy="116" r="54" fill="#e8c07d"/>
+            <path class="maya-hair" d="M50 100c6-30 24-48 50-48s44 18 50 48c-14-10-32-16-50-16s-36 6-50 16Z" fill="#614124"/>
+            <path d="M66 72c10-8 22-11 34-11" stroke="#8a6038" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+            <circle cx="72" cy="130" r="7" fill="#cc704b" opacity=".32"/><circle cx="128" cy="130" r="7" fill="#cc704b" opacity=".32"/>
+            <g class="md-look"><g class="md-eyes"><circle cx="82" cy="118" r="5.5" fill="#614124"/><circle cx="118" cy="118" r="5.5" fill="#614124"/></g></g>
+            <path d="M73 108c4-4 10-5 15-3M112 105c5-2 11 0 15 3" stroke="#614124" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path class="md-mouth" d="M85 138c6 7 24 7 30 0" stroke="#614124" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <g class="maya-witch-hat" transform="translate(100 40) rotate(-8)"><ellipse cx="0" cy="2" rx="64" ry="11" fill="#3b2613" stroke="#e8c07d" stroke-width="2"/><path d="M-34 0C-26-28-14-58 4-82c4 9 14 13 26 10-16 12-6 44 4 72Z" fill="#3b2613" stroke="#e8c07d" stroke-width="2" stroke-linejoin="round"/><path d="M-31.5-14h63l2.6 10h-68.200Z" fill="#cc704b"/><path d="M2-17.500l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2Z" fill="#e8c07d"/><circle cx="30" cy="-73" r="3.2" fill="#e8c07d"/></g>
+            <g class="maya-party-hat" transform="translate(100 36) rotate(-8)"><path d="M-36 2L4-86L40 2Z" fill="#b5384a" stroke="#b5384a" stroke-width="4" stroke-linejoin="round"/><path d="M-9-52l29 9M-21-28l49 14" stroke="#e8c07d" stroke-width="8" stroke-linecap="round"/><ellipse cx="2" cy="3" rx="42" ry="9" fill="#fdf6e9" stroke="rgba(97,65,36,.18)" stroke-width="1.5"/><circle cx="4" cy="-88" r="11" fill="#e8c07d"/></g>
+            <g class="maya-santa-hat" transform="translate(100 38) rotate(-8)"><path d="M-54-2C-50-48-14-78 26-74c30 3 46 24 50 52l-13 3c-4-20-14-30-26-31 8 14 14 32 16 48Z" fill="#b5384a"/><rect x="-62" y="-12" width="128" height="24" rx="12" fill="#fdf6e9" stroke="rgba(97,65,36,.18)" stroke-width="1.5"/><circle cx="70" cy="-16" r="12" fill="#fdf6e9" stroke="rgba(97,65,36,.18)" stroke-width="1.5"/></g>
+          </g>
+          <!-- arm on the keyboard -->
+          <path d="M212 330c-22 30-26 62-12 92" class="robe-arm" stroke-width="32" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- arm casting with the wand -->
+        <g class="md-wand-arm">
+          <path d="M340 322c16 26 40 20 54-24" class="robe-arm" stroke-width="30" fill="none" stroke-linecap="round"/>
+          <path d="M385 302l20 7" stroke="#fdf6e9" stroke-width="9" stroke-linecap="round"/>
+          <path d="M396 294l27-62" stroke="#3b2613" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="398" cy="286" r="13" fill="#e8c07d"/>
+          <circle class="md-pulse" cx="425" cy="226" r="26" fill="url(#md-glow)"/>
+          <path d="M425 211l4.5 10.5 10.5 4.5-10.5 4.5-4.5 10.5-4.5-10.5-10.5-4.5 10.5-4.500Z" fill="#fff" stroke="#e0a94e" stroke-width="2" stroke-linejoin="round"/>
+        </g>
+
+        <!-- automation symbols riding the spell -->
+        <g class="md-layer" data-depth="10"><g class="md-hot" data-cast="auto">
+        <g class="md-float md-f2 md-node"><circle cx="352" cy="68" r="19" fill="#fdf6e9" stroke="#e8c07d" stroke-width="2"/><path d="M355 56l-11 14h8l-3 11 11-14h-8Z" fill="#cc704b"/></g>
+        <g class="md-float md-f3 md-node"><circle cx="272" cy="26" r="19" fill="#fdf6e9" stroke="#e8c07d" stroke-width="2"/><g class="md-gear"><path d="M272 14v24M260 26h24M263.5 17.500l17 17M280.5 17.500l-17 17" stroke="#6f8f5c" stroke-width="5" stroke-linecap="round"/><circle cx="272" cy="26" r="8.5" fill="#6f8f5c"/><circle cx="272" cy="26" r="3.5" fill="#fdf6e9"/></g></g>
+        <g class="md-float md-f1 md-node"><circle cx="196" cy="46" r="19" fill="#fdf6e9" stroke="#e8c07d" stroke-width="2"/><rect x="185" y="38" width="22" height="16" rx="3" fill="#614124"/><path d="M187 41l9 7 9-7" stroke="#fdf6e9" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+        </g></g>
+        <g id="md-letter" opacity="0"><rect x="-13" y="-9" width="26" height="18" rx="3.5" fill="#fffdf8" stroke="#cc704b" stroke-width="2"/><path d="M-10-5l10 8 10-8" stroke="#cc704b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+<!-- WEB: a drawn website that scrolls and rebuilds itself -->
+        <g class="md-layer" data-depth="14"><g class="md-float md-f1"><g class="md-hot" data-cast="web"><g transform="translate(4 92) rotate(-3 86 98)">
+          <rect x="1" y="6" width="174" height="200" rx="15" fill="#614124" opacity=".18"/><rect x="-3" y="-3" width="176" height="202" rx="15" fill="#4a3019"/><circle cx="11" cy="10" r="3.5" fill="#e07f5b"/><circle cx="22" cy="10" r="3.5" fill="#e8c07d"/><circle cx="33" cy="10" r="3.5" fill="#9fc088"/><rect x="46" y="4.5" width="114" height="11" rx="5.5" fill="#fdf6e9" opacity=".22"/>
+          <g clip-path="url(#md-w1)"><rect y="22" width="170" height="174" fill="#fffdf8"/><g class="md-scroll md-page" style="--by:-222px;--t:15s">
+            <g><circle cx="15" cy="35" r="5" class="p1"/><path d="M26 35h22" class="ln"/><path d="M92 35h12M112 35h12" class="ln soft"/><rect x="134" y="29" width="26" height="12" rx="6" class="p1"/></g>
+            <g><rect x="8" y="48" width="154" height="92" rx="10" class="p4"/><circle cx="124" cy="78" r="19" class="p2"/><path d="M8 122c28-26 52-24 78-6s50 6 76-10v24a10 10 0 0 1-10 10H18a10 10 0 0 1-10-10Z" class="p3"/><path d="M8 132c40-18 84 0 154-10v8a10 10 0 0 1-10 10H18a10 10 0 0 1-10-8Z" class="p1" opacity=".75"/></g>
+            <g><path d="M20 66h62M20 78h44" class="ln big"/></g><g><rect x="20" y="90" width="38" height="13" rx="6.5" class="p1"/><path d="M29 96.500h20" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>
+            <g><rect x="8" y="150" width="46" height="62" rx="8" class="p4"/><path d="M31 164c12 5 12 18 0 24-12-6-12-19 0-24Z" class="p3"/><path d="M18 200h26" class="ln soft"/></g>
+            <g><rect x="62" y="150" width="46" height="62" rx="8" class="p4"/><path d="M74 172h22l-3 16H77Z" class="p1"/><path d="M96 175c8 0 7 9-1 9" fill="none" stroke-width="2.5" class="s1"/><path d="M81 167c-2-3 2-4 0-7M88 167c-2-3 2-4 0-7" class="ln soft" stroke-width="2"/><path d="M72 200h26" class="ln soft"/></g>
+            <g><rect x="116" y="150" width="46" height="62" rx="8" class="p4"/><path d="M139 162l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" class="p2"/><path d="M126 200h26" class="ln soft"/></g>
+            <g><rect x="8" y="224" width="74" height="66" rx="10" class="p2"/><path d="M8 276c20-24 36-18 74-4v8a10 10 0 0 1-10 10H18a10 10 0 0 1-10-10Z" class="p3"/><circle cx="58" cy="243" r="7" fill="#fffdf8"/></g>
+            <g><path d="M94 236h60" class="ln big"/><path d="M94 250h66M94 260h58M94 270h64" class="ln soft"/><rect x="94" y="279" width="30" height="10" rx="5" class="p3"/></g>
+            <g><rect x="8" y="302" width="154" height="54" rx="10" class="p1"/><circle cx="32" cy="329" r="12" class="p4"/><path d="M27 328c3 5 8 5 10 0" fill="none" stroke-width="2" class="s1" stroke-linecap="round"/><path d="M56 322h84M56 334h62" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/></g>
+            <g><rect y="368" width="170" height="54" fill="#4a3019"/><path d="M14 384h34M14 396h22" stroke="#e8c07d" stroke-width="4" stroke-linecap="round"/><circle cx="122" cy="390" r="6" class="p1"/><circle cx="138" cy="390" r="6" class="p2"/><circle cx="154" cy="390" r="6" class="p3"/></g>
+          </g><path d="M120 22h30L84 196H54Z" fill="#fff" opacity=".1"/></g></g></g></g></g>
+
+        <!-- DESIGN: an artboard with a logo being drawn -->
+        <g class="md-layer" data-depth="20"><g class="md-float md-f2"><g class="md-hot" data-cast="design"><g transform="translate(392 44) rotate(3 80 72)">
+          <rect x="1" y="6" width="164" height="148" rx="14" fill="#614124" opacity=".18"/><rect x="-3" y="-3" width="166" height="150" rx="14" fill="#4a3019"/><path d="M9 14l5-9 5 9-5 3Z" fill="#e8c07d"/><path d="M28 10h34" stroke="#fdf6e9" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+          <g clip-path="url(#md-w2)"><rect y="20" width="160" height="124" class="p4"/><g fill="#614124" opacity=".14"><circle cx="16" cy="36" r="1.3"/><circle cx="36" cy="36" r="1.3"/><circle cx="16" cy="56" r="1.3"/><circle cx="16" cy="76" r="1.3"/><circle cx="16" cy="96" r="1.3"/><circle cx="16" cy="116" r="1.3"/><circle cx="106" cy="36" r="1.3"/><circle cx="106" cy="116" r="1.3"/></g>
+            <rect x="22" y="32" width="88" height="88" rx="6" fill="#fffdf8"/>
+            <circle cx="66" cy="70" r="25" class="p1"/><path d="M66 51l5 14 14 5-14 5-5 14-5-14-14-5 14-5Z" class="p2"/><path d="M42 108h48" class="ln big"/>
+            <path class="md-pen" d="M34 84C36 40 62 34 66 40S100 52 98 82" pathLength="100" fill="none" stroke="#935136" stroke-width="2"/><g fill="#fffdf8" stroke="#935136" stroke-width="1.6"><rect x="31" y="81" width="6" height="6"/><rect x="63" y="37" width="6" height="6"/><rect x="95" y="79" width="6" height="6"/></g>
+            <g><rect x="122" y="32" width="26" height="20" rx="6" class="p1"/><rect x="122" y="57" width="26" height="20" rx="6" class="p2"/><rect x="122" y="82" width="26" height="20" rx="6" class="p3"/><rect x="122" y="107" width="26" height="14" rx="6" fill="#614124"/></g>
+            <path class="md-cursor" d="M96 82l4 17 4.5-6 7.5-.5Z" fill="#4a3019" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></g></g></g></g></g>
+
+        <!-- the same site on a phone -->
+        <g class="md-layer" data-depth="26"><g class="md-float md-f3"><g class="md-hot" data-cast="web"><g transform="translate(474 222) rotate(6 37 67)">
+          <rect x="3" y="7" width="74" height="134" rx="14" fill="#614124" opacity=".18"/><rect width="74" height="134" rx="14" fill="#3b2613"/><g clip-path="url(#md-w3)"><rect x="5" y="5" width="64" height="124" fill="#fffdf8"/><g class="md-scroll md-page" style="--by:-84px;--t:11s">
+            <g><circle cx="15" cy="21" r="4" class="p1"/><path d="M52 19h10M52 24h10" class="ln" stroke-width="2.5"/></g>
+            <g><rect x="10" y="32" width="54" height="56" rx="8" class="p4"/><circle cx="48" cy="48" r="8" class="p2"/><path d="M10 78c14-14 30-14 54-2v4a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8Z" class="p3"/></g>
+            <g><path d="M12 98h42M12 107h28" class="ln"/><rect x="12" y="114" width="26" height="9" rx="4.5" class="p1"/></g>
+            <g><rect x="10" y="132" width="25" height="32" rx="6" class="p2"/><rect x="39" y="132" width="25" height="32" rx="6" class="p4"/></g>
+            <g><rect x="10" y="170" width="54" height="24" rx="7" class="p1"/><path d="M18 182h30" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+            <g><rect x="5" y="202" width="64" height="12" fill="#4a3019"/></g>
+          </g></g><rect x="27" y="8" width="20" height="4" rx="2" fill="#3b2613"/></g></g></g></g>
+
+        <!-- SEO: search bar and a climbing graph -->
+        <g class="md-layer" data-depth="22"><g class="md-float md-f3"><g class="md-hot" data-cast="seo"><g transform="translate(4 302) rotate(-2 66 42)">
+          <rect x="3" y="6" width="134" height="90" rx="14" fill="#614124" opacity=".16"/><rect width="134" height="90" rx="14" fill="#fffdf8" stroke="#ead9b8" stroke-width="1.5"/>
+          <rect x="10" y="9" width="92" height="16" rx="8" class="p4"/><circle cx="20" cy="16.5" r="3.5" fill="none" stroke-width="2" class="s1"/><path d="M22.8 19.300l3 3" stroke-width="2" class="s1" stroke-linecap="round"/><path class="md-typing" d="M32 17h52" pathLength="100" stroke="#614124" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          <path d="M12 42h110M12 58h110M12 74h110" stroke="#ead9b8" stroke-width="1"/>
+          <path class="md-area" d="M14 78V72l18-3 18 2 18-12 18-3 18-13 16-7v42Z" fill="#9fc088" opacity=".3"/><path class="md-line" d="M14 72l18-3 18 2 18-12 18-3 18-13 16-7" pathLength="100" fill="none" stroke="#6f8f5c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="md-peak"><circle cx="120" cy="36" r="9" class="p2"/><path d="M120 41v-9m-4 4l4-4 4 4" stroke="#614124" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g></g>
+
+        <!-- desk -->
+        <rect x="40" y="444" width="480" height="66" rx="14" fill="#7d5733"/>
+        <g class="md-hot md-drawer" data-play="drawer" role="button" tabindex="0" aria-label="Open the desk drawer"><rect x="60" y="462" width="118" height="34" rx="8" fill="#24160b"/><g class="md-peek"><circle cx="110" cy="471" r="4" fill="#ffd45e"/><circle cx="128" cy="471" r="4" fill="#ffd45e"/><circle cx="110" cy="471" r="1.6" fill="#24160b"/><circle cx="128" cy="471" r="1.6" fill="#24160b"/></g><g class="md-front"><rect x="60" y="462" width="118" height="34" rx="8" fill="#8f673f"/><path d="M69 466h100" stroke="#a87d50" stroke-width="2" stroke-linecap="round"/><circle cx="119" cy="479" r="4.5" fill="#e8c07d"/></g></g>
+        <g class="md-hot md-drawer md-drawer--rattle" data-play="drawer" role="button" tabindex="0" aria-label="Open the desk drawer"><rect x="382" y="462" width="118" height="34" rx="8" fill="#24160b"/><g class="md-peek"><circle cx="432" cy="471" r="4" fill="#ffd45e"/><circle cx="450" cy="471" r="4" fill="#ffd45e"/><circle cx="432" cy="471" r="1.6" fill="#24160b"/><circle cx="450" cy="471" r="1.6" fill="#24160b"/></g><g class="md-front"><rect x="382" y="462" width="118" height="34" rx="8" fill="#8f673f"/><path d="M391 466h100" stroke="#a87d50" stroke-width="2" stroke-linecap="round"/><circle cx="441" cy="479" r="4.5" fill="#e8c07d"/></g></g>
+        <path d="M288 466a14 14 0 1 0 6 24 16 16 0 0 1-6-24Z" fill="#e8c07d"/>
+        <rect x="40" y="446" width="480" height="7" fill="#000" opacity=".12"/><rect x="14" y="428" width="532" height="20" rx="10" fill="#614124"/><path d="M26 433h508" stroke="#8f673f" stroke-width="2.5" stroke-linecap="round"/><g fill="#000" opacity=".16"><ellipse cx="282" cy="431" rx="104" ry="3"/><ellipse cx="80" cy="431" rx="50" ry="2.5"/><ellipse cx="408" cy="431" rx="24" ry="2.5"/><ellipse cx="500" cy="431" rx="38" ry="2.5"/></g>
+        <!-- laptop, seen from behind -->
+        <ellipse cx="282" cy="350" rx="104" ry="70" fill="url(#md-glow)" opacity=".55"/>
+        <path d="M206 338q1-10 11-10h130q10 0 11 10l7 84H199Z" fill="#fdf6e9" stroke="#e3cfa9" stroke-width="2"/>
+        <rect x="186" y="420" width="192" height="10" rx="5" fill="#e3cfa9"/>
+        <path class="md-pulse" d="M282 354l5.5 14.5 14.5 5.5-14.5 5.5-5.5 14.5-5.5-14.5-14.5-5.5 14.5-5.500Z" fill="#cc704b"/>
+        <!-- spellbooks and a potion -->
+        <rect x="34" y="412" width="92" height="17" rx="4" fill="#935136"/><path d="M44 420h50" stroke="#e8c07d" stroke-width="2.5" stroke-linecap="round"/><rect x="42" y="396" width="78" height="16" rx="4" fill="#6f8f5c"/><path d="M52 404h36" stroke="#fdf6e9" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M92 378h16v18H92Z" fill="#fdf6e9"/><path d="M92 382c4 5 6-2 9 3 2 4 5-2 7 1v-8H92Z" fill="#ead9b8"/><circle class="md-pulse" cx="100" cy="368" r="17" fill="url(#md-glow)"/><path class="md-flame" d="M100 378c-7-5-3-10 0-16 3 6 7 11 0 16Z" fill="#e8963c"/>
+        <g class="md-hot md-potion" data-cast="design"><rect x="134" y="378" width="40" height="52" fill="transparent"/><path d="M148 392h12v12a14 14 0 1 1-12 0Z" fill="#fdf6e9" stroke="#614124" stroke-width="2.5"/><path d="M142 414a12.5 12.5 0 0 0 24 0Z" class="p1"/><rect x="146" y="386" width="16" height="7" rx="2.5" fill="#a78a5a"/><circle class="md-bubble" cx="151" cy="410" r="2" fill="#e8c07d"/><circle class="md-bubble md-b2" cx="157" cy="408" r="1.6" fill="#e8c07d"/></g>
+        <!-- design tools in a mug: pencil, brush, pen nib -->
+        <path d="M398 402l-9-44" stroke="#e8c07d" stroke-width="7"/><path d="M385.5 359l1-12 6 10.500Z" fill="#614124"/>
+        <path d="M407 402v-46" stroke="#614124" stroke-width="5"/><path d="M401 358c0-10 6-12 6-22 0 10 6 12 6 22Z" fill="#cc704b"/>
+        <path d="M416 402l9-36" stroke="#6f8f5c" stroke-width="7"/><path d="M420.5 366l10-18 .5 20.500Z" fill="#fdf6e9" stroke="#614124" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M388 396h38l-3 33h-32Z" fill="#fdf6e9" stroke="#e3cfa9" stroke-width="2"/><path d="M426 404c12-2 12 16-1 15" fill="none" stroke="#e3cfa9" stroke-width="4"/><path d="M407 404l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.500Z" fill="#e8c07d"/>
+        <!-- Wisp, keeping watch -->
+        <g class="md-hot md-wisp" data-play="wisp" role="button" tabindex="0" aria-label="Pet Wisp the cat"><path class="md-tail" d="M522 424c22-4 20-30 8-34" stroke="#3b2613" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M464 429c-4-34 12-46 32-46s36 14 34 46Z" fill="#3b2613"/><path d="M461 384l2-22 13 10h15l13-10 2 22c0 14-9 21-22.5 21S461 398 461 384Z" fill="#3b2613"/><g class="md-look"><g class="md-eyes" fill="#e8c07d"><ellipse cx="475" cy="384" rx="4" ry="5"/><ellipse cx="492" cy="384" rx="4" ry="5"/></g></g><path d="M464 393l-13-2M464 397l-12 2M502 393l13-2M502 397l12 2" stroke="#8a6f52" stroke-width="1.3" stroke-linecap="round"/><path d="M481 392h5l-2.5 3Z" fill="#cc704b"/></g>
+        <g id="md-sparks"></g>
+      </svg>
+      <div class="md-spells" role="group" aria-label="What I do. Pick one to see it on the desk">
+        <button type="button" data-cast="web" aria-pressed="true">Web Development</button>
+        <button type="button" data-cast="design" aria-pressed="false">Graphic Design</button>
+        <button type="button" data-cast="seo" aria-pressed="false">SEO</button>
+        <button type="button" data-cast="auto" aria-pressed="false">Automations</button>
       </div>
+      <p class="md-caption" id="md-caption">WordPress, Shopify &amp; more</p>
     </div>
   </div>
 </section>
